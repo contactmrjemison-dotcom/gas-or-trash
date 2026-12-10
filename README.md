@@ -8,7 +8,8 @@ The page is static: `index.html`, `assets/`, and this README. It runs on GitHub 
 
 | Path | Role |
 | --- | --- |
-| `index.html` | The page. Artist settings are the `CONFIG` object near the top of the script. |
+| `index.html` | The show. Branding, voting, and the four looks live here. |
+| `artists/jcutta-baddie.js` | Everything that changes per artist. |
 | `assets/baddie-master.mp3` | “Baddie” master, 320 kbps, about 3:03. |
 | `assets/baddie-cover.jpg` | Cover art, also the share image. |
 | `assets/brand/` | TrunkBang / Gas or Trash marks, banners, certificate, icons. |
@@ -16,13 +17,35 @@ The page is static: `index.html`, `assets/`, and this README. It runs on GitHub 
 
 J Cutta is the live config: Atlanta, New Wave, “Baddie,” out December 11, 2026. Instagram is the only linked profile, [instagram.com/datsjcutta](https://instagram.com/datsjcutta). Empty social fields stay hidden.
 
-## Customize an artist
+## A new artist
 
-1. Open `index.html` and edit the `CONFIG` block (search for `CONFIG`).
-2. Put the new audio and images in `assets/` and point `songUrl`, `cover`, and `photos` at them.
-3. Change `votes.namespace` so the new song gets its own tally. `jcutta-baddie` is this record. A slug like `artist-song` is enough.
-4. Update the `<meta property="og:…">` tags in `<head>` to the same name, song, and description. **Crawlers do not run JavaScript**, so the tags in `<head>` are what iMessage, Slack, Facebook, and X actually read. Editing `CONFIG` alone will not change a link preview.
-5. After deploy, replace `REPLACE-WITH-YOUR-DOMAIN` in those tags with the real origin, no trailing slash. `og:image` and `og:url` have to be absolute `https` URLs.
+Per-artist data is one file, `artists/<id>.js`. J Cutta is `artists/jcutta-baddie.js`.
+
+1. Copy that file to `artists/your-artist-song.js`.
+2. Change `id` (this is also the vote namespace), name, song, `songUrl`, `cover`, `release`, socials, and `shareText`. Drop the mp3 and cover anywhere under the site and point the paths at them. `photos: []` until you have press shots; the cover is the hero.
+3. Open `?artist=your-artist-song`. The page loads `artists/<id>.js` for any id other than the built-in demo. Empty social strings stay hidden.
+4. Update the `<meta property="og:…">` tags in `index.html` `<head>` to the same name, song, and description. **Crawlers do not run JavaScript**, so those tags are what iMessage, Slack, Facebook, and X read. After you deploy, replace `REPLACE-WITH-YOUR-DOMAIN` with the real origin, no trailing slash.
+
+The show settings (Abacus, Firebase, Supabase, brand art, host) stay in the `CONFIG` block in `index.html`.
+
+## Looks
+
+Four start screens share one layout. Pick with `theme` by setting `variation` in the artist file, or override on the link:
+
+| `?v=` | Look |
+| --- | --- |
+| 1 | Chevrons, smoke, and drifting embers. Embers pick up as GAS leads. |
+| 2 | Vinyl grooves. The record turns slowly and the rings swell on the kick. |
+| 3 | Neon stage. Spotlights, haze, and a light sweep across the cover. |
+| 4 | Trunk glow. Two faint subs and a warm leak from an open trunk. |
+
+Numbers under the listen button switch looks without leaving the page. The same atmosphere stays behind the voting screen.
+
+The page samples the cover and uses the strongest color as the neon glow, so the next cover retints the frame on its own. A bass pulse, a slow grain, a tilt parallax, and a shift toward fire or ice as the tally moves are meant to be felt more than noticed. `prefers-reduced-motion` turns the motion off.
+
+## Playback
+
+The page tries to start the song out loud on load. iPhone and most Android browsers will refuse that until a tap. When they do, the track still starts **muted** so the glow and the grooves can move, and the first touch, scroll, or key anywhere on the page unmutes it and eases the volume up. The pink **Tap to listen** pill is that cue. A desktop browser will sometimes start audible on its own and then fade into the voting screen.
 
 `photos` is a list of image paths. It is empty on purpose: there are no press shots yet, so the hero uses `cover`. Add paths later and the hero becomes a swipeable carousel. Leave `songUrl` as `""` and the page synthesizes a short looping beat instead (see `examples/placeholder-config.js`).
 
