@@ -1,8 +1,29 @@
 # Gas or Trash — J Cutta, “Baddie”
 
-A vertical, phone-first promo page for TrunkBang Sessions’ Gas or Trash, hosted by Jovaun Jemison. Visitors hear the song, then hit **GAS** or **TRASH**. Votes land on one shared tally for this song (`jcutta-baddie`), and every open page picks up the new numbers within a few seconds.
+A vertical, phone-first promo page for TrunkBang Sessions’ Gas or Trash, hosted by Jovaun Jemison. Visitors hear the song, then hit **GAS** or **TRASH**. Votes land on one shared tally for this song (`got-jcutta-baddie`), and every open page picks up the new numbers within a few seconds.
 
-The page is static: `index.html`, `assets/`, and this README. It runs on GitHub Pages, Netlify, Vercel, or any host that serves files.
+The page is static: `index.html`, `assets/`, and this README. Origin stores the git repo. It does not serve the site. Cloudflare Pages is the simplest free host (steps below).
+
+## Hosting
+
+The published repo is private at `https://origin.cursor.com/git/jovaun-jemison/gas-or-trash.git`. A Pages host cannot see a private Origin repo until you connect an account.
+
+**Cloudflare Pages**
+
+1. Push this repo to GitHub (or GitLab). `gh auth login`, then create a repo named `gas-or-trash` and push `cursor/jcutta-baddie-gas-or-trash-ff22` as `main`.
+2. In the Cloudflare dashboard: Workers & Pages → Create → Pages → Connect to Git → pick `gas-or-trash`.
+3. Build command: leave empty. Build output directory: `/` (the repo root).
+4. Deploy. The site will be `https://<project>.pages.dev`.
+5. Send that hostname. The Open Graph tags still say `REPLACE-WITH-YOUR-DOMAIN` until that hostname is written into `index.html` and `jcutta/index.html`. Link previews stay blank until those absolute `https` URLs are real.
+
+Share links once it is live:
+
+- `https://<project>.pages.dev/jcutta` — pretty path. `jcutta/index.html` has J Cutta’s title, description, and cover baked in for iMessage and Instagram.
+- `https://<project>.pages.dev/?artist=jcutta-baddie` — same page.
+
+For each new artist, add `artists/<id>.js` and a folder `<short>/index.html` copied from `jcutta/index.html` with that artist’s title, description, cover URL, and `location.replace("/?artist=<id>")`. Crawlers read the stub. People are sent into the app.
+
+Netlify is the same idea: Add new site → Import from Git → publish directory is the repo root, no build command. Dragging the folder onto [app.netlify.com/drop](https://app.netlify.com/drop) also works, but it is not tied to git.
 
 ## What’s in the box
 
@@ -67,8 +88,8 @@ The certificate shows only after a live tally reaches `certifyMinVotes` (default
 
 Default provider is **[Abacus](https://github.com/JasonLovesDoggo/abacus)**, a keyless counter at `https://abacus.jasoncameron.dev`. No account. This song uses:
 
-- read: `GET /get/jcutta-baddie/gas` and `/get/jcutta-baddie/trash`
-- vote: `GET /hit/jcutta-baddie/gas` or `/trash`
+- read: `GET /get/got-jcutta-baddie/gas` and `/get/got-jcutta-baddie/trash`
+- vote: `GET /hit/got-jcutta-baddie/gas` or `/trash`
 
 `/hit` adds exactly 1 and returns the new value. A missing key is treated as 0. The page polls every `pollMs` (3 seconds) while the tab is visible, paints the click immediately, then replaces that number with the server value.
 
@@ -76,7 +97,7 @@ Limits, measured against the live API:
 
 - CORS is `*`, so the browser can call it directly.
 - About **30 requests per 10 seconds per IP** (`RateLimit-Policy: 30;w=10`). One phone is fine (two reads every 3 seconds, plus a vote). A whole venue on one Wi‑Fi can trip the limit. That is the main reason to move a real show onto Firebase or Supabase.
-- The namespace is public. Anyone who can guess `jcutta-baddie` can read or add to it. Fine for a live show tally, not for anything that has to be a sealed ballot.
+- The namespace is public. Anyone who can guess `got-jcutta-baddie` can read or add to it. Fine for a live show tally, not for anything that has to be a sealed ballot. The earlier key `jcutta-baddie` still holds 5 test GAS votes. Abacus will not reset a counter that was created by `/hit` without an admin key, so the live page uses the fresh key, which starts at 0.
 - Counters with no hits for about 6 months expire.
 - There is no auth and no way to rewind a count from the page.
 
@@ -204,6 +225,6 @@ Then play the track on a phone once. iOS and Android block autoplay until the fi
 - **Autoplay.** Most mobile browsers will not start audio until a tap. The overlay is the fallback, and the first tap starts the track. A desktop browser sometimes starts it on its own.
 - **Announcer voice.** GAS / TRASH is spoken with the Web Speech API at a low pitch and slow rate, preferring a male English voice when the device has one. The voice list differs by phone, and a few browsers have no voices at all. The crowd cheer (GAS) and buzzer (TRASH) are generated with the Web Audio API, so they still play. Set `sfx.gasUrl` or `sfx.trashUrl` to your own files if you want recorded effects. The song ducks for about a second and a half during the call.
 - **Haptics.** A short vibration fires where `navigator.vibrate` exists (mostly Android, and only on https).
-- **Shared tally.** See the Abacus limits above. The demo tally is real and public under `jcutta-baddie`. Switching provider does not move the old numbers over.
+- **Shared tally.** See the Abacus limits above. The live tally is public under `got-jcutta-baddie` and starts at zero. Switching provider does not move the old numbers over.
 - **Certificate.** It waits for a live lead, not a single vote, so a brand-new tally does not mint one immediately.
 - **File size.** The master is about 7 MB. The first tap streams it; the rest of the page is images and one HTML file.

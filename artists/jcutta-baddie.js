@@ -3,6 +3,8 @@
 window.GOT_ARTISTS = window.GOT_ARTISTS || {};
 window.GOT_ARTISTS["jcutta-baddie"] = {
   id: "jcutta-baddie",
+  // Abacus tally. Fresh key so the 5 test GAS votes on "jcutta-baddie" are left behind.
+  voteKey: "got-jcutta-baddie",
   name: "J Cutta",
   songTitle: "Baddie",
   blurb: "A high-energy ATL record",

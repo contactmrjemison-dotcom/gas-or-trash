@@ -19,7 +19,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="J CUTTA — Baddie | Gas or Trash">
   <meta property="og:description" content="Is “Baddie” by J Cutta GAS or TRASH? High-energy ATL. Vote live on TrunkBang Sessions. Out December 11, 2026.">
-  <meta property="og:url" content="https://REPLACE-WITH-YOUR-DOMAIN/">
+  <meta property="og:url" content="https://REPLACE-WITH-YOUR-DOMAIN/jcutta">
   <meta property="og:image" content="https://REPLACE-WITH-YOUR-DOMAIN/assets/baddie-cover.jpg">
   <meta property="og:image:alt" content="J Cutta Baddie cover art">
   <meta property="og:image:width" content="1000">
@@ -935,7 +935,7 @@
         gold: "#f5c525",
         pink: "#e62078",
         teal: "#14b8a6",
-        variation: ARTIST.variation || 1,
+        variation: ARTIST.variation || 5,
         audioReactive: true,
       },
       sfx: {
@@ -947,7 +947,7 @@
         // "abacus" (default, no account) | "firebase" | "supabase" | "local"
         provider: "abacus",
         // One tally per song. Abacus keys: /{namespace}/gas and /{namespace}/trash
-        namespace: ARTIST.id || "jcutta-baddie",
+        namespace: ARTIST.voteKey || ARTIST.id || "jcutta-baddie",
         cooldownMs: 1000,
         oneVotePerDevice: false,
         pollMs: 4000,
@@ -975,6 +975,8 @@
         iconTrash: "assets/brand/icon-trash.webp",
         trunk: "assets/brand/mark-trunk.png",
         certificate: "assets/brand/certificate.jpg",
+        // Swap this when the sideways-cassette banner arrives.
+        cassetteBanner: "assets/brand/square-clean-fire.jpg",
       },
     };
 
@@ -1063,7 +1065,7 @@
       const play = $("tap-start");
       if (banner) {
         if (v === "5") {
-          banner.src = "assets/brand/square-clean-fire.jpg";
+          banner.src = CONFIG.brand.cassetteBanner || "assets/brand/square-clean-fire.jpg";
           banner.alt = "Gas or Trash in orange and black. TrunkBang Sessions.";
         } else if (CONFIG.brand.tapBanner) {
           banner.src = CONFIG.brand.tapBanner;
