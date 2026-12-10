@@ -1,3 +1,185 @@
-# New repo
+# Gas or Trash — J Cutta, “Baddie”
 
-This repo was created by a Cursor cloud agent.
+A vertical, phone-first promo page for TrunkBang Sessions’ Gas or Trash, hosted by Jovaun Jemison. Visitors hear the song, then hit **GAS** or **TRASH**. Votes land on one shared tally for this song (`jcutta-baddie`), and every open page picks up the new numbers within a few seconds.
+
+The page is static: `index.html`, `assets/`, and this README. It runs on GitHub Pages, Netlify, Vercel, or any host that serves files.
+
+## What’s in the box
+
+| Path | Role |
+| --- | --- |
+| `index.html` | The page. Artist settings are the `CONFIG` object near the top of the script. |
+| `assets/baddie-master.mp3` | “Baddie” master, 320 kbps, about 3:03. |
+| `assets/baddie-cover.jpg` | Cover art, also the share image. |
+| `assets/brand/` | TrunkBang / Gas or Trash marks, banners, certificate, icons. |
+| `examples/placeholder-config.js` | The old fictional artist, if you want a no-file demo. |
+
+J Cutta is the live config: Atlanta, New Wave, “Baddie,” out December 11, 2026. Instagram is the only linked profile, [instagram.com/datsjcutta](https://instagram.com/datsjcutta). Empty social fields stay hidden.
+
+## Customize an artist
+
+1. Open `index.html` and edit the `CONFIG` block (search for `CONFIG`).
+2. Put the new audio and images in `assets/` and point `songUrl`, `cover`, and `photos` at them.
+3. Change `votes.namespace` so the new song gets its own tally. `jcutta-baddie` is this record. A slug like `artist-song` is enough.
+4. Update the `<meta property="og:…">` tags in `<head>` to the same name, song, and description. **Crawlers do not run JavaScript**, so the tags in `<head>` are what iMessage, Slack, Facebook, and X actually read. Editing `CONFIG` alone will not change a link preview.
+5. After deploy, replace `REPLACE-WITH-YOUR-DOMAIN` in those tags with the real origin, no trailing slash. `og:image` and `og:url` have to be absolute `https` URLs.
+
+`photos` is a list of image paths. It is empty on purpose: there are no press shots yet, so the hero uses `cover`. Add paths later and the hero becomes a swipeable carousel. Leave `songUrl` as `""` and the page synthesizes a short looping beat instead (see `examples/placeholder-config.js`).
+
+Theme colors are sampled from the Baddie cover (cream `#f6e8c3`, gold `#f5c525`, hot pink `#e62078`, teal `#14b8a6`). Set `theme.backgroundImage` to a banner path, for example `assets/brand/banner-fire-smoke.jpg`, to put a photo under the cream wash.
+
+Brand files you can swap in `CONFIG.brand` or use as backgrounds:
+
+- `logo-diamond.webp` — header mark
+- `banner-tap-fire-ice.jpg` — tap-to-listen overlay (other `banner-*.jpg` files are alternates)
+- `icon-gas.webp` / `icon-trash.webp` — button icons
+- `certificate.jpg` — “Officially voted GAS” certificate, filled with artist, song, and date when the live GAS share wins
+- `square-flat-or.jpg` — source of the favicon
+- `mark-trunk.png`, `mark-fire-ice.png`, `mark-flat-cans.png`, `mark-silver-or.png` — extra marks
+
+The certificate shows only after a live tally reaches `certifyMinVotes` (default 10) and GAS is at least `certifyGasShare` (default 60%). Tap the badge to open it.
+
+## Votes
+
+Default provider is **[Abacus](https://github.com/JasonLovesDoggo/abacus)**, a keyless counter at `https://abacus.jasoncameron.dev`. No account. This song uses:
+
+- read: `GET /get/jcutta-baddie/gas` and `/get/jcutta-baddie/trash`
+- vote: `GET /hit/jcutta-baddie/gas` or `/trash`
+
+`/hit` adds exactly 1 and returns the new value. A missing key is treated as 0. The page polls every `pollMs` (3 seconds) while the tab is visible, paints the click immediately, then replaces that number with the server value.
+
+Limits, measured against the live API:
+
+- CORS is `*`, so the browser can call it directly.
+- About **30 requests per 10 seconds per IP** (`RateLimit-Policy: 30;w=10`). One phone is fine (two reads every 3 seconds, plus a vote). A whole venue on one Wi‑Fi can trip the limit. That is the main reason to move a real show onto Firebase or Supabase.
+- The namespace is public. Anyone who can guess `jcutta-baddie` can read or add to it. Fine for a live show tally, not for anything that has to be a sealed ballot.
+- Counters with no hits for about 6 months expire.
+- There is no auth and no way to rewind a count from the page.
+
+If the host cannot be reached, the page says so and keeps voting in `localStorage` on that device only. When the host answers again, the on-screen numbers switch back to the shared tally. A tap is ignored for `cooldownMs` (1 second). Set `oneVotePerDevice: true` to allow a single stored vote per browser for that namespace. That lock is local; it is not enforced by Abacus.
+
+### Firebase Realtime Database
+
+1. Create a project and a Realtime Database.
+2. Set `votes.provider` to `"firebase"` and `votes.firebaseDatabaseUrl` to the database URL with no trailing slash, for example `https://your-project-default-rtdb.firebaseio.com`.
+3. Publish these rules. They allow anyone to read, and to add exactly 1 to `gas` or `trash`. They do not allow deletes or jumps.
+
+```json
+{
+  "rules": {
+    "gasortrash": {
+      "$artist": {
+        ".read": true,
+        "gas": {
+          ".write": "newData.isNumber() && newData.val() <= 100000000 && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+        },
+        "trash": {
+          ".write": "newData.isNumber() && newData.val() <= 100000000 && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+        }
+      }
+    }
+  }
+}
+```
+
+Counts are stored at `gasortrash/{namespace}`. The page increments with a `PATCH` and `{".sv": {"increment": 1}}`, which is atomic, and refreshes on the same poll interval. The database URL is visible in the page, same as any public client config. The rules are what stop someone from resetting the tally.
+
+### Supabase
+
+1. Create a project. In the SQL editor, run:
+
+```sql
+create table if not exists public.gas_or_trash_tallies (
+  artist_key text primary key,
+  gas integer not null default 0 check (gas >= 0),
+  trash integer not null default 0 check (trash >= 0),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.gas_or_trash_tallies enable row level security;
+
+grant select on public.gas_or_trash_tallies to anon, authenticated;
+
+create policy "public read tallies"
+  on public.gas_or_trash_tallies
+  for select
+  to anon, authenticated
+  using (true);
+
+create or replace function public.gas_or_trash_vote(p_key text, p_side text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  rec public.gas_or_trash_tallies;
+begin
+  if p_side not in ('gas', 'trash') then
+    raise exception 'invalid side';
+  end if;
+  if p_key is null or p_key !~ '^[a-z0-9][a-z0-9-]{0,79}$' then
+    raise exception 'invalid key';
+  end if;
+
+  insert into public.gas_or_trash_tallies (artist_key)
+  values (p_key)
+  on conflict (artist_key) do nothing;
+
+  if p_side = 'gas' then
+    update public.gas_or_trash_tallies
+      set gas = gas + 1, updated_at = now()
+      where artist_key = p_key
+      returning * into rec;
+  else
+    update public.gas_or_trash_tallies
+      set trash = trash + 1, updated_at = now()
+      where artist_key = p_key
+      returning * into rec;
+  end if;
+
+  return json_build_object('gas', rec.gas, 'trash', rec.trash);
+end;
+$$;
+
+revoke all on function public.gas_or_trash_vote(text, text) from public;
+grant execute on function public.gas_or_trash_vote(text, text) to anon, authenticated;
+```
+
+There is no insert/update/delete policy, so the anon key cannot write the table directly. The function is `security definer` and only adds 1 to `gas` or `trash`.
+
+2. Set `votes.provider` to `"supabase"`, `votes.supabaseUrl` to `https://YOUR-PROJECT.supabase.co`, and `votes.supabaseAnonKey` to the anon public key (Project Settings → API). The anon key is meant to ship in a browser. Do not put the service-role key in this file.
+
+Live updates are the same 3-second poll, which stays inside a single HTML file with no client library.
+
+## Share link
+
+The share button uses the system share sheet when the browser has one, and copies the text otherwise. SMS, WhatsApp, X, and Facebook are always there.
+
+`share.shortUrl` is optional. When it is set, that URL is what the share text carries. Mint one after deploy:
+
+- Point a domain or path you own at the page (`gasortrash.com/baddie`, or a GitHub Pages path).
+- Or use a free shortener (Bitly, TinyURL, Dub) and paste the result into `share.shortUrl`.
+
+The Open Graph URL in `<head>` should stay the canonical page URL, not necessarily the short link.
+
+## Deploy
+
+The site is the repo root. `assets/baddie-master.mp3` must be served as `audio/mpeg`. GitHub Pages, Netlify, and Vercel do that by default. `.nojekyll` is included so GitHub Pages does not drop files.
+
+**GitHub Pages.** Push the branch, then Settings → Pages → Deploy from a branch → the branch root. The public URL looks like `https://USER.github.io/REPO/`. Put that origin into the Open Graph tags.
+
+**Netlify.** Add a new site from the repo, or drag the folder onto the Netlify drop zone. Publish directory is the repo root. Build command is empty.
+
+**Vercel.** Import the repo. Framework preset: Other. Output is the project root. No build command.
+
+Then play the track on a phone once. iOS and Android block autoplay until the first tap; the “Tap to listen” overlay is that tap. The play/pause control stays on the page after that.
+
+## Limits
+
+- **Autoplay.** Most mobile browsers will not start audio until a tap. The overlay is the fallback, and the first tap starts the track. A desktop browser sometimes starts it on its own.
+- **Announcer voice.** GAS / TRASH is spoken with the Web Speech API at a low pitch and slow rate, preferring a male English voice when the device has one. The voice list differs by phone, and a few browsers have no voices at all. The crowd cheer (GAS) and buzzer (TRASH) are generated with the Web Audio API, so they still play. Set `sfx.gasUrl` or `sfx.trashUrl` to your own files if you want recorded effects. The song ducks for about a second and a half during the call.
+- **Haptics.** A short vibration fires where `navigator.vibrate` exists (mostly Android, and only on https).
+- **Shared tally.** See the Abacus limits above. The demo tally is real and public under `jcutta-baddie`. Switching provider does not move the old numbers over.
+- **Certificate.** It waits for a live lead, not a single vote, so a brand-new tally does not mint one immediately.
+- **File size.** The master is about 7 MB. The first tap streams it; the rest of the page is images and one HTML file.
