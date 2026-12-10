@@ -432,11 +432,16 @@
         radial-gradient(80% 40% at 80% 100%, #3a1408 0%, transparent 55%),
         linear-gradient(180deg, #140a08 0%, #0c0706 48%, #1a0c08 100%);
     }
-    .cassette { display: none; width: min(92vw, 380px); margin: 8px auto 0; filter: drop-shadow(0 16px 24px rgba(0,0,0,.45)); }
+    .cassette { display: none; width: min(96vw, 430px); margin: 0 auto; }
     html[data-v="5"] .cassette { display: block; }
-    html[data-v="5"] .overlay .logo,
-    html[data-v="5"] .overlay .ov-show,
-    html[data-v="5"] .overlay .ov-series,
+    html[data-v="5"] .overlay {
+      justify-content: center;
+      gap: 0;
+      padding-top: calc(8px + var(--safe-t));
+    }
+    html[data-v="5"] .overlay .logo { height: 62px; display: block; }
+    html[data-v="5"] .overlay .ov-show { display: block; margin: 0; font-size: 12px; }
+    html[data-v="5"] .overlay .ov-series { display: block; margin: 0 0 6px; }
     html[data-v="5"] .cover-glow,
     html[data-v="5"] .overlay h2,
     html[data-v="5"] .ov-song,
@@ -444,15 +449,27 @@
     html[data-v="5"] .hero-frame,
     html[data-v="5"] .dots,
     html[data-v="5"] .identity { display: none; }
+    html[data-v="5"] .cassette-stage { width: min(94vw, 400px); margin-top: 2px; }
+    html[data-v="5"] .cassette-stage .shell { transform: none; }
     html[data-v="5"] #tap-start {
       border-radius: 8px;
-      min-width: 148px;
-      letter-spacing: .16em;
+      min-width: 168px;
+      margin-top: 10px;
+      letter-spacing: .18em;
       box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 0 #6a1238, 0 0 18px rgba(255,47,134,.55);
     }
     html[data-v="5"] #tap-start:active { transform: translateY(3px); box-shadow: inset 0 2px 4px rgba(0,0,0,.35), 0 1px 0 #6a1238; }
-    html[data-v="5"] .banner-frame { width: min(70vw, 280px); }
-    html[data-v="5"] .banner-frame img { height: auto; max-height: 200px; object-fit: contain; background: #100806; }
+    html[data-v="5"] .banner-frame {
+      width: min(96vw, 430px);
+      margin-top: 8px;
+    }
+    html[data-v="5"] .banner-frame img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      object-position: center 58%;
+      background: #120806;
+    }
     html[data-v="5"] .vote {
       background: linear-gradient(180deg, #3a332c, #141210);
       color: #f6e2c4;
@@ -465,13 +482,18 @@
     html[data-v="5"] .vote.pressed { transform: translateY(3px); box-shadow: inset 0 3px 6px rgba(0,0,0,.55); }
     .shell {
       position: relative;
-      aspect-ratio: 1.72;
-      border-radius: 16px;
+      aspect-ratio: 1.22;
+      border-radius: 18px;
+      transform: rotate(-2.2deg);
       background:
-        linear-gradient(180deg, rgba(255,255,255,.16), transparent 18%),
-        linear-gradient(160deg, #3a322c 0%, #1a1614 42%, #0e0c0b 100%);
-      border: 1px solid rgba(255, 186, 110, .35);
-      box-shadow: 0 0 28px rgba(255, 120, 40, .28), inset 0 0 0 2px rgba(0,0,0,.45);
+        linear-gradient(180deg, rgba(255,255,255,.18), transparent 16%),
+        linear-gradient(165deg, #3e352e 0%, #1c1714 40%, #0d0b0a 100%);
+      border: 1px solid rgba(255, 186, 110, .4);
+      box-shadow:
+        0 22px 0 -8px rgba(0,0,0,.35),
+        0 28px 36px rgba(0,0,0,.55),
+        0 0 32px rgba(255, 120, 40, .3),
+        inset 0 0 0 3px rgba(0,0,0,.4);
       overflow: hidden;
     }
     .shell .scuff {
@@ -491,59 +513,71 @@
     .screw.c { bottom: 7px; left: 7px; }
     .screw.d { bottom: 7px; right: 7px; }
     .tape-label {
-      position: absolute; left: 7%; right: 7%; top: 8%; height: 46%;
-      border-radius: 6px; overflow: hidden;
-      background: #f4e2c4;
-      box-shadow: inset 0 0 0 1px rgba(80, 40, 10, .25);
+      position: absolute; left: 5.5%; right: 5.5%; top: 7%; height: 46%;
+      border-radius: 7px;
+      background: #f6e6c8;
+      box-shadow: inset 0 0 0 1px rgba(80, 40, 10, .28);
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      gap: 8px;
+      padding: 7px;
+      align-items: stretch;
     }
-    body.rolling .tape-label { animation: flutter .22s linear infinite; }
-    .label-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
+    body.rolling .tape-label { animation: flutter .7s ease-in-out infinite; }
+    .label-art {
+      display: block; width: 100%; height: 100%; min-height: 0;
+      object-fit: cover; border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.28);
+    }
     .label-copy {
-      position: relative; z-index: 1; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 4px 8px;
-      background: linear-gradient(180deg, rgba(244,226,196,.2), rgba(244,226,196,.72) 55%, rgba(244,226,196,.88));
+      min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      text-align: left; gap: 0;
     }
-    .label-logo { height: 22px; width: auto; }
-    .label-brand { margin: 1px 0 0; font-size: 11px; letter-spacing: .16em; font-weight: 800; color: #1a1020; }
-    .label-series { margin: 0; font-size: 8px; letter-spacing: .2em; color: #4a3424; }
+    .label-logo { height: 26px; width: auto; }
+    .label-brand { margin: 1px 0 0; font-size: 11px; letter-spacing: .12em; font-weight: 800; color: #1a1020; }
+    .label-series { margin: 0; font-size: 8px; letter-spacing: .16em; color: #4a3424; }
     .label-name {
-      margin: 3px 0 0; font-family: "Lilita One", Impact, sans-serif;
-      font-size: 1.55rem; line-height: .9; color: #1a1020;
-      text-shadow: 0 1px 0 rgba(255,255,255,.65);
+      margin: 4px 0 0; font-family: "Lilita One", Impact, sans-serif;
+      font-size: 1.45rem; line-height: .92; color: #1a1020;
     }
     .label-song {
       margin: 1px 0 0; font-family: "Lilita One", Impact, sans-serif;
-      font-size: 1.15rem; color: #c41868;
-      text-shadow: 0 1px 0 rgba(255,255,255,.55);
+      font-size: 1.15rem; line-height: 1; color: #c41868;
     }
-    .label-rel { margin: 3px 0 0; font-size: 10px; letter-spacing: .14em; color: #3d2912; font-weight: 800; }
+    .label-rel { margin: 5px 0 0; font-size: 10px; letter-spacing: .08em; color: #3d2912; font-weight: 800; }
     .window {
-      position: absolute; left: 10%; right: 10%; bottom: 16%; height: 28%;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #070707, #161616);
-      box-shadow: inset 0 2px 6px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.12);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 8%;
+      position: absolute; left: 6%; right: 6%; bottom: 10%; height: 34%;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #050505, #1a1a1a 55%, #0a0a0a);
+      box-shadow: inset 0 3px 8px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.16);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 6%;
     }
-    .reel { position: relative; width: 22%; aspect-ratio: 1; }
+    .window::after {
+      content: "";
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(155deg, rgba(255,255,255,.34), transparent 36%, transparent 62%, rgba(255,255,255,.08));
+    }
+    .reel { position: relative; height: 88%; width: auto; aspect-ratio: 1; flex: none; }
     .pack {
       position: absolute; inset: 0; border-radius: 50%;
-      background: radial-gradient(circle, transparent 0 26%, #6b4428 27% 100%);
+      background: radial-gradient(circle, transparent 0 16%, #24160e 17% 20%, #8d5a34 21% 100%);
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,.45), 0 0 0 1px rgba(255,190,110,.2);
       transform: scale(var(--pack, 1));
     }
-    .reel.supply { --pack: calc(1.08 - var(--tape, .08) * .4); }
-    .reel.takeup { --pack: calc(.68 + var(--tape, .08) * .4); }
+    .reel.supply { --pack: calc(1.12 - var(--tape, .08) * .46); }
+    .reel.takeup { --pack: calc(.62 + var(--tape, .08) * .5); }
     .hub {
-      position: absolute; inset: 28%; border-radius: 50%;
+      position: absolute; inset: 18%; border-radius: 50%;
       background:
-        radial-gradient(circle, #111 0 22%, transparent 23% 40%, #111 41% 100%),
-        repeating-conic-gradient(from var(--reel, 0deg), #d7d7d7 0 12deg, #7a7a7a 12deg 24deg);
-      box-shadow: 0 0 0 2px #2a2a2a;
+        radial-gradient(circle, #070707 0 16%, #e8e8e8 17% 26%, #111 27% 34%, transparent 35%),
+        repeating-conic-gradient(from var(--reel, 0deg), #f4f4f4 0 5deg, #5c5c5c 5deg 12deg);
+      box-shadow: 0 0 0 3px #1a1a1a, inset 0 0 0 1px rgba(255,255,255,.35);
     }
     .bridge {
-      position: absolute; left: 28%; right: 28%; top: 46%; height: 5px; border-radius: 2px;
-      background: linear-gradient(#4a301c, #1a100c);
-      box-shadow: 0 0 0 1px rgba(255,200,120,.15);
+      position: absolute; left: 26%; right: 26%; top: 47%; height: 7px; border-radius: 3px;
+      background: linear-gradient(#5c3b22, #140e0a 70%);
+      box-shadow: 0 1px 0 rgba(255,210,140,.25), inset 0 1px 2px rgba(0,0,0,.6);
     }
     .hole {
       position: absolute; bottom: 6px; width: 11px; height: 11px; border-radius: 50%;
@@ -711,6 +745,11 @@
       0% { transform: translate(0, 0); }
       50% { transform: translate(-2%, 1%); }
       100% { transform: translate(1%, -2%); }
+    }
+    @keyframes flutter {
+      0% { transform: rotate(-0.35deg); }
+      50% { transform: rotate(0.4deg) translateY(0.5px); }
+      100% { transform: rotate(-0.2deg); }
     }
     @keyframes lift {
       to { opacity: 0; transform: translateY(-16px) scale(1.03); }
