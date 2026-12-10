@@ -38,6 +38,7 @@ Four start screens share one layout. Pick with `theme` by setting `variation` in
 | 2 | Vinyl grooves. The record turns slowly and the rings swell on the kick. |
 | 3 | Neon stage. Spotlights, haze, and a light sweep across the cover. |
 | 4 | Trunk glow. Two faint subs and a warm leak from an open trunk. |
+| 5 | Cassette. The default. The song lives on a tape shell; reels spin and the tape winds as it plays. |
 
 Numbers under the listen button switch looks without leaving the page. The same atmosphere stays behind the voting screen.
 

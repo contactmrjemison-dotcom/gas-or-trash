@@ -24,8 +24,8 @@ window.GOT_ARTISTS["jcutta-baddie"] = {
     facebook: "",
     website: "",
   },
-  // 1 chevrons, 2 vinyl, 3 neon stage, 4 trunk glow. ?v= overrides this.
-  variation: 1,
+  // 5 cassette (default). 1 chevrons, 2 vinyl, 3 neon stage, 4 trunk glow. ?v= overrides this.
+  variation: 5,
   shareText: 'Is {artist} — "{song}" GAS or TRASH? High-energy ATL, out Dec 11. Vote on TrunkBang Sessions. {url}',
   shortUrl: "",
 };
