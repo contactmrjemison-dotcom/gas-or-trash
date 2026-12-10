@@ -16,6 +16,28 @@ The published repo is private at `https://origin.cursor.com/git/jovaun-jemison/g
 4. Deploy. The site will be `https://<project>.pages.dev`.
 5. Send that hostname. The Open Graph tags still say `REPLACE-WITH-YOUR-DOMAIN` until that hostname is written into `index.html` and `jcutta/index.html`. Link previews stay blank until those absolute `https` URLs are real.
 
+Every song uses the Cassette look. J Cutta keeps the existing audio, cover, and tally key `got-jcutta-baddie`. Every other song uses its slug as both the artist id and the Abacus vote key.
+
+| Artist | Song | Page | Short path |
+| --- | --- | --- | --- |
+| J Cutta | Baddie | `?artist=jcutta-baddie` | `/jcutta` |
+| John2tact | Text me Back | `?artist=john2tact-text-me-back` | `/john2tact` |
+| J-Nyce | Let Go | `?artist=j-nyce-let-go` | `/j-nyce` |
+| LordSoulja | The Phone | `?artist=lordsoulja-the-phone` | `/lordsoulja` |
+| LordSoulja | Trouble | `?artist=lordsoulja-trouble` | `/trouble` |
+| Funeral ft. Big Bp | Cinderella | `?artist=funeral-cinderella` | `/funeral` |
+| Milleni | Madonna | `?artist=milleni-madonna` | `/milleni` |
+| MKT | HYWI (How You Want It) | `?artist=mkt-hywi` | `/mkt` |
+| James Diem | FLOAT | `?artist=james-diem-float` | `/james-diem` |
+| GMDCASH | IT GET LONELY | `?artist=gmdcash-it-get-lonely` | `/gmdcash` |
+| GMDCASH | SALT SHAKER | `?artist=gmdcash-salt-shaker` | `/salt-shaker` |
+| Primo Dollaz | Candy Rain YN mix | `?artist=primo-dollaz-candy-rain` | `/primo` |
+| Blu Sauc3 | Blue Pill (Clean) | `?artist=blu-sauc3-blue-pill` | `/blu-sauc3` |
+| Blu Sauc3 feat. 007Murc | Okay (Clean) | `?artist=blu-sauc3-okay` | `/okay` |
+| Blu Sauc3 | Money In The Way (Clean) | `?artist=blu-sauc3-money-in-the-way` | `/money` |
+
+Trouble reuses The Phone’s cover. MKT and Blu Sauc3 use a square crop of the press photo. James Diem and both GMDCASH songs use a type label because no image was attached.
+
 Share links once it is live:
 
 - `https://<project>.pages.dev/jcutta` — pretty path. `jcutta/index.html` has J Cutta’s title, description, and cover baked in for iMessage and Instagram.

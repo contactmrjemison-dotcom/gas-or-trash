@@ -988,13 +988,14 @@
       spotify: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.6 14.4a.6.6 0 0 1-.8.2c-2.3-1.4-5.2-1.7-8.6-.9a.6.6 0 1 1-.3-1.2c3.7-.9 6.9-.5 9.5 1.1a.6.6 0 0 1 .2.8zm1.2-2.7a.8.8 0 0 1-1 .3c-2.6-1.6-6.6-2.1-9.7-1.1a.8.8 0 0 1-.5-1.5c3.5-1.1 8-.6 11 1.3a.8.8 0 0 1 .2 1zm.1-2.8C14.8 9 9.4 8.8 6.6 9.6a1 1 0 1 1-.6-1.8c3.2-1 9.2-.8 12.8 1.1a1 1 0 0 1-1 1.6z"/></svg>',
       appleMusic: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.5 3v10.2a3.2 3.2 0 1 1-1.5-2.7V6.2l-8 1.5v7.2a3.2 3.2 0 1 1-1.5-2.7V5.4z"/></svg>',
       soundcloud: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.6 10.2a4.2 4.2 0 0 0-8.1-1.2 3.2 3.2 0 0 0-1.4 6h9.6a3.4 3.4 0 0 0 0-4.8zM8 9.2v5.6M6.4 10v4.8M4.8 10.6v3.6M3.2 11.2v2.4"/></svg>',
+      audiomack: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 10h2v4H4zm4-3h2v10H8zm4-3h2v16h-2zm4 5h2v6h-2zm4-2h2v10h-2z"/></svg>',
       facebook: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg>',
       website: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.5 9h-3.1a15 15 0 0 0-1.2-5 8.1 8.1 0 0 1 4.3 5zM12 4c.8 1.1 1.6 3 2 5H10c.4-2 1.2-3.9 2-5zM4.5 13a8.1 8.1 0 0 1 0-2h3.2a16 16 0 0 0 0 2zm.8 2h3.1a15 15 0 0 0 1.2 5 8.1 8.1 0 0 1-4.3-5zM12 20c-.8-1.1-1.6-3-2-5h4c-.4 2-1.2 3.9-2 5zm2.4-1a15 15 0 0 0 1.2-5h3.1a8.1 8.1 0 0 1-4.3 5z"/></svg>',
     };
     const SOCIAL_LABELS = {
       instagram: "Instagram", x: "X", tiktok: "TikTok", youtube: "YouTube",
       spotify: "Spotify", appleMusic: "Apple Music", soundcloud: "SoundCloud",
-      facebook: "Facebook", website: "Website",
+      audiomack: "Audiomack", facebook: "Facebook", website: "Website",
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1114,7 +1115,11 @@
       document.querySelectorAll(".label-logo").forEach((img) => { img.src = CONFIG.brand.logo; img.alt = ""; });
       document.querySelectorAll(".label-name").forEach((el) => { el.textContent = CONFIG.artist.name; });
       document.querySelectorAll(".label-song").forEach((el) => { el.textContent = CONFIG.artist.songTitle; });
-      document.querySelectorAll(".label-rel").forEach((el) => { el.textContent = (CONFIG.artist.release || "").toUpperCase(); });
+      document.querySelectorAll(".label-rel").forEach((el) => {
+        const line = (CONFIG.artist.release || "").trim();
+        el.textContent = line.toUpperCase();
+        el.hidden = !line;
+      });
     }
     function mountCassettes() {
       const html = `<div class="shell">
