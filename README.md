@@ -2,19 +2,15 @@
 
 A vertical, phone-first promo page for TrunkBang Sessions’ Gas or Trash, hosted by Jovaun Jemison. Visitors hear the song, then hit **GAS** or **TRASH**. Votes land on one shared tally for this song (`got-jcutta-baddie`), and every open page picks up the new numbers within a few seconds.
 
-The page is static: `index.html`, `assets/`, and this README. Origin stores the git repo. It does not serve the site. Cloudflare Pages is the simplest free host (steps below).
+The page is static: `index.html`, one folder per short path, `assets/`, and this README. Origin stores a copy of the git repo. GitHub Pages serves the public site.
 
 ## Hosting
 
-The published repo is private at `https://origin.cursor.com/git/jovaun-jemison/gas-or-trash.git`. A Pages host cannot see a private Origin repo until you connect an account.
+Live site: `https://contactmrjemison-dotcom.github.io/gas-or-trash/`
 
-**Cloudflare Pages**
+GitHub repo: `https://github.com/contactmrjemison-dotcom/gas-or-trash`
 
-1. Push this repo to GitHub (or GitLab). `gh auth login`, then create a repo named `gas-or-trash` and push `cursor/jcutta-baddie-gas-or-trash-ff22` as `main`.
-2. In the Cloudflare dashboard: Workers & Pages → Create → Pages → Connect to Git → pick `gas-or-trash`.
-3. Build command: leave empty. Build output directory: `/` (the repo root).
-4. Deploy. The site will be `https://<project>.pages.dev`.
-5. Send that hostname. The Open Graph tags still say `REPLACE-WITH-YOUR-DOMAIN` until that hostname is written into `index.html` and `jcutta/index.html`. Link previews stay blank until those absolute `https` URLs are real.
+The site is a project page, so every URL sits under `/gas-or-trash/`. Short paths such as `/jcutta` redirect into `/?artist=` on that same prefix. Open Graph and Twitter image URLs are absolute `https://contactmrjemison-dotcom.github.io/gas-or-trash/...` links. `.github/workflows/pages.yml` publishes the repo root on every push to `main`. GitHub Pages must use **GitHub Actions** as the source.
 
 Every song uses the Cassette look. J Cutta keeps the existing audio, cover, and tally key `got-jcutta-baddie`. Every other song uses its slug as both the artist id and the Abacus vote key.
 
@@ -43,7 +39,7 @@ Share links once it is live:
 - `https://<project>.pages.dev/jcutta` — pretty path. `jcutta/index.html` has J Cutta’s title, description, and cover baked in for iMessage and Instagram.
 - `https://<project>.pages.dev/?artist=jcutta-baddie` — same page.
 
-For each new artist, add `artists/<id>.js` and a folder `<short>/index.html` copied from `jcutta/index.html` with that artist’s title, description, cover URL, and `location.replace("/?artist=<id>")`. Crawlers read the stub. People are sent into the app.
+For each new artist, add `artists/<id>.js` and a folder `<short>/index.html` copied from `jcutta/index.html` with that artist’s title, description, cover URL, and the same redirect script with `?artist=<id>`. The script keeps the `/gas-or-trash/` prefix. Crawlers read the stub. People are sent into the app.
 
 Netlify is the same idea: Add new site → Import from Git → publish directory is the repo root, no build command. Dragging the folder onto [app.netlify.com/drop](https://app.netlify.com/drop) also works, but it is not tied to git.
 
@@ -67,7 +63,7 @@ Per-artist data is one file, `artists/<id>.js`. J Cutta is `artists/jcutta-baddi
 1. Copy that file to `artists/your-artist-song.js`.
 2. Change `id` (this is also the vote namespace), name, song, `songUrl`, `cover`, `release`, socials, and `shareText`. Drop the mp3 and cover anywhere under the site and point the paths at them. `photos: []` until you have press shots; the cover is the hero.
 3. Open `?artist=your-artist-song`. The page loads `artists/<id>.js` for any id other than the built-in demo. Empty social strings stay hidden.
-4. Update the `<meta property="og:…">` tags in `index.html` `<head>` to the same name, song, and description. **Crawlers do not run JavaScript**, so those tags are what iMessage, Slack, Facebook, and X read. After you deploy, replace `REPLACE-WITH-YOUR-DOMAIN` with the real origin, no trailing slash.
+4. Update the `<meta property="og:…">` tags in `index.html` `<head>` to the same name, song, and description. **Crawlers do not run JavaScript**, so those tags are what iMessage, Slack, Facebook, and X read. After you deploy, replace `contactmrjemison-dotcom.github.io/gas-or-trash` with the real origin, no trailing slash.
 
 The show settings (Abacus, Firebase, Supabase, brand art, host) stay in the `CONFIG` block in `index.html`.
 
