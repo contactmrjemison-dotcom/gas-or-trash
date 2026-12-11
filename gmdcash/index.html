@@ -18,8 +18,18 @@
   <link rel="canonical" href="https://contactmrjemison-dotcom.github.io/gas-or-trash/gmdcash">
   <link rel="icon" href="../assets/brand/favicon.png" type="image/png">
   <script>location.replace((function(){var parts=location.pathname.split("/").filter(Boolean);var i=parts.indexOf("gas-or-trash");var root=i>=0?"/"+parts.slice(0,i+1).join("/")+"/":"/";return root+"song.html?artist=gmdcash-it-get-lonely";})());</script>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#14060a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gas or Trash">
 </head>
 <body>
   <p><a href="../song.html?artist=gmdcash-it-get-lonely">GMDCASH — IT GET LONELY</a></p>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('../sw.js');
+}
+</script>
 </body>
 </html>

@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#2a0824">
+  <meta name="theme-color" content="#14060a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gas or Trash">
 
   <!--
     LINK PREVIEWS — crawlers do not run JavaScript.
@@ -73,6 +75,7 @@ html[data-v="5"] .vote.trash, .vote.trash {
 .top .logo { width: 72px !important; height: auto !important; background: #000; border-radius: 8px; }
 
   </style>
+  <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/baddie-cover.jpg" as="image">
@@ -2291,5 +2294,10 @@ html[data-v="5"] .vote.trash, .vote.trash {
   </script>
   <script src="site-config.js"></script>
   <script src="assets/artist-road.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 </body>
 </html>

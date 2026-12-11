@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14060a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gas or Trash">
   <title>Gas or Trash | TrunkBang Sessions</title>
   <meta name="description" content="Vote GAS or TRASH on new music from TrunkBang Sessions, hosted by Jovaun Jemison.">
   <meta property="og:type" content="website">
@@ -18,6 +20,7 @@
   <meta name="twitter:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/merch/logo-primary.png">
   <link rel="canonical" href="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
   <link rel="icon" href="assets/brand/favicon.png" type="image/png">
+  <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <script>
     (function () {
@@ -968,5 +971,10 @@ body.shake { animation: shake .3s linear; }
       pollTimer = setInterval(refreshVotes, 4000);
     })();
   </script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 </body>
 </html>
