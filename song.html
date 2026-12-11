@@ -30,6 +30,49 @@
   <link rel="canonical" href="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
 
   <link rel="icon" href="assets/brand/favicon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+html[data-v="5"] .vote,
+.vote {
+  border: 0 !important;
+  min-height: 118px;
+  border-radius: 20px !important;
+  position: relative;
+  overflow: hidden;
+}
+html[data-v="5"] .vote.gas, .vote.gas {
+  background: linear-gradient(180deg, #ffe14a, #ff6a00 48%, #b01000) !important;
+  color: #2a0600 !important;
+  box-shadow: 0 0 22px rgba(255, 80, 0, .7), inset 0 -10px 16px rgba(80,0,0,.35) !important;
+}
+html[data-v="5"] .vote.trash, .vote.trash {
+  background: linear-gradient(160deg, #f5f7f8, #9aa0a8 42%, #3e434a) !important;
+  color: #16181c !important;
+  box-shadow: inset 0 1px 0 #fff, 0 7px 0 #222 !important;
+}
+.vote-word { font-family: "Anton", Impact, sans-serif !important; font-size: 2rem !important; }
+.road {
+  margin: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #120806;
+  border: 1px solid rgba(255, 90, 0, .45);
+  color: #f6e8c3;
+}
+.road h2 { font-family: "Anton", Impact, sans-serif; margin: 0 0 6px; font-size: 28px; }
+.road-bar { height: 18px; background: #2a2a2a; border-radius: 999px; overflow: hidden; }
+.road-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffb000, #ff2a00); }
+.claim-badge { display: inline-block; background: #f5c525; color: #1a0a08; font-weight: 900; border-radius: 999px; padding: 4px 8px; }
+.road a, .road button, .share-btn {
+  display: inline-block; margin: 6px 6px 0 0; background: linear-gradient(180deg, #ffb000, #ff3b00);
+  color: #1a0604; border: 0; border-radius: 999px; padding: 12px 14px; font-weight: 900; text-decoration: none;
+}
+.share-btn { width: calc(100% - 24px); margin: 10px 12px 0; min-height: 52px; font-family: "Anton", Impact, sans-serif; font-size: 22px; }
+.cert-shot { margin: 12px; }
+.cert-shot img { width: 100%; border-radius: 12px; border: 2px solid #f5c525; }
+.top .logo { width: 72px !important; height: auto !important; background: #000; border-radius: 8px; }
+
+  </style>
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/baddie-cover.jpg" as="image">
@@ -2246,5 +2289,7 @@
 
     init();
   </script>
+  <script src="site-config.js"></script>
+  <script src="assets/artist-road.js"></script>
 </body>
 </html>

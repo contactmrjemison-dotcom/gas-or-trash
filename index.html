@@ -10,12 +10,12 @@
   <meta property="og:title" content="Gas or Trash | TrunkBang Sessions">
   <meta property="og:description" content="Vote GAS or TRASH on new music from TrunkBang Sessions, hosted by Jovaun Jemison.">
   <meta property="og:url" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
-  <meta property="og:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/square-fire-text.jpg">
-  <meta property="og:image:alt" content="Gas or Trash. TrunkBang Sessions.">
+  <meta property="og:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/merch/logo-primary.png">
+  <meta property="og:image:alt" content="Gas or Trash wordmark. TrunkBang Sessions.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gas or Trash | TrunkBang Sessions">
   <meta name="twitter:description" content="Vote GAS or TRASH on new music from TrunkBang Sessions, hosted by Jovaun Jemison.">
-  <meta name="twitter:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/square-fire-text.jpg">
+  <meta name="twitter:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/merch/logo-primary.png">
   <link rel="canonical" href="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
   <link rel="icon" href="assets/brand/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -28,228 +28,234 @@
       }
     })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap" rel="stylesheet">
   <style>
-    @font-face {
-      font-family: "Lilita One";
-      src: url("assets/fonts/lilita-one-latin.woff2") format("woff2");
-      font-display: swap;
-    }
-    :root {
-      --cream: #f6e8c3;
-      --ink: #14080c;
-      --gold: #f5c525;
-      --pink: #e62078;
-      --orange: #ff6a00;
-      --bass: 0;
-      color-scheme: dark;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; background: #070406; color: var(--cream); }
-    body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; min-height: 100svh; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    img { max-width: 100%; }
-    .top {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 14px 8px; position: sticky; top: 0; z-index: 20;
-      background: linear-gradient(#070406, rgba(7,4,6,.92));
-    }
-    .top img { width: 36px; height: 36px; }
-    .brand { font-family: "Lilita One", Impact, sans-serif; letter-spacing: .04em; line-height: 1; }
-    .brand b { display: block; font-size: 18px; }
-    .brand span { display: block; color: var(--gold); font-size: 11px; letter-spacing: .16em; }
-    .nav { margin-left: auto; display: flex; gap: 6px; }
-    .nav a {
-      color: var(--cream); text-decoration: none; font-size: 13px; font-weight: 800;
-      border: 1px solid rgba(246,232,195,.25); border-radius: 999px; padding: 8px 10px;
-    }
-    .stage {
-      position: relative; margin: 0 10px; border-radius: 28px; overflow: hidden;
-      min-height: 46svh; background: #000; isolation: isolate;
-      box-shadow: 0 0 0 2px #2a120c, 0 20px 60px rgba(0,0,0,.45),
-        inset 0 0 90px rgba(255,106,0, calc(var(--bass) * .85));
-    }
-    canvas.viz { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-    .lights {
-      position: absolute; inset: -20%; z-index: 1; pointer-events: none;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(255,106,0,.35), transparent 40%),
-        radial-gradient(circle at 80% 20%, rgba(230,32,120,.28), transparent 42%),
-        radial-gradient(circle at 50% 100%, rgba(245,197,37,.2), transparent 46%);
-      transform: scale(calc(1 + var(--bass) * .06));
-    }
-    .screen {
-      position: relative; z-index: 2; min-height: 46svh;
-      display: grid; place-items: center; padding: 12px 14px 64px;
-    }
-    .cassette { width: min(92%, 460px); aspect-ratio: 1.55; position: relative; filter: drop-shadow(0 16px 24px rgba(0,0,0,.55)); }
-    .shell {
-      position: absolute; inset: 0; border-radius: 18px;
-      background: linear-gradient(180deg, #3a2418, #1a0d0a 40%, #0c0706);
-      border: 3px solid #f5c525; box-shadow: inset 0 0 0 4px #2a140c;
-    }
-    .label {
-      position: absolute; left: 8%; right: 8%; top: 8%; height: 46%;
-      display: grid; grid-template-columns: 42% 1fr; gap: 8px;
-      background: linear-gradient(135deg, #f6e8c3, #e7c98a); color: #1a0a08;
-      border-radius: 8px; padding: 6px; overflow: hidden;
-    }
-    .label img.art { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
-    .label .copy { min-width: 0; }
-    .label .show { font-family: "Lilita One", Impact, sans-serif; font-size: 13px; margin: 0; }
-    .label .who { font-weight: 900; font-size: 16px; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .label .song { margin: 0; font-size: 13px; }
-    .window {
-      position: absolute; left: 10%; right: 10%; bottom: 16%; height: 28%;
-      background: #0a0a0c; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 8%; border: 2px solid #5a4030;
-    }
-    .reel {
-      width: 54px; height: 54px; border-radius: 50%;
-      background: repeating-radial-gradient(circle, #d8d2c6 0 2px, #2a241c 3px 7px);
-      border: 3px solid #111; position: relative;
-    }
-    .reel::after { content: ""; position: absolute; inset: 38%; background: #111; border-radius: 50%; }
-    .reel.spin { animation: spin 1.6s linear infinite; animation-play-state: paused; }
-    body.playing .reel.spin { animation-play-state: running; animation-duration: calc(1.8s - var(--bass) * .8s); }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    video.clip, iframe.clip { width: min(96%, 720px); aspect-ratio: 16/9; border: 0; border-radius: 16px; background: #000; z-index: 2; }
-    .transport {
-      position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3;
-      display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center;
-    }
-    .transport button, .ghost {
-      background: rgba(10,6,6,.72); color: var(--cream); border: 1px solid rgba(246,232,195,.3);
-      border-radius: 999px; min-width: 64px; min-height: 44px; font-weight: 800;
-    }
-    .scrub { width: 100%; accent-color: var(--orange); }
-    .tap {
-      position: absolute; inset: 0; z-index: 4; border: 0; background: rgba(0,0,0,.35);
-      color: white; font-family: "Lilita One", Impact, sans-serif; font-size: 42px; letter-spacing: .04em;
-    }
-    .tap[hidden] { display: none; }
-    .now { padding: 14px 16px 0; }
-    .kicker { margin: 0; color: var(--gold); font-size: 12px; letter-spacing: .18em; font-weight: 800; }
-    h1 { font-family: "Lilita One", Impact, sans-serif; font-size: clamp(36px, 10vw, 64px); line-height: .9; margin: 4px 0; }
-    .song-name { margin: 0; font-size: 20px; }
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .chip { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 8px; background: #2a1218; }
-    .chip.paid { background: var(--gold); color: #1a0a08; }
-    .socials { display: flex; gap: 8px; overflow-x: auto; padding: 12px 14px 4px; scroll-snap-type: x mandatory; }
-    .socials a {
-      flex: 0 0 auto; scroll-snap-align: start; min-height: 52px; display: grid; place-items: center;
-      padding: 0 16px; border-radius: 16px; text-decoration: none; font-weight: 900;
-      background: var(--cream); color: #1a0a08; font-size: 16px;
-    }
-    .votes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px 0; }
-    .vote {
-      min-height: 108px; border: 0; border-radius: 24px; color: white;
-      font-family: "Lilita One", Impact, sans-serif; font-size: 40px; letter-spacing: .04em;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    }
-    .vote small { font-family: "Trebuchet MS", sans-serif; font-size: 14px; letter-spacing: 0; font-weight: 800; }
-    .vote.gas { background: radial-gradient(circle at 50% 0, #ffb000, #e23800 70%); }
-    .vote.trash { background: radial-gradient(circle at 50% 0, #6a6a72, #1c1c22 72%); }
-    .vote.boom { animation: boom .4s cubic-bezier(.2,1.6,.3,1); }
-    @keyframes boom { 40% { transform: scale(1.06) rotate(-1deg); } }
-    body.shake { animation: shake .32s linear; }
-    @keyframes shake {
-      25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-2px); }
-    }
-    .meter { margin: 12px 14px 0; }
-    .bar { height: 18px; border-radius: 999px; display: flex; overflow: hidden; background: #222; }
-    .bar i { display: block; height: 100%; width: 50%; transition: width .45s ease; }
-    .bar .g { background: linear-gradient(90deg, #ffb000, #ff4d00); }
-    .bar .t { background: #3a3a44; }
-    .meter p { margin: 6px 0 0; font-size: 14px; }
-    .super {
-      display: block; width: calc(100% - 28px); margin: 10px 14px 0; min-height: 48px;
-      border-radius: 14px; border: 2px dashed var(--gold); background: transparent; color: var(--gold);
-      font-weight: 900;
-    }
-    .lineup { display: flex; gap: 8px; overflow-x: auto; padding: 14px; }
-    .lineup button {
-      flex: 0 0 92px; border: 0; padding: 0 0 8px; border-radius: 14px; background: #1a0d10; color: var(--cream);
-    }
-    .lineup img { width: 92px; height: 92px; object-fit: cover; border-radius: 14px 14px 0 0; }
-    .lineup b, .lineup span { display: block; font-size: 11px; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lineup .on { outline: 3px solid var(--orange); }
-    .section { padding: 8px 14px 22px; }
-    .section h2 { font-family: "Lilita One", Impact, sans-serif; font-size: 32px; margin: 0 0 8px; }
-    .cards { display: grid; gap: 10px; }
-    .card { background: #1a0d10; border-radius: 18px; padding: 14px; border: 1px solid rgba(246,232,195,.12); }
-    .card h3 { margin: 0 0 4px; }
-    .card p { margin: 0 0 10px; color: #f0d7b0; }
-    .price { color: var(--gold); font-family: "Lilita One", Impact, sans-serif; font-size: 28px; }
-    .card button, .card a.btn {
-      display: inline-block; margin: 4px 6px 0 0; background: var(--orange); color: #1a0a08;
-      border: 0; border-radius: 999px; padding: 12px 14px; font-weight: 900; text-decoration: none;
-    }
-    .card button.soon, .pay-grid button.soon { background: #3a2a22; color: #f6e8c3; }
-    .merch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .tile {
-      border-radius: 18px; min-height: 180px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end;
-      background: #10080a center/cover no-repeat; position: relative; overflow: hidden;
-    }
-    .tile::before {
-      content: ""; position: absolute; inset: 18px 18px 48px; border-radius: 12px;
-      background: radial-gradient(circle at 50% 30%, #ff8a2a, #7a1408 70%);
-    }
-    .tile.hood::before { border-radius: 40px 40px 16px 16px; inset: 16px 20px 50px; }
-    .tile strong { position: relative; font-family: "Lilita One", Impact, sans-serif; font-size: 22px; }
-    .tile em { position: relative; font-style: normal; color: var(--gold); font-weight: 800; }
-    .sheet, .count-pop {
-      position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.72);
-      display: grid; place-items: center; padding: 12px;
-    }
-    .sheet article, .count-card { max-width: 100%; }
-    .sheet[hidden], .count-pop[hidden] { display: none; }
-    .sheet article, .count-card {
-      width: min(520px, 100%); background: #14080c; border: 3px solid var(--orange);
-      border-radius: 24px; padding: 18px 16px 16px; position: relative; max-height: min(88svh, 760px); overflow: auto;
-    }
-    .sheet h2, .count-card h2 { font-family: "Lilita One", Impact, sans-serif; font-size: 34px; margin: 0 0 6px; }
-    .x {
-      position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%;
-      border: 0; background: #2a1218; color: var(--cream); font-size: 26px;
-    }
-    .pay-grid { display: grid; gap: 8px; margin-top: 10px; }
-    .pay-grid button, .count-go, .card button, .card a.btn {
-      white-space: normal; max-width: 100%;
-    }
-    .pay-grid button, .count-go {
-      min-height: 52px; border: 0; border-radius: 14px; background: var(--orange); color: #1a0a08;
-      font-weight: 900; text-align: left; padding: 10px 12px; text-decoration: none; display: block;
-    }
-    .count-go { text-align: center; }
-    .mail { color: var(--gold); }
-    .foot { padding: 10px 14px 28px; color: #c8b49a; font-size: 13px; }
-    .toast {
-      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
-      background: var(--cream); color: #1a0a08; padding: 10px 14px; border-radius: 999px;
-      font-weight: 800; z-index: 50;
-    }
-    .toast[hidden] { display: none; }
-    @media (min-width: 900px) {
-      .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: 8px; align-items: start; padding-right: 10px; }
-      .stage, .screen, .dock, .lineup, .socials { min-width: 0; }
-      .stage, .screen { min-height: 78svh; }
-      .dock { position: sticky; top: 64px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reel.spin, body.shake, .vote.boom { animation: none; }
-    }
-  </style>
+:root {
+  --cream: #f6e8c3;
+  --ink: #070406;
+  --gold: #f5c525;
+  --orange: #ff4d00;
+  --chrome: #d5d8de;
+  --bass: 0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #070406; color: var(--cream); }
+body {
+  min-height: 100svh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255, 80, 0, .35), transparent 42%),
+    radial-gradient(circle at 100% 20%, rgba(80, 80, 90, .2), transparent 30%),
+    #070406;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; }
+.top {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; position: sticky; top: 0; z-index: 20;
+  background: linear-gradient(#070406, rgba(7,4,6,.9));
+  border-bottom: 1px solid rgba(245, 197, 37, .25);
+}
+.mark { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; }
+.nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.nav a {
+  color: var(--cream); text-decoration: none; font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: .08em; font-size: 18px; border: 1px solid rgba(245,197,37,.4);
+  border-radius: 999px; padding: 4px 10px;
+}
+.hero-billboard {
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: 8px; align-items: end;
+  margin: 8px 10px 0; padding: 8px; border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255,60,0,.18), transparent 40%),
+    #10080a;
+  border: 1px solid rgba(255, 90, 0, .45);
+  box-shadow: 0 0 40px rgba(255, 70, 0, .25);
+  position: relative; overflow: hidden;
+}
+.hero-billboard::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255,180,40,.7) 0 1px, transparent 1.6px);
+  background-size: 18px 22px; opacity: .35; animation: sparks 2.8s linear infinite;
+}
+@keyframes sparks { to { background-position: 18px -22px; } }
+.host {
+  width: 100%; height: 220px; object-fit: cover; object-position: center top;
+  background: #070406; border-radius: 16px; position: relative; z-index: 1;
+}
+.hero-copy { position: relative; z-index: 1; padding-bottom: 6px; }
+.wordmark { width: 100%; display: block; filter: drop-shadow(0 8px 16px rgba(255,60,0,.45)); }
+.tag, .hostline { margin: 4px 0 0; font-family: "Anton", Impact, sans-serif; letter-spacing: .04em; }
+.tag { font-size: clamp(18px, 4.6vw, 28px); line-height: .95; }
+.hostline { color: var(--gold); font-size: 14px; font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .12em; }
+.diamond { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; margin-top: 6px; }
+.ticker { overflow: hidden; border-block: 1px solid rgba(245,197,37,.35); background: #120806; margin-top: 8px; }
+.ticker-track { display: flex; gap: 28px; white-space: nowrap; padding: 8px 0; animation: marquee 28s linear infinite; font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .12em; font-size: 18px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.layout { padding-bottom: 8px; }
+.stage {
+  position: relative; margin: 10px; border-radius: 26px; overflow: hidden;
+  min-height: 42svh; background: #000;
+  box-shadow: 0 0 0 2px #3a2010, 0 0 50px rgba(255,80,0,.28), inset 0 0 80px rgba(255,90,0, calc(var(--bass) * .9));
+}
+canvas.viz { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lights { position: absolute; inset: -10%; pointer-events: none;
+  background: radial-gradient(circle at 30% 20%, rgba(255,80,0,.35), transparent 40%), radial-gradient(circle at 70% 80%, rgba(180,180,190,.15), transparent 42%);
+}
+.screen { position: relative; z-index: 2; min-height: 42svh; display: grid; place-items: center; padding: 12px 12px 62px; }
+.cassette { width: min(88%, 420px); aspect-ratio: 1.55; position: relative; }
+.shell { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(180deg, #3a2418, #120806); border: 3px solid var(--gold); }
+.label { position: absolute; left: 8%; right: 8%; top: 8%; height: 46%; display: grid; grid-template-columns: 42% 1fr; gap: 8px; background: #f3e2b8; color: #1a0a08; border-radius: 8px; padding: 6px; }
+.label img.art { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.label .show { font-family: "Anton", Impact, sans-serif; margin: 0; font-size: 13px; }
+.label .who, .label .song { margin: 0; font-weight: 800; }
+.window { position: absolute; left: 10%; right: 10%; bottom: 16%; height: 28%; background: #090909; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; padding: 0 8%; }
+.reel { width: 48px; height: 48px; border-radius: 50%; background: repeating-radial-gradient(circle, #eee 0 2px, #222 3px 7px); }
+.reel.spin { animation: spin 1.4s linear infinite; animation-play-state: paused; }
+body.playing .reel.spin { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+video.clip, iframe.clip { width: min(96%, 640px); aspect-ratio: 16/9; border: 0; border-radius: 12px; background: #000; }
+.transport { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; }
+.transport button { background: #1a0c08; color: var(--cream); border: 1px solid var(--gold); border-radius: 999px; min-height: 42px; min-width: 64px; font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; font-size: 18px; }
+.scrub { width: 100%; accent-color: var(--orange); }
+.tap { position: absolute; inset: 0; z-index: 4; border: 0; background: rgba(0,0,0,.45); color: white; font-family: "Anton", Impact, sans-serif; font-size: 40px; }
+.tap[hidden] { display: none; }
+.now { padding: 4px 14px 0; }
+.kicker { margin: 0; color: var(--gold); font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .18em; }
+h1#who { font-family: "Anton", Impact, sans-serif; font-size: clamp(40px, 12vw, 72px); line-height: .86; margin: 2px 0; }
+.song-name { margin: 0; font-size: 18px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chip { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 8px; background: #2a1210; border: 1px solid rgba(255,80,0,.4); }
+.chip.paid { background: var(--gold); color: #1a0a08; }
+.socials { display: flex; gap: 8px; overflow: auto; padding: 10px 12px; }
+.socials a { flex: 0 0 auto; min-height: 48px; display: grid; place-items: center; padding: 0 14px; border-radius: 12px; background: var(--cream); color: #1a0a08; font-weight: 900; text-decoration: none; }
+.votes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 12px 0; }
+.vote {
+  position: relative; overflow: hidden; min-height: 118px; border: 0; border-radius: 22px; color: #1a0604;
+  font-family: "Anton", Impact, sans-serif; letter-spacing: .04em;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.vote .word { font-size: 46px; line-height: .9; position: relative; z-index: 1; }
+.vote small { font-family: "Trebuchet MS", sans-serif; font-weight: 800; position: relative; z-index: 1; }
+.vote .ico { width: 46px; height: 46px; object-fit: cover; position: relative; z-index: 1; border-radius: 8px; }
+.vote.gas {
+  background: linear-gradient(180deg, #ffe14a, #ff6a00 45%, #c41600);
+  box-shadow: 0 0 24px rgba(255, 80, 0, .75), inset 0 -8px 16px rgba(80, 0, 0, .35);
+  color: #2a0600;
+}
+.vote.gas .flames {
+  position: absolute; inset: auto 0 0; height: 70%;
+  background: radial-gradient(circle at 20% 80%, #fff 0 4px, transparent 6px), radial-gradient(circle at 50% 90%, #ff0 0 6px, transparent 10px), radial-gradient(circle at 80% 80%, #fff 0 3px, transparent 6px);
+  animation: flame 0.7s ease-in-out infinite alternate; opacity: .85;
+}
+@keyframes flame { from { transform: translateY(6px) scaleX(1); } to { transform: translateY(-4px) scaleX(1.05); } }
+.vote.trash {
+  background: linear-gradient(160deg, #f4f6f8, #9aa0a8 40%, #4c5158 70%, #d7dbe0);
+  color: #1a1c20;
+  box-shadow: inset 0 1px 0 #fff, 0 8px 0 #2a2c30, 0 0 18px rgba(200,200,210,.35);
+}
+.vote.trash .lid {
+  position: absolute; top: 8px; left: 18%; right: 18%; height: 14px; border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(#fff, #8d939b); transform-origin: top center; z-index: 2;
+}
+.vote.trash.boom .lid { animation: lid .45s ease; }
+@keyframes lid { 40% { transform: rotateX(-68deg); } }
+.vote.boom { animation: boom .35s ease; }
+@keyframes boom { 40% { transform: scale(1.05); filter: brightness(1.3); } }
+body.shake { animation: shake .3s linear; }
+@keyframes shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.meter { margin: 10px 12px 0; }
+.bar { height: 16px; display: flex; border-radius: 999px; overflow: hidden; background: #222; border: 1px solid #5a4030; }
+.bar i { display: block; height: 100%; width: 50%; transition: width .4s ease; }
+.bar .g { background: linear-gradient(90deg, #ffb000, #ff2a00); }
+.bar .t { background: linear-gradient(90deg, #9aa0a8, #3a3d44); }
+.meter p { margin: 6px 0 0; font-size: 14px; }
+.mega {
+  display: block; width: calc(100% - 24px); margin: 10px 12px 0; min-height: 52px;
+  border-radius: 14px; border: 2px solid var(--gold); background: #1a0c08; color: var(--gold);
+  font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; font-size: 22px;
+}
+.lineup { display: flex; gap: 10px; overflow: auto; padding: 12px; }
+.lineup button { flex: 0 0 132px; border: 0; padding: 0 0 8px; border-radius: 8px; background: #120806; color: var(--cream); text-align: left; box-shadow: 0 10px 20px rgba(0,0,0,.4); }
+.lineup img { width: 132px; height: 168px; object-fit: cover; border-radius: 8px 8px 0 0; display: block; }
+.lineup b, .lineup span { display: block; padding: 0 8px; }
+.lineup b { font-family: "Anton", Impact, sans-serif; font-size: 16px; margin-top: 6px; }
+.lineup span { font-size: 11px; color: var(--gold); }
+.lineup .on { outline: 3px solid var(--orange); }
+.section { padding: 8px 12px 20px; }
+.section h2 { font-family: "Anton", Impact, sans-serif; font-size: 34px; margin: 8px 0; letter-spacing: .02em; }
+.ways { display: grid; gap: 10px; }
+.way { background: linear-gradient(180deg, #1c0c0a, #100806); border: 1px solid rgba(255,90,0,.4); border-radius: 16px; padding: 12px; }
+.way strong { font-family: "Anton", Impact, sans-serif; font-size: 22px; display: block; }
+.way p { margin: 4px 0 8px; }
+.way a, .way button, .card button, .card a.btn, .pay-grid button, .count-go {
+  display: inline-block; margin: 4px 6px 0 0; background: linear-gradient(180deg, #ffb000, #ff3b00); color: #1a0604;
+  border: 0; border-radius: 999px; padding: 12px 14px; font-weight: 900; text-decoration: none; min-height: 44px;
+  white-space: normal; max-width: 100%;
+}
+.way button.ghost, a.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+.cards { display: grid; gap: 10px; }
+.card { background: #140a0c; border-radius: 16px; padding: 12px; border: 1px solid rgba(245,197,37,.25); }
+.price { color: var(--gold); font-family: "Anton", Impact, sans-serif; font-size: 28px; }
+.merch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.merch-grid img { width: 100%; border-radius: 12px; background: #000; display: block; }
+.cert { margin: 8px 12px 16px; }
+.cert img { width: 100%; border-radius: 12px; border: 2px solid var(--gold); }
+.cert figcaption { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; font-size: 18px; }
+.sheet, .count-pop { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.72); display: grid; place-items: center; padding: 12px; }
+.sheet[hidden], .count-pop[hidden] { display: none; }
+.sheet article, .count-card { width: min(520px, 100%); max-height: min(88svh, 760px); overflow: auto; background: #120806; border: 3px solid #ff4d00; border-radius: 22px; padding: 16px; position: relative; }
+.sheet h2, .count-card h2 { font-family: "Anton", Impact, sans-serif; font-size: 34px; margin: 0 0 6px; }
+.x { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #2a1210; color: var(--cream); font-size: 24px; }
+.pay-grid { display: grid; gap: 8px; }
+.rules { font-size: 14px; }
+.mail { color: var(--gold); }
+.foot { padding: 8px 12px 28px; color: #c8b49a; display: flex; gap: 8px; align-items: center; }
+.foot img { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; }
+.toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--gold); color: #1a0a08; padding: 10px 14px; border-radius: 999px; font-weight: 800; z-index: 60; }
+.toast[hidden] { display: none; }
+@media (min-width: 900px) {
+  .hero-billboard { grid-template-columns: 420px 1fr; margin: 12px 16px 0; }
+  .host { height: 360px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 8px; align-items: start; padding-right: 12px; }
+  .stage, .screen, .dock, .lineup, .socials { min-width: 0; }
+  .stage, .screen { min-height: 70svh; }
+  .dock { position: sticky; top: 64px; }
+  .ways { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .vote.gas .flames, .reel.spin, body.shake, .hero-billboard::after { animation: none; }
+}
+
+</style>
 </head>
 <body>
   <header class="top">
-    <img src="assets/brand/logo-diamond.webp" alt="">
-    <div class="brand"><b>GAS OR TRASH</b><span>TRUNKBANG</span></div>
+    <img class="mark" src="assets/brand/trunkbang-diamond-logo.jpg" alt="TrunkBang">
     <nav class="nav">
       <a href="#show">Show</a>
+      <a href="#ways">Vote</a>
       <a href="#services">Services</a>
       <a href="#merch" id="merch-link">Merch</a>
     </nav>
   </header>
+
+  <section class="hero-billboard">
+    <video class="host" autoplay muted loop playsinline poster="assets/brand/host-keyed-poster.png">
+      <source src="assets/brand/host-keyed.webm" type="video/webm">
+      <source src="assets/brand/host-on-fire.mp4" type="video/mp4">
+    </video>
+    <div class="hero-copy">
+      <img class="wordmark" src="assets/brand/merch/logo-primary.png" alt="Gas or Trash">
+      <p class="tag">YOUR MUSIC. OUR VERDICT.</p>
+      <p class="hostline">Hosted by Jovaun Rell Jemison.</p>
+      <img class="diamond" src="assets/brand/trunkbang-diamond-logo.jpg" alt="">
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track">GAS OR TRASH · TONIGHT'S LINEUP</div></div>
 
   <div class="layout" id="show">
     <section class="stage" id="stage">
@@ -271,56 +277,121 @@
         <div class="chips">
           <span class="chip" id="chip-play">Free play ready</span>
           <span class="chip" id="chip-vote">Free vote ready</span>
-          <span class="chip paid" id="chip-paid" hidden>Paid Super Vote ×5</span>
+          <span class="chip paid" id="chip-paid" hidden>Paid Mega Vote ×50</span>
         </div>
       </div>
       <nav class="socials" id="socials" aria-label="Artist socials"></nav>
       <div class="votes">
-        <button type="button" class="vote gas" id="gas">GAS ⛽<small id="gas-n">–</small></button>
-        <button type="button" class="vote trash" id="trash">TRASH 🗑️<small id="trash-n">–</small></button>
+        <button type="button" class="vote gas" id="gas">
+          <span class="flames" aria-hidden="true"></span>
+          <img class="ico" src="assets/brand/gas-can-trash-can.png" alt="" style="object-position:left center">
+          <span class="word">GAS</span>
+          <small id="gas-n">–</small>
+        </button>
+        <button type="button" class="vote trash" id="trash">
+          <span class="lid" aria-hidden="true"></span>
+          <img class="ico" src="assets/brand/gas-can-trash-can.png" alt="" style="object-position:right center">
+          <span class="word">TRASH</span>
+          <small id="trash-n">–</small>
+        </button>
       </div>
       <div class="meter">
         <div class="bar" aria-hidden="true"><i class="g" id="meter-g"></i><i class="t" id="meter-t"></i></div>
         <p id="meter-label">Live tally</p>
       </div>
-      <button type="button" class="super" id="super">Super Vote ×5 · paid · $1.99</button>
+      <button type="button" class="mega" id="super">MEGA VOTE ×50 · send $1.99</button>
       <div class="lineup" id="lineup" aria-label="Lineup"></div>
     </div>
   </div>
 
+  <section class="section" id="ways">
+    <h2>WAYS TO VOTE</h2>
+    <div class="ways">
+      <article class="way">
+        <strong>1 · LIKE + COMMENT + SHARE = 100 VOTES</strong>
+        <p>Like, comment GAS or TRASH, and share the post on TrunkBang Sessions. Free. It gets you on the show, rated by Jovaun on video. Honor system. This does not add 100 to the live counter by itself.</p>
+        <a id="fb-open" href="https://www.facebook.com/Trunkbangsessions/" target="_blank" rel="noopener">Open Facebook</a>
+        <button type="button" id="did-three">I did all 3</button>
+      </article>
+      <article class="way">
+        <strong>2 · 15-SECOND SHOUT-OUT = 10 VOTES</strong>
+        <p>Free. Record a 15-second shout-out and email it.</p>
+        <a id="shout-mail" href="mailto:contacttrunkbang@gmail.com?subject=15%20SEC%20SHOUT-OUT">Email the shout-out</a>
+      </article>
+      <article class="way">
+        <strong>3 · FREE CALL-IN</strong>
+        <p>Google Voice (440) 253-9534. Chime $Trunkbang440.</p>
+        <a id="call-link" href="tel:+14402539534">Call</a>
+        <a id="sms-link" href="sms:+14402539534">Text</a>
+      </article>
+      <article class="way">
+        <strong>4 · VIDEO CALL-IN</strong>
+        <p>Free. No account. Jitsi room.</p>
+        <a id="video-link" href="https://meet.jit.si/GasOrTrashLive" target="_blank" rel="noopener">VIDEO CALL IN</a>
+      </article>
+      <article class="way">
+        <strong>5 · $1.99 MEGA VOTE = 50 VOTES</strong>
+        <p>Paid. Send $1.99 on Cash App with the song in the note. Counts as fifty on the live tally and is labeled paid. Unlimited Pass is still $1.99 for 24 hours.</p>
+        <button type="button" id="open-mega">Send $1.99 · Mega Vote</button>
+      </article>
+      <article class="way">
+        <strong>6 · CERTIFICATE OF AUTHENTICITY</strong>
+        <p>Every participant gets the official certificate signed by Jovaun.</p>
+      </article>
+    </div>
+  </section>
+
+  <figure class="cert">
+    <img src="assets/brand/certificate.jpg" alt="Gas or Trash Certificate of Authenticity signed by Jovaun">
+    <figcaption>Official Gas or Trash Certificate of Authenticity</figcaption>
+  </figure>
+
   <section class="section" id="services">
     <h2>Services for Artists</h2>
-    <p>Promo work from TrunkBang Sessions. Prices are placeholders and can be changed. Paying uses the same payment link as the show.</p>
+    <p>Prices are placeholders in site-config.js. Pay on Cash App. Chime $Trunkbang440 works too.</p>
     <div class="cards" id="services-cards"></div>
   </section>
 
   <section class="section" id="merch">
     <h2>Merch</h2>
-    <p id="merch-copy">Coming soon.</p>
+    <p id="merch-copy">Shop the drop.</p>
     <div class="merch-grid">
-      <div class="tile"><strong>GAS HAT</strong><em>Coming soon</em></div>
-      <div class="tile hood"><strong>TRASH HOODIE</strong><em>Coming soon</em></div>
+      <img src="assets/brand/merch/hat-patch.png" alt="Gas or Trash hat patch">
+      <img src="assets/brand/merch/back-print-hoodie.webp" alt="Hoodie back print">
+      <img src="assets/brand/merch/front-chest-logo.png" alt="Chest logo">
+      <img src="assets/brand/merch/certified-gas-seal.webp" alt="Certified Gas seal">
     </div>
+    <p><a class="btn" id="merch-shop" href="https://trunkbang-sessions-shop.fourthwall.com" target="_blank" rel="noopener">Shop TrunkBang</a></p>
   </section>
 
-  <footer class="foot">TrunkBang Sessions · Gas or Trash · Hosted by Jovaun Jemison</footer>
+  <footer class="foot">
+    <img src="assets/brand/trunkbang-diamond-logo.jpg" alt="">
+    <span>TrunkBang Sessions · Gas or Trash · Jovaun Rell Jemison</span>
+  </footer>
   <p class="toast" id="toast" hidden role="status"></p>
 
   <div class="sheet" id="paywall" hidden>
     <article role="dialog" aria-modal="true" aria-labelledby="pay-title">
       <button type="button" class="x" id="pay-x" aria-label="Close">×</button>
-      <h2 id="pay-title">$1.99</h2>
+      <h2 id="pay-title">WAYS TO VOTE</h2>
       <p id="pay-lead">Your free play or vote on this song is used.</p>
+      <ol class="rules">
+        <li>Like + comment GAS or TRASH + share on Facebook = 100 votes and a spot on the show. Free. Not auto-added to the live tally.</li>
+        <li>15-second shout-out = 10 votes. Email contacttrunkbang@gmail.com.</li>
+        <li>Call or text (440) 253-9534. Chime $Trunkbang440.</li>
+        <li>Video call-in is free.</li>
+        <li>Send $1.99 for a Mega Vote = 50 live votes, or an Unlimited Pass for 24 hours.</li>
+      </ol>
       <div class="pay-grid" id="pay-grid"></div>
-      <p><button type="button" id="paid-return" hidden>I paid — unlock on this phone</button></p>
+      <p><button type="button" id="paid-return" hidden>I sent $1.99 — unlock on this phone</button></p>
     </article>
   </div>
 
   <div class="count-pop" id="count-popup" hidden>
     <div class="count-card" role="dialog" aria-modal="true" aria-labelledby="count-heading">
       <button type="button" class="x" id="count-x" aria-label="Dismiss">×</button>
-      <h2 id="count-heading">Make it count 🔥</h2>
-      <p>Go like, comment GAS or TRASH, and share on TrunkBang Sessions.</p>
+      <h2 id="count-heading">Make it count</h2>
+      <p>Like, comment GAS or TRASH, and share on TrunkBang Sessions. That is 100 votes and a shot at the show.</p>
       <a class="count-go" id="count-go" href="https://www.facebook.com/Trunkbangsessions/" target="_blank" rel="noopener noreferrer">TrunkBang Sessions on Facebook</a>
     </div>
   </div>
@@ -590,6 +661,12 @@
         $("gas-n").textContent = total || gas ? gas.toLocaleString() : "–";
         $("trash-n").textContent = total || trash ? trash.toLocaleString() : "–";
         $("meter-label").textContent = total ? pct + "% GAS · live" : "Be the first on the live tally";
+        const bits = ARTISTS.map((a) => a.id === current().id
+          ? a.name + " " + a.songTitle + " · " + gas + " GAS / " + trash + " TRASH"
+          : a.name + " · " + a.songTitle);
+        const line = bits.join("   ★   ");
+        const track = $("ticker-track");
+        if (track) track.textContent = line + "   ★   " + line;
       }
 
       async function refreshVotes() {
@@ -618,8 +695,8 @@
         socials(artist);
         renderChips(artist);
         renderLineup();
-        const price = money("superVote") || "$1.99";
-        $("super").textContent = "Super Vote ×5 · paid · " + price + " · counts as five live votes";
+        const price = money("megaVote") || "$1.99";
+        $("super").textContent = "MEGA VOTE ×50 · send " + price;
         audio.src = artist.songUrl || "";
         audio.loop = hasPass();
         $("scrub").value = 0;
@@ -664,6 +741,7 @@
             if (!res.ok) throw new Error("tally");
             const data = await res.json();
             last = Number(data.value) || last;
+            if (times > 1) await new Promise((r) => setTimeout(r, 80));
           }
         } catch (err) {
           toast("Couldn’t reach the live tally. Try that vote again.");
@@ -684,7 +762,7 @@
         renderChips(artist);
         refreshVotes();
         showPopup();
-        if (paid) toast("Paid Super Vote ×5 added to the live tally");
+        if (paid) toast("Paid Mega Vote ×50 added to the live tally");
       }
 
       function onVote(side) {
@@ -701,7 +779,7 @@
       function checkout(product) {
         if (!linkReady()) { toast("Coming soon"); return; }
         const artist = current();
-        const note = product + " · " + artist.name + " — " + artist.songTitle;
+        const note = "send " + (money(product) || "$1.99") + " · " + artist.name + " — " + artist.songTitle;
         sessionStorage.setItem("got-pending-pay", JSON.stringify({
           product: product, artistId: artist.id, side: wantedSide, at: Date.now()
         }));
@@ -713,22 +791,27 @@
         const pending = JSON.parse(sessionStorage.getItem("got-pending-pay") || "null");
         const data = loadAccess();
         data.applied = data.applied || {};
-        if (pending && pending.product === "superVote") {
-          const nonce = String(pending.at || "");
-          if (nonce && data.applied[nonce]) { toast("That Super Vote is already in"); return; }
-          if (nonce) data.applied[nonce] = true;
+        const nonce = pending ? String(pending.at || "") : "";
+        if (nonce && data.applied[nonce]) { toast("Already applied on this phone"); return; }
+        if (nonce) data.applied[nonce] = true;
+        sessionStorage.removeItem("got-pending-pay");
+        const product = pending && pending.product;
+        if (product === "megaVote") {
           saveAccess(data);
-          sessionStorage.removeItem("got-pending-pay");
           const at = ARTISTS.findIndex((a) => a.id === pending.artistId);
           if (at >= 0) index = at;
           show(current());
-          cast(pending.side === "trash" ? "trash" : "gas", 5, true);
+          cast(pending.side === "trash" ? "trash" : "gas", 50, true);
+        } else if (!product || product === "unlimitedPass") {
+          data.passUntil = Date.now() + 24 * 60 * 60 * 1000;
+          saveAccess(data);
+          toast("Unlimited pass is on for 24 hours");
+        } else {
+          saveAccess(data);
+          toast("Noted. Cash App $Trunkbang, amount and song in the note. Chime $Trunkbang440 works too.");
         }
-        data.passUntil = Date.now() + 24 * 60 * 60 * 1000;
-        saveAccess(data);
-        if (!pending || pending.product !== "superVote") toast("Unlimited pass is on for 24 hours");
         renderChips(current());
-        audio.loop = true;
+        audio.loop = hasPass();
         const clean = new URL(location.href);
         clean.searchParams.delete("paid");
         history.replaceState(null, "", clean);
@@ -736,10 +819,10 @@
 
       function fillPaywall() {
         const products = [
-          ["unlimitedPass", "Unlimited Pass", "Unlimited replays and votes for 24 hours on this phone."],
-          ["superVote", "Super Vote ×5", "One paid vote that counts as five on the live tally. Labeled paid."],
-          ["skipTheLine", "Skip the Line", "Put this song on the next live Gas or Trash show."],
-          ["tip", "Tip the Artist / Fill their Gas Tank", "A tip that fills their gas tank through the show link."]
+          ["unlimitedPass", "Unlimited Pass", "Send $1.99. Unlimited replays and votes for 24 hours on this phone."],
+          ["megaVote", "Mega Vote ×50", "Send $1.99. One paid vote that counts as fifty on the live tally. Labeled paid."],
+          ["skipTheLine", "Skip the Line", "Send $1.99. Put this song on the next live Gas or Trash show."],
+          ["tip", "Tip the Artist / Fill their Gas Tank", "Send $1.99 with the artist name in the Cash App note."]
         ];
         const grid = $("pay-grid");
         grid.innerHTML = "";
@@ -748,7 +831,7 @@
           button.type = "button";
           const price = money(key) || "$1.99";
           button.className = linkReady() ? "" : "soon";
-          button.textContent = title + " · " + price + (linkReady() ? "" : " · Coming soon");
+          button.textContent = linkReady() ? title + " · send " + price : title + " · Coming soon";
           button.addEventListener("click", () => checkout(key));
           const note = document.createElement("p");
           note.textContent = blurb;
@@ -800,7 +883,9 @@
           link.href = href;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          $("merch-copy").textContent = "Hats and hoodies are up.";
+          $("merch-copy").textContent = "Hats, hoodies, and the Certified Gas seal.";
+          const shop = $("merch-shop");
+          if (shop) { shop.href = href; shop.target = "_blank"; }
         } else {
           link.href = "#merch";
           $("merch-copy").textContent = "Coming soon. The hat and hoodie drop will live on this link once MERCH_URL is set.";
@@ -841,7 +926,15 @@
       $("count-x").addEventListener("click", hidePopup);
       $("count-popup").addEventListener("click", (event) => { if (event.target.id === "count-popup") hidePopup(); });
       $("paid-return").addEventListener("click", claimPaid);
-      $("count-go").href = SITE.facebook || $("count-go").href;
+      if (SITE.facebook) { $("fb-open").href = SITE.facebook; $("count-go").href = SITE.facebook; }
+      if (SITE.PHONE) { $("call-link").href = "tel:" + SITE.PHONE; $("sms-link").href = "sms:" + SITE.PHONE; }
+      if (SITE.VIDEO_CALL_URL) $("video-link").href = SITE.VIDEO_CALL_URL;
+      $("shout-mail").href = "mailto:" + (SITE.email || "contacttrunkbang@gmail.com") + "?subject=" + encodeURIComponent("15 SEC SHOUT-OUT");
+      $("did-three").addEventListener("click", () => {
+        try { localStorage.setItem("got-fb-trio", "1"); } catch (err) { /* ignore */ }
+        toast("Logged on this phone. 100 votes is the show rule. Not added to the live tally.");
+      });
+      $("open-mega").addEventListener("click", () => checkout("megaVote"));
       audio.addEventListener("timeupdate", () => {
         if (!audio.duration) return;
         $("scrub").value = String(Math.round((audio.currentTime / audio.duration) * 1000));
