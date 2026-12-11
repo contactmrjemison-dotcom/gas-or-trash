@@ -12,12 +12,12 @@
   <meta property="og:title" content="Gas or Trash | TrunkBang Sessions">
   <meta property="og:description" content="Vote GAS or TRASH on new music from TrunkBang Sessions, hosted by Jovaun Jemison.">
   <meta property="og:url" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
-  <meta property="og:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/merch/logo-primary.png">
-  <meta property="og:image:alt" content="Gas or Trash wordmark. TrunkBang Sessions.">
+  <meta property="og:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/hero-host-pointing.jpg">
+  <meta property="og:image:alt" content="Gas or Trash. Jovaun pointing between the flaming GAS sign and the metal TRASH box.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gas or Trash | TrunkBang Sessions">
   <meta name="twitter:description" content="Vote GAS or TRASH on new music from TrunkBang Sessions, hosted by Jovaun Jemison.">
-  <meta name="twitter:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/merch/logo-primary.png">
+  <meta name="twitter:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/hero-host-pointing.jpg">
   <link rel="canonical" href="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
   <link rel="icon" href="assets/brand/favicon.png" type="image/png">
   <link rel="manifest" href="manifest.json">
@@ -253,6 +253,11 @@ body.shake { animation: shake .3s linear; }
 .price { color: var(--gold); font-family: "Anton", Impact, sans-serif; font-size: 28px; }
 .merch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .merch-grid img { width: 100%; border-radius: 12px; background: #000; display: block; }
+.merch-card { background: #0a060c; border: 1px solid rgba(255, 90, 0, .5); border-radius: 16px; padding: 8px; }
+.merch-card img { height: 180px; object-fit: contain; background: #111; }
+.merch-card h3 { margin: 8px 0 0; font-size: 16px; }
+.merch-card .price { margin: 2px 0 8px; color: var(--gold); font-family: "Anton", Impact, sans-serif; font-size: 26px; }
+.merch-card a { display: inline-block; background: linear-gradient(180deg, #ffb000, #ff3b00); color: #1a0604; font-weight: 900; text-decoration: none; border-radius: 999px; padding: 10px 14px; }
 .cert { margin: 8px 12px 16px; }
 .cert img { width: 100%; border-radius: 12px; border: 2px solid var(--gold); }
 .cert figcaption { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; font-size: 18px; }
@@ -298,7 +303,7 @@ body.shake { animation: shake .3s linear; }
   </header>
 
   <section class="hero-billboard">
-    <img class="promo" src="assets/brand/promo-host-flaming-logo.jpg" alt="Gas or Trash. Your music. Our verdict. Hosted by Jovaun Rell Jemison.">
+    <img class="promo" src="assets/brand/hero-host-pointing.jpg" alt="Gas or Trash. Jovaun in the studio, pointing, with the flaming GAS sign and the metal TRASH box.">
     <button type="button" class="speaker" id="speaker" aria-pressed="false" aria-label="Play welcome">🔊</button>
   </section>
   <section class="show-band" aria-label="The Show">
@@ -409,6 +414,18 @@ body.shake { animation: shake .3s linear; }
     <h2>Merch</h2>
     <p id="merch-copy">Shop the drop.</p>
     <div class="merch-grid">
+      <article class="merch-card">
+        <img src="assets/brand/merch/hat-flame-gas.jpg" alt="Gas or Trash Flame Cap, black dad hat with a flaming gas can and trash can">
+        <h3>Gas or Trash Flame Cap</h3>
+        <p class="price">$30</p>
+        <a href="https://trunkbang-sessions-shop.fourthwall.com" target="_blank" rel="noopener">Shop Now</a>
+      </article>
+      <article class="merch-card">
+        <img src="assets/brand/merch/hat-red-gas.jpg" alt="Gas or Trash Classic Cap, black dad hat with a red gas can and silver trash can">
+        <h3>Gas or Trash Classic Cap</h3>
+        <p class="price">$30</p>
+        <a href="https://trunkbang-sessions-shop.fourthwall.com" target="_blank" rel="noopener">Shop Now</a>
+      </article>
       <img src="assets/brand/merch/hat-patch.png" alt="Gas or Trash hat patch">
       <img src="assets/brand/merch/back-print-hoodie.webp" alt="Hoodie back print">
       <img src="assets/brand/merch/front-chest-logo.png" alt="Chest logo">

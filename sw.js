@@ -1,4 +1,4 @@
-const CACHE = "got-pwa-v3";
+const CACHE = "got-pwa-v4";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -10,7 +10,7 @@ const PRECACHE = [
   "./assets/artist-road.js",
   "./assets/brand/favicon.png",
   "./assets/brand/apple-touch-icon.png",
-  "./assets/brand/promo-host-flaming-logo.jpg",
+  "./assets/brand/hero-host-pointing.jpg",
   "./assets/brand/promo-studio-flyer.webp",
   "./assets/brand/gas-trash-cans-fire.webp",
   "./assets/audio/welcome.mp3",
@@ -27,6 +27,8 @@ const PRECACHE = [
   "./assets/brand/gallery/wordmark-thumb.webp",
   "./assets/brand/gallery/hoodie-thumb.webp",
   "./assets/brand/gallery/hat-thumb.webp",
+  "./assets/brand/gallery/hat-flame-thumb.webp",
+  "./assets/brand/gallery/hat-red-thumb.webp",
   "./assets/brand/gallery/chest-thumb.webp",
   "./assets/brand/gallery/seal-thumb.webp",
   "./assets/brand/gallery/host-fire-poster.jpg",

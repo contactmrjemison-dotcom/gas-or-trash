@@ -52,6 +52,16 @@ window.GOT_GALLERY = [
     full: { webp: "assets/brand/gallery/hoodie-full.webp", jpg: "assets/brand/gallery/hoodie-full.jpg" }
   },
   {
+    alt: "Gas or Trash Flame Cap",
+    thumb: { webp: "assets/brand/gallery/hat-flame-thumb.webp", jpg: "assets/brand/gallery/hat-flame-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/hat-flame-full.webp", jpg: "assets/brand/gallery/hat-flame-full.jpg" }
+  },
+  {
+    alt: "Gas or Trash Classic Cap",
+    thumb: { webp: "assets/brand/gallery/hat-red-thumb.webp", jpg: "assets/brand/gallery/hat-red-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/hat-red-full.webp", jpg: "assets/brand/gallery/hat-red-full.jpg" }
+  },
+  {
     alt: "Hat patch",
     thumb: { webp: "assets/brand/gallery/hat-thumb.webp", jpg: "assets/brand/gallery/hat-thumb.jpg" },
     full: { webp: "assets/brand/gallery/hat-full.webp", jpg: "assets/brand/gallery/hat-full.jpg" }
