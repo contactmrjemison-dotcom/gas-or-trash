@@ -1,4 +1,4 @@
-const CACHE = "got-pwa-v4";
+const CACHE = "got-pwa-v5";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -32,6 +32,16 @@ const PRECACHE = [
   "./assets/brand/gallery/chest-thumb.webp",
   "./assets/brand/gallery/seal-thumb.webp",
   "./assets/brand/gallery/host-fire-poster.jpg",
+  "./assets/brand/gallery/b2-hype-thumb.webp",
+  "./assets/brand/gallery/b2-friday-thumb.webp",
+  "./assets/brand/gallery/b2-straight-trash-thumb.webp",
+  "./assets/brand/gallery/b2-question-thumb.webp",
+  "./assets/brand/gallery/b2-cleveland-thumb.webp",
+  "./assets/brand/gallery/b2-neon-logo-thumb.webp",
+  "./assets/brand/gallery/b2-submit-banner-thumb.webp",
+  "./assets/brand/gallery/b2-lego-remix-thumb.webp",
+  "./assets/brand/gallery/b2-stills-thumb.webp",
+  "./assets/brand/gallery/b2-trunk-studio-thumb.webp",
 ];
 
 self.addEventListener("install", (event) => {

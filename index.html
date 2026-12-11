@@ -98,6 +98,26 @@ img { max-width: 100%; }
 }
 .show-band { margin: 10px 10px 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 70, 0, .28); }
 .show-band img { width: 100%; height: auto; max-height: 420px; object-fit: contain; object-position: center; display: block; background: #050308; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.section h2 { animation: neon 2.8s ease-in-out infinite; }
+@keyframes neon { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 0 8px rgba(255, 80, 0, .85)); } }
+.reel-show { margin: 10px; overflow: hidden; border-radius: 18px; border: 1px solid rgba(255, 60, 120, .45); position: relative; }
+.reel-track { display: flex; transition: transform .5s ease; }
+.reel-track img { width: 100%; flex: 0 0 100%; height: 220px; object-fit: contain; background: #050308; }
+.watch {
+  display: inline-block; margin-top: 8px; padding: 14px 18px; border-radius: 999px;
+  background: linear-gradient(180deg, #ff4d6a, #c4004a); color: white; font-weight: 900; text-decoration: none;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 50% { transform: scale(1.04); box-shadow: 0 0 18px rgba(255, 40, 80, .7); } }
+.verdicts, .features, .bts { display: grid; gap: 10px; }
+.verdicts figure, .features article, .bts figure { margin: 0; background: #0a060c; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 90, 0, .4); }
+.verdicts img, .features img, .bts img, .submit-banner, .neon-break { width: 100%; height: auto; display: block; object-fit: contain; background: #050308; }
+.verdicts figure.gas:hover img, .verdicts figure.gas:focus-within img { filter: saturate(1.3) drop-shadow(0 0 12px rgba(255, 80, 0, .8)); }
+.verdicts figure.trash:hover img, .verdicts figure.trash:focus-within img { filter: grayscale(.35) brightness(.85); }
+.neon-break { max-width: 280px; margin: 8px auto; }
+.submit-banner { border-radius: 16px; }
 .cans-accent { display: block; width: min(100% - 24px, 480px); margin: 8px auto 0; filter: drop-shadow(0 0 18px rgba(255, 90, 0, .35)); }
 .hero-billboard::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -283,9 +303,12 @@ body.shake { animation: shake .3s linear; }
   .ways { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: repeat(3, 1fr); }
   .gallery img, .gallery video { height: 220px; }
+  .verdicts, .features, .bts { grid-template-columns: 1fr 1fr; }
+  .reel-track img { height: 420px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track, .vote.gas .flames, .reel.spin, body.shake, .hero-billboard::after, .atmosphere { animation: none; }
+  .ticker-track, .vote.gas .flames, .reel.spin, body.shake, .hero-billboard::after, .atmosphere, .section h2, .watch, .reveal { animation: none; }
+  .reveal { opacity: 1; transform: none; }
 }
 
 </style>
@@ -309,6 +332,9 @@ body.shake { animation: shake .3s linear; }
   <section class="show-band" aria-label="The Show">
     <img src="assets/brand/promo-studio-flyer.webp" alt="TrunkBang Sessions studio flyer">
   </section>
+  <div class="reel-show reveal" id="promo-reel" aria-label="Promo reel">
+    <div class="reel-track" id="promo-track"></div>
+  </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track">GAS OR TRASH · TONIGHT'S LINEUP</div></div>
 
   <div class="layout" id="show">
@@ -356,6 +382,53 @@ body.shake { animation: shake .3s linear; }
       <div class="lineup" id="lineup" aria-label="Lineup"></div>
     </div>
   </div>
+
+  <section class="section reveal" id="next-show">
+    <h2>NEXT SHOW</h2>
+    <img src="assets/brand/batch2/friday.webp" alt="Friday night Gas or Trash. Doors 9 PM. Hosted by Jovaun Rell Jemison." width="1024" height="1024" loading="lazy">
+    <p>Friday night. Doors at 9 PM. Live music, review, and the trunk bang competition. Hosted by Jovaun Rell Jemison.</p>
+    <a class="watch" id="watch-live" href="https://meet.jit.si/GasOrTrashLive" target="_blank" rel="noopener">Watch Live</a>
+  </section>
+
+  <section class="section reveal" id="submit">
+    <h2>Submit your song — FREE</h2>
+    <a id="submit-link" href="mailto:contacttrunkbang@gmail.com?subject=Submit%20your%20song">
+      <img class="submit-banner" src="assets/brand/batch2/submit-banner.webp" alt="Gas or Trash. Free to submit." width="1600" height="533" loading="lazy">
+    </a>
+  </section>
+
+  <section class="section reveal" id="verdicts">
+    <h2>Verdicts</h2>
+    <div class="verdicts">
+      <figure class="gas"><img src="assets/brand/batch2/question.webp" alt="Gas or Trash?" width="1600" height="900" loading="lazy"></figure>
+      <figure class="trash"><img src="assets/brand/batch2/straight-trash.webp" alt="Straight Trash verdict" width="1600" height="900" loading="lazy"></figure>
+      <figure class="gas"><img src="assets/brand/batch2/hype.webp" alt="Jovaun hyped in flames with the Gas or Trash banner" width="1600" height="900" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section reveal" id="winners">
+    <h2>Featured / Winners</h2>
+    <div class="features">
+      <article>
+        <img src="assets/brand/batch2/cleveland.webp" alt="MGK featuring Doe Boy, 06 Cleveland. Winner gets a custom video and a DJ Gang and Them remix." width="1600" height="900" loading="lazy">
+        <p>MGK ft. Doe Boy — 06 Cleveland. Winner gets a custom video and a remix by DJ Gang &amp; Them.</p>
+      </article>
+      <article>
+        <img src="assets/brand/batch2/lego-remix.webp" alt="GMD Cash, It Gets Lonely, Lego edition. Remix by DJ Gang and Them." width="1600" height="1600" loading="lazy">
+        <p>GMD Cash — It Gets Lonely, Lego edition. Remix by DJ Gang &amp; Them.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="bts">
+    <h2>Behind the scenes</h2>
+    <div class="bts">
+      <figure><img src="assets/brand/batch2/stills.webp" alt="Stills from the Gas or Trash show" width="1600" height="600" loading="lazy"></figure>
+      <figure><img src="assets/brand/batch2/trunk-studio.webp" alt="Trunk with subwoofers and the laptop studio" width="1600" height="900" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <img class="neon-break" src="assets/brand/batch2/neon-logo.webp" alt="" width="800" height="800" loading="lazy">
 
   <section class="section" id="ways">
     <h2>WAYS TO VOTE</h2>
@@ -571,6 +644,7 @@ body.shake { animation: shake .3s linear; }
         osc.stop(ctx.currentTime + duration + 0.02);
       }
       function playSfx(side) {
+        if (!window.GOT_SOUND || !window.GOT_SOUND.unlocked || window.GOT_SOUND.muted) return;
         ensureAudio();
         if (!ctx) return;
         if (side === "gas") {
@@ -998,7 +1072,13 @@ body.shake { animation: shake .3s linear; }
       $("paid-return").addEventListener("click", claimPaid);
       if (SITE.facebook) { $("fb-open").href = SITE.facebook; $("count-go").href = SITE.facebook; }
       if (SITE.PHONE) { $("call-link").href = "tel:" + SITE.PHONE; $("sms-link").href = "sms:" + SITE.PHONE; }
-      if (SITE.VIDEO_CALL_URL) $("video-link").href = SITE.VIDEO_CALL_URL;
+      if (SITE.VIDEO_CALL_URL) {
+        $("video-link").href = SITE.VIDEO_CALL_URL;
+        var watch = $("watch-live");
+        if (watch) watch.href = SITE.VIDEO_CALL_URL;
+      }
+      var submit = $("submit-link");
+      if (submit) submit.href = "mailto:" + (SITE.email || "contacttrunkbang@gmail.com") + "?subject=" + encodeURIComponent("Submit your song");
       $("shout-mail").href = "mailto:" + (SITE.email || "contacttrunkbang@gmail.com") + "?subject=" + encodeURIComponent("15 SEC SHOUT-OUT");
       $("did-three").addEventListener("click", () => {
         try { localStorage.setItem("got-fb-trio", "1"); } catch (err) { /* ignore */ }
@@ -1040,6 +1120,78 @@ body.shake { animation: shake .3s linear; }
       pollTimer = setInterval(refreshVotes, 4000);
     })();
   </script>
+<script>
+(function () {
+  var slides = [
+    ["assets/brand/batch2/hype.webp", "Jovaun hyped in flames"],
+    ["assets/brand/batch2/friday.webp", "Friday night flyer"],
+    ["assets/brand/batch2/question.webp", "Gas or Trash?"],
+    ["assets/brand/batch2/cleveland.webp", "06 Cleveland"],
+    ["assets/brand/batch2/lego-remix.webp", "Lego remix"],
+    ["assets/brand/batch2/trunk-studio.webp", "Trunk studio"]
+  ];
+  var track = document.getElementById("promo-track");
+  var reel = document.getElementById("promo-reel");
+  if (!track) return;
+  slides.forEach(function (slide, i) {
+    var img = document.createElement("img");
+    img.src = slide[0];
+    img.alt = slide[1];
+    if (i > 0) img.loading = "lazy";
+    track.appendChild(img);
+  });
+  var i = 0;
+  var timer = 0;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    track.style.transform = "translateX(" + (-i * 100) + "%)";
+  }
+  function start() {
+    if (reduce) return;
+    clearInterval(timer);
+    timer = setInterval(function () { go(i + 1); }, 4500);
+  }
+  reel.addEventListener("mouseenter", function () { clearInterval(timer); });
+  reel.addEventListener("mouseleave", start);
+  reel.addEventListener("touchstart", function () { clearInterval(timer); }, { passive: true });
+  var x0 = 0;
+  reel.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  reel.addEventListener("touchend", function (e) {
+    var dx = e.changedTouches[0].clientX - x0;
+    if (dx > 40) go(i - 1);
+    if (dx < -40) go(i + 1);
+    start();
+  });
+  start();
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) entry.target.classList.add("in"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+  document.querySelectorAll(".nav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (!window.GOT_SOUND || !window.GOT_SOUND.unlocked || window.GOT_SOUND.muted) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.value = 220;
+      gain.gain.setValueAtTime(0.03, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.08);
+    });
+  });
+})();
+</script>
 <div class="lightbox" id="lightbox" hidden>
   <button type="button" id="lb-x" aria-label="Close">×</button>
   <div id="lb-frame"></div>
@@ -1155,14 +1307,17 @@ body.shake { animation: shake .3s linear; }
     btn.addEventListener("click", function (event) {
       event.stopPropagation();
       muted = !muted;
+      window.GOT_SOUND.muted = muted;
+      window.GOT_SOUND.unlocked = true;
       if (muted) audio.pause();
       else playWelcome(true);
       paint();
     });
   }
   paint();
-  playWelcome(false);
+  window.GOT_SOUND = { muted: false, unlocked: false };
   function firstGesture() {
+    window.GOT_SOUND.unlocked = true;
     playWelcome(false);
     document.removeEventListener("pointerdown", firstGesture, true);
     document.removeEventListener("keydown", firstGesture, true);

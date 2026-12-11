@@ -2,6 +2,56 @@
    gas-trash-cans-green.png in the source folder is the same image as the fire cans, so it is one tile. */
 window.GOT_GALLERY = [
   {
+    alt: "Jovaun hyped in flames with the Gas or Trash banner",
+    thumb: { webp: "assets/brand/gallery/b2-hype-thumb.webp", jpg: "assets/brand/gallery/b2-hype-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-hype-full.webp", jpg: "assets/brand/gallery/b2-hype-full.jpg" }
+  },
+  {
+    alt: "Friday night special guests flyer",
+    thumb: { webp: "assets/brand/gallery/b2-friday-thumb.webp", jpg: "assets/brand/gallery/b2-friday-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-friday-full.webp", jpg: "assets/brand/gallery/b2-friday-full.jpg" }
+  },
+  {
+    alt: "Straight Trash verdict",
+    thumb: { webp: "assets/brand/gallery/b2-straight-trash-thumb.webp", jpg: "assets/brand/gallery/b2-straight-trash-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-straight-trash-full.webp", jpg: "assets/brand/gallery/b2-straight-trash-full.jpg" }
+  },
+  {
+    alt: "Gas or Trash question thumbnail",
+    thumb: { webp: "assets/brand/gallery/b2-question-thumb.webp", jpg: "assets/brand/gallery/b2-question-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-question-full.webp", jpg: "assets/brand/gallery/b2-question-full.jpg" }
+  },
+  {
+    alt: "MGK featuring Doe Boy, 06 Cleveland",
+    thumb: { webp: "assets/brand/gallery/b2-cleveland-thumb.webp", jpg: "assets/brand/gallery/b2-cleveland-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-cleveland-full.webp", jpg: "assets/brand/gallery/b2-cleveland-full.jpg" }
+  },
+  {
+    alt: "Pink neon Gas or Trash logo",
+    thumb: { webp: "assets/brand/gallery/b2-neon-logo-thumb.webp", jpg: "assets/brand/gallery/b2-neon-logo-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-neon-logo-full.webp", jpg: "assets/brand/gallery/b2-neon-logo-full.jpg" }
+  },
+  {
+    alt: "Free to submit neon banner",
+    thumb: { webp: "assets/brand/gallery/b2-submit-banner-thumb.webp", jpg: "assets/brand/gallery/b2-submit-banner-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-submit-banner-full.webp", jpg: "assets/brand/gallery/b2-submit-banner-full.jpg" }
+  },
+  {
+    alt: "GMD Cash It Gets Lonely Lego remix",
+    thumb: { webp: "assets/brand/gallery/b2-lego-remix-thumb.webp", jpg: "assets/brand/gallery/b2-lego-remix-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-lego-remix-full.webp", jpg: "assets/brand/gallery/b2-lego-remix-full.jpg" }
+  },
+  {
+    alt: "Show stills",
+    thumb: { webp: "assets/brand/gallery/b2-stills-thumb.webp", jpg: "assets/brand/gallery/b2-stills-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-stills-full.webp", jpg: "assets/brand/gallery/b2-stills-full.jpg" }
+  },
+  {
+    alt: "Trunk with subwoofers and the laptop studio",
+    thumb: { webp: "assets/brand/gallery/b2-trunk-studio-thumb.webp", jpg: "assets/brand/gallery/b2-trunk-studio-thumb.jpg" },
+    full: { webp: "assets/brand/gallery/b2-trunk-studio-full.webp", jpg: "assets/brand/gallery/b2-trunk-studio-full.jpg" }
+  },
+  {
     alt: "Gas or Trash promo with Jovaun and the flaming logo",
     thumb: { webp: "assets/brand/gallery/promo-host-thumb.webp", jpg: "assets/brand/gallery/promo-host-thumb.jpg" },
     full: { webp: "assets/brand/gallery/promo-host-full.webp", jpg: "assets/brand/gallery/promo-host-full.jpg" }
