@@ -1,4 +1,4 @@
-const CACHE = "got-pwa-v1";
+const CACHE = "got-pwa-v3";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -10,6 +10,26 @@ const PRECACHE = [
   "./assets/artist-road.js",
   "./assets/brand/favicon.png",
   "./assets/brand/apple-touch-icon.png",
+  "./assets/brand/promo-host-flaming-logo.jpg",
+  "./assets/brand/promo-studio-flyer.webp",
+  "./assets/brand/gas-trash-cans-fire.webp",
+  "./assets/audio/welcome.mp3",
+  "./assets/audio/welcome-back.mp3",
+  "./assets/gallery.js",
+  "./assets/brand/gallery/promo-host-thumb.webp",
+  "./assets/brand/gallery/studio-flyer-thumb.webp",
+  "./assets/brand/gallery/greenscreen-thumb.webp",
+  "./assets/brand/gallery/cans-fire-thumb.webp",
+  "./assets/brand/gallery/chrome-logo-thumb.webp",
+  "./assets/brand/gallery/certificate-new-thumb.webp",
+  "./assets/brand/gallery/show-flyer-thumb.webp",
+  "./assets/brand/gallery/diamond-logo-thumb.webp",
+  "./assets/brand/gallery/wordmark-thumb.webp",
+  "./assets/brand/gallery/hoodie-thumb.webp",
+  "./assets/brand/gallery/hat-thumb.webp",
+  "./assets/brand/gallery/chest-thumb.webp",
+  "./assets/brand/gallery/seal-thumb.webp",
+  "./assets/brand/gallery/host-fire-poster.jpg",
 ];
 
 self.addEventListener("install", (event) => {

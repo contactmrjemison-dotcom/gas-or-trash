@@ -50,10 +50,23 @@ body {
   min-height: 100svh;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   background:
-    radial-gradient(circle at 50% -10%, rgba(255, 80, 0, .35), transparent 42%),
-    radial-gradient(circle at 100% 20%, rgba(80, 80, 90, .2), transparent 30%),
-    #070406;
+    radial-gradient(ellipse at 12% 0%, rgba(255, 70, 0, .42), transparent 46%),
+    radial-gradient(ellipse at 100% 8%, rgba(150, 20, 180, .32), transparent 38%),
+    radial-gradient(ellipse at 0% 80%, rgba(180, 16, 24, .22), transparent 42%),
+    linear-gradient(165deg, #1a0610 0%, #050308 42%, #140804 100%);
 }
+.atmosphere {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 170, 50, .9) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 80, 20, .55) 0 1px, transparent 2px);
+  background-size: 120px 180px, 80px 140px;
+  background-position: 0 0, 40px 60px;
+  animation: embers 9s linear infinite;
+  opacity: .55;
+}
+@keyframes embers { to { background-position: 40px -180px, 10px -140px; } }
+.top, .hero-billboard, .show-band, .ticker, .layout, .section, .cert, .foot { position: relative; z-index: 1; }
 button, a { -webkit-tap-highlight-color: transparent; }
 img { max-width: 100%; }
 .top {
@@ -70,15 +83,22 @@ img { max-width: 100%; }
   border-radius: 999px; padding: 4px 10px;
 }
 .hero-billboard {
-  display: grid; grid-template-columns: .9fr 1.1fr; gap: 8px; align-items: end;
-  margin: 8px 10px 0; padding: 8px; border-radius: 22px;
-  background:
-    linear-gradient(180deg, rgba(255,60,0,.18), transparent 40%),
-    #10080a;
-  border: 1px solid rgba(255, 90, 0, .45);
-  box-shadow: 0 0 40px rgba(255, 70, 0, .25);
+  display: block;
+  margin: 8px 10px 0; padding: 0; border-radius: 22px;
+  background: #050308;
+  border: 1px solid rgba(255, 90, 0, .55);
+  box-shadow: 0 0 36px rgba(255, 70, 0, .35), 0 0 70px rgba(120, 20, 180, .22);
   position: relative; overflow: hidden;
 }
+.promo { width: 100%; height: auto; display: block; object-fit: contain; background: #050308; }
+.speaker {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 180, 40, .75);
+  background: rgba(8, 4, 8, .72); color: #f6e8c3; font-size: 18px;
+}
+.show-band { margin: 10px 10px 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 70, 0, .28); }
+.show-band img { width: 100%; height: auto; max-height: 420px; object-fit: contain; object-position: center; display: block; background: #050308; }
+.cans-accent { display: block; width: min(100% - 24px, 480px); margin: 8px auto 0; filter: drop-shadow(0 0 18px rgba(255, 90, 0, .35)); }
 .hero-billboard::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: radial-gradient(circle, rgba(255,180,40,.7) 0 1px, transparent 1.6px);
@@ -192,7 +212,32 @@ body.shake { animation: shake .3s linear; }
 .lineup span { font-size: 11px; color: var(--gold); }
 .lineup .on { outline: 3px solid var(--orange); }
 .section { padding: 8px 12px 20px; }
-.section h2 { font-family: "Anton", Impact, sans-serif; font-size: 34px; margin: 8px 0; letter-spacing: .02em; }
+.section h2, .way strong {
+  font-family: "Anton", Impact, sans-serif;
+  letter-spacing: .03em;
+  background: linear-gradient(180deg, #fff 0%, #f2f4f8 28%, #ffb000 62%, #ff3b00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section h2 { font-size: 34px; margin: 8px 0; }
+.way, .card {
+  border-color: rgba(255, 90, 0, .5);
+  box-shadow: 0 0 0 1px rgba(140, 30, 180, .28), inset 0 0 28px rgba(255, 70, 0, .08);
+}
+.foot { border-top: 1px solid rgba(255, 90, 0, .35); }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gallery button {
+  margin: 0; padding: 8px; width: 100%;
+  background: #0a060c; color: inherit;
+  border: 1px solid rgba(255, 90, 0, .45); border-radius: 14px;
+  box-shadow: 0 0 16px rgba(255, 60, 0, .12);
+}
+.gallery img, .gallery video { width: 100%; height: 150px; object-fit: contain; background: #050308; display: block; border-radius: 8px; }
+.lightbox { position: fixed; inset: 0; z-index: 70; background: rgba(4, 2, 6, .92); display: grid; place-items: center; padding: 18px; }
+.lightbox[hidden] { display: none; }
+.lightbox img, .lightbox video { max-width: min(96vw, 1100px); max-height: 82vh; object-fit: contain; background: #050308; }
+#lb-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #2a1210; color: #f6e8c3; font-size: 26px; }
 .ways { display: grid; gap: 10px; }
 .way { background: linear-gradient(180deg, #1c0c0a, #100806); border: 1px solid rgba(255,90,0,.4); border-radius: 16px; padding: 12px; }
 .way strong { font-family: "Anton", Impact, sans-serif; font-size: 22px; display: block; }
@@ -224,21 +269,24 @@ body.shake { animation: shake .3s linear; }
 .toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--gold); color: #1a0a08; padding: 10px 14px; border-radius: 999px; font-weight: 800; z-index: 60; }
 .toast[hidden] { display: none; }
 @media (min-width: 900px) {
-  .hero-billboard { grid-template-columns: 420px 1fr; margin: 12px 16px 0; }
-  .host { width: 240px; height: 360px; }
+  .hero-billboard { display: block; margin: 12px 16px 0; }
+  .show-band img { max-height: 520px; }
   .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 8px; align-items: start; padding-right: 12px; }
   .stage, .screen, .dock, .lineup, .socials { min-width: 0; }
   .stage, .screen { min-height: 70svh; }
   .dock { position: sticky; top: 64px; }
   .ways { grid-template-columns: 1fr 1fr; }
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+  .gallery img, .gallery video { height: 220px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track, .vote.gas .flames, .reel.spin, body.shake, .hero-billboard::after { animation: none; }
+  .ticker-track, .vote.gas .flames, .reel.spin, body.shake, .hero-billboard::after, .atmosphere { animation: none; }
 }
 
 </style>
 </head>
 <body>
+  <div class="atmosphere" aria-hidden="true"></div>
   <header class="top">
     <img class="mark" src="assets/brand/trunkbang-diamond-logo.jpg" alt="TrunkBang">
     <nav class="nav">
@@ -250,13 +298,11 @@ body.shake { animation: shake .3s linear; }
   </header>
 
   <section class="hero-billboard">
-    <img class="host" src="assets/brand/host-thumb.jpg" alt="Jovaun Rell Jemison, host of Gas or Trash">
-    <div class="hero-copy">
-      <img class="wordmark" src="assets/brand/merch/logo-primary.png" alt="Gas or Trash">
-      <p class="tag">YOUR MUSIC. OUR VERDICT.</p>
-      <p class="hostline">Hosted by Jovaun Rell Jemison.</p>
-      <img class="diamond" src="assets/brand/trunkbang-diamond-logo.jpg" alt="">
-    </div>
+    <img class="promo" src="assets/brand/promo-host-flaming-logo.jpg" alt="Gas or Trash. Your music. Our verdict. Hosted by Jovaun Rell Jemison.">
+    <button type="button" class="speaker" id="speaker" aria-pressed="false" aria-label="Play welcome">🔊</button>
+  </section>
+  <section class="show-band" aria-label="The Show">
+    <img src="assets/brand/promo-studio-flyer.webp" alt="TrunkBang Sessions studio flyer">
   </section>
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track">GAS OR TRASH · TONIGHT'S LINEUP</div></div>
 
@@ -284,6 +330,7 @@ body.shake { animation: shake .3s linear; }
         </div>
       </div>
       <nav class="socials" id="socials" aria-label="Artist socials"></nav>
+      <img class="cans-accent" src="assets/brand/gas-trash-cans-fire.webp" alt="">
       <div class="votes">
         <button type="button" class="vote gas" id="gas">
           <span class="flames" aria-hidden="true"></span>
@@ -351,6 +398,11 @@ body.shake { animation: shake .3s linear; }
     <h2>Services for Artists</h2>
     <p>Prices are placeholders in site-config.js. Pay on Cash App. Chime $Trunkbang440 works too.</p>
     <div class="cards" id="services-cards"></div>
+  </section>
+
+  <section class="section" id="gallery">
+    <h2>THE SHOW</h2>
+    <div class="gallery" id="gallery-grid"></div>
   </section>
 
   <section class="section" id="merch">
@@ -971,6 +1023,137 @@ body.shake { animation: shake .3s linear; }
       pollTimer = setInterval(refreshVotes, 4000);
     })();
   </script>
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" id="lb-x" aria-label="Close">×</button>
+  <div id="lb-frame"></div>
+</div>
+<script src="assets/gallery.js"></script>
+<script>
+(function () {
+  var items = window.GOT_GALLERY || [];
+  var grid = document.getElementById("gallery-grid");
+  var box = document.getElementById("lightbox");
+  var frame = document.getElementById("lb-frame");
+  var index = 0;
+  function tileMedia(item, kind) {
+    if (item.video) {
+      var video = document.createElement("video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.poster = item.poster;
+      video.src = item.video;
+      video.setAttribute("aria-label", item.alt);
+      return video;
+    }
+    var set = kind === "full" ? item.full : item.thumb;
+    var picture = document.createElement("picture");
+    var source = document.createElement("source");
+    source.type = "image/webp";
+    source.srcset = set.webp;
+    var img = document.createElement("img");
+    img.src = set.jpg;
+    img.alt = item.alt;
+    if (kind !== "full") img.loading = "lazy";
+    picture.appendChild(source);
+    picture.appendChild(img);
+    return picture;
+  }
+  function show(i) {
+    if (!items.length) return;
+    index = (i + items.length) % items.length;
+    frame.innerHTML = "";
+    frame.appendChild(tileMedia(items[index], "full"));
+    box.hidden = false;
+  }
+  function closeBox() { box.hidden = true; frame.innerHTML = ""; }
+  items.forEach(function (item, i) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.appendChild(tileMedia(item, "thumb"));
+    button.addEventListener("click", function () { show(i); });
+    grid.appendChild(button);
+  });
+  document.getElementById("lb-x").addEventListener("click", closeBox);
+  box.addEventListener("click", function (event) { if (event.target === box) closeBox(); });
+  document.addEventListener("keydown", function (event) {
+    if (box.hidden) return;
+    if (event.key === "Escape") closeBox();
+    if (event.key === "ArrowRight") show(index + 1);
+    if (event.key === "ArrowLeft") show(index - 1);
+  });
+  var startX = 0;
+  var startY = 0;
+  box.addEventListener("touchstart", function (event) {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  }, { passive: true });
+  box.addEventListener("touchend", function (event) {
+    var dx = event.changedTouches[0].clientX - startX;
+    var dy = event.changedTouches[0].clientY - startY;
+    if (dy > 70) closeBox();
+    else if (dx > 50) show(index - 1);
+    else if (dx < -50) show(index + 1);
+  });
+})();
+</script>
+<script>
+(function () {
+  var audio = new Audio();
+  audio.preload = "auto";
+  var muted = false;
+  var played = false;
+  var btn = document.getElementById("speaker");
+  var heard = false;
+  try { heard = localStorage.getItem("got-welcome-heard") === "1"; } catch (err) { heard = false; }
+  var src = heard ? "assets/audio/welcome-back.mp3" : "assets/audio/welcome.mp3";
+  function mark() {
+    played = true;
+    try {
+      sessionStorage.setItem("got-welcome-session", "1");
+      localStorage.setItem("got-welcome-heard", "1");
+    } catch (err) { /* private mode */ }
+  }
+  function already() {
+    try { return sessionStorage.getItem("got-welcome-session") === "1"; } catch (err) { return played; }
+  }
+  function playWelcome(force) {
+    if (muted) return;
+    if (!force && (played || already())) return;
+    if (audio.src.indexOf("welcome") === -1) audio.src = src;
+    try { audio.currentTime = 0; } catch (err) { /* not loaded yet */ }
+    var attempt = audio.play();
+    if (attempt && attempt.then) {
+      attempt.then(mark).catch(function () {});
+    }
+  }
+  function paint() {
+    if (!btn) return;
+    btn.textContent = muted ? "🔇" : "🔊";
+    btn.setAttribute("aria-pressed", muted ? "true" : "false");
+    btn.setAttribute("aria-label", muted ? "Unmute welcome" : "Replay welcome");
+  }
+  if (btn) {
+    btn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      muted = !muted;
+      if (muted) audio.pause();
+      else playWelcome(true);
+      paint();
+    });
+  }
+  paint();
+  playWelcome(false);
+  function firstGesture() {
+    playWelcome(false);
+    document.removeEventListener("pointerdown", firstGesture, true);
+    document.removeEventListener("keydown", firstGesture, true);
+  }
+  document.addEventListener("pointerdown", firstGesture, true);
+  document.addEventListener("keydown", firstGesture, true);
+})();
+</script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
