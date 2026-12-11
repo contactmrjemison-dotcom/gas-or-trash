@@ -25,6 +25,6 @@ window.GOT_ARTISTS["james-diem-float"] = {
   },
   "variation": 5,
   "shareText": "Is {artist} — \"{song}\" GAS or TRASH? Vote on TrunkBang Sessions. {url}",
-  "shortUrl": "",
+  "shortUrl": "https://contactmrjemison-dotcom.github.io/gas-or-trash/james-diem",
   "voteKey": "james-diem-float"
 };

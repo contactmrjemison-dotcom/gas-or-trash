@@ -8,26 +8,26 @@
 
   <!--
     LINK PREVIEWS — crawlers do not run JavaScript.
-    Edit these tags by hand. Keep them in sync with CONFIG in the script below.
-    og:image and og:url MUST be absolute https URLs or Facebook, iMessage,
-    Slack, and X will not show a preview. These tags point at the GitHub Pages
-    origin https://contactmrjemison-dotcom.github.io/gas-or-trash (no trailing slash).
+    This root page is the show, not one artist. Each short path
+    (jcutta/, mkt/, …) carries that artist's own og/twitter tags.
+    Share always uses the short path so iMessage and Instagram read those tags.
   -->
-  <title>J CUTTA — Baddie | Gas or Trash</title>
-  <meta name="description" content="Vote GAS or TRASH on “Baddie” by J Cutta. Unreleased Atlanta single out December 11, 2026. TrunkBang Sessions with Jovaun Jemison.">
+  <title>Gas or Trash | TrunkBang Sessions</title>
+  <meta name="description" content="Vote GAS or TRASH on new music from TrunkBang Sessions, hosted by Jovaun Jemison.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="J CUTTA — Baddie | Gas or Trash">
-  <meta property="og:description" content="Is “Baddie” by J Cutta GAS or TRASH? High-energy ATL. Vote live on TrunkBang Sessions. Out December 11, 2026.">
-  <meta property="og:url" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/jcutta">
-  <meta property="og:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/baddie-cover.jpg">
-  <meta property="og:image:alt" content="J Cutta Baddie cover art">
-  <meta property="og:image:width" content="1000">
-  <meta property="og:image:height" content="1000">
+  <meta property="og:title" content="Gas or Trash | TrunkBang Sessions">
+  <meta property="og:description" content="Vote GAS or TRASH on new music from TrunkBang Sessions, hosted by Jovaun Jemison.">
+  <meta property="og:url" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
+  <meta property="og:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/square-fire-text.jpg">
+  <meta property="og:image:alt" content="Gas or Trash. TrunkBang Sessions.">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="J CUTTA — Baddie | Gas or Trash">
-  <meta name="twitter:description" content="Is “Baddie” by J Cutta GAS or TRASH? Vote live on TrunkBang Sessions.">
-  <meta name="twitter:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/baddie-cover.jpg">
-  <meta name="twitter:image:alt" content="J Cutta Baddie cover art">
+  <meta name="twitter:title" content="Gas or Trash | TrunkBang Sessions">
+  <meta name="twitter:description" content="Vote GAS or TRASH on new music from TrunkBang Sessions, hosted by Jovaun Jemison.">
+  <meta name="twitter:image" content="https://contactmrjemison-dotcom.github.io/gas-or-trash/assets/brand/square-fire-text.jpg">
+  <meta name="twitter:image:alt" content="Gas or Trash. TrunkBang Sessions.">
+  <link rel="canonical" href="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
 
   <link rel="icon" href="assets/brand/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -925,6 +925,28 @@
     const QUERY = new URLSearchParams(location.search);
     const ARTIST_ID = (QUERY.get("artist") || "jcutta-baddie").replace(/[^a-z0-9-]/gi, "");
     const ARTIST = (window.GOT_ARTISTS && window.GOT_ARTISTS[ARTIST_ID]) || (window.GOT_ARTISTS && window.GOT_ARTISTS["jcutta-baddie"]) || {};
+    const SITE = "https://contactmrjemison-dotcom.github.io/gas-or-trash";
+    const SHORT_PATHS = {
+      "jcutta-baddie": "jcutta",
+      "john2tact-text-me-back": "john2tact",
+      "j-nyce-let-go": "j-nyce",
+      "lordsoulja-the-phone": "lordsoulja",
+      "lordsoulja-trouble": "trouble",
+      "funeral-cinderella": "funeral",
+      "milleni-madonna": "milleni",
+      "mkt-hywi": "mkt",
+      "james-diem-float": "james-diem",
+      "gmdcash-it-get-lonely": "gmdcash",
+      "gmdcash-salt-shaker": "salt-shaker",
+      "primo-dollaz-candy-rain": "primo",
+      "blu-sauc3-blue-pill": "blu-sauc3",
+      "blu-sauc3-okay": "okay",
+      "blu-sauc3-money-in-the-way": "money",
+    };
+    function shareUrlFor(id) {
+      const slug = SHORT_PATHS[id];
+      return slug ? SITE + "/" + slug : "";
+    }
     const CONFIG = {
       artist: ARTIST,
       socials: ARTIST.socials || {},
@@ -962,7 +984,7 @@
       },
       share: {
         text: ARTIST.shareText || 'Is {artist} — "{song}" GAS or TRASH? Vote on TrunkBang Sessions. {url}',
-        shortUrl: ARTIST.shortUrl || "",
+        shortUrl: shareUrlFor(ARTIST.id || ARTIST_ID),
       },
       brand: {
         series: "TrunkBang Sessions",
@@ -1083,8 +1105,49 @@
       }
     }
 
+    function setMeta(selector, attr, key, content) {
+      let el = document.head.querySelector(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    }
+    function absoluteAsset(path) {
+      if (!path) return SITE + "/assets/brand/square-fire-text.jpg";
+      if (/^https?:/i.test(path)) return path;
+      return SITE + "/" + String(path).replace(/^\.\//, "");
+    }
+    function applyShareMeta() {
+      const title = `${CONFIG.artist.name} — ${CONFIG.artist.songTitle} | ${CONFIG.brand.show}`;
+      const blurb = (CONFIG.artist.blurb || "").trim();
+      const desc = `Vote GAS or TRASH on “${CONFIG.artist.songTitle}” by ${CONFIG.artist.name}.${blurb ? " " + blurb + "." : ""} TrunkBang Sessions.`.replace(/\s+/g, " ");
+      const url = pageUrl();
+      const image = absoluteAsset(CONFIG.artist.cover);
+      const alt = `${CONFIG.artist.name} — ${CONFIG.artist.songTitle} cover`;
+      document.title = title;
+      setMeta('meta[name="description"]', "name", "description", desc);
+      setMeta('meta[property="og:title"]', "property", "og:title", title);
+      setMeta('meta[property="og:description"]', "property", "og:description", desc);
+      setMeta('meta[property="og:url"]', "property", "og:url", url);
+      setMeta('meta[property="og:image"]', "property", "og:image", image);
+      setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", alt);
+      setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
+      setMeta('meta[name="twitter:description"]', "name", "twitter:description", desc);
+      setMeta('meta[name="twitter:image"]', "name", "twitter:image", image);
+      setMeta('meta[name="twitter:image:alt"]', "name", "twitter:image:alt", alt);
+      let canon = document.head.querySelector('link[rel="canonical"]');
+      if (!canon) {
+        canon = document.createElement("link");
+        canon.rel = "canonical";
+        document.head.appendChild(canon);
+      }
+      if (url) canon.href = url;
+    }
     function fillCopy() {
       document.title = `${CONFIG.artist.name} — ${CONFIG.artist.songTitle} | ${CONFIG.brand.show}`;
+      applyShareMeta();
       $("artist-name").textContent = CONFIG.artist.name;
       $("song-title").textContent = CONFIG.artist.songTitle;
       $("player-title").textContent = CONFIG.artist.songTitle;
@@ -1235,9 +1298,15 @@
     }
 
     function pageUrl() {
+      const id = (CONFIG.artist && CONFIG.artist.id) || ARTIST_ID;
+      const fromArtist = shareUrlFor(id);
+      if (fromArtist) return fromArtist;
       const short = (CONFIG.share.shortUrl || "").trim();
-      if (short) return short;
-      try { return location.href; } catch (err) { return ""; }
+      if (short && short.indexOf("/gas-or-trash/") !== -1 && short.indexOf("?artist=") === -1) return short;
+      return "";
+    }
+    function shareTitle() {
+      return `${CONFIG.artist.name} — ${CONFIG.artist.songTitle} | ${CONFIG.brand.show}`;
     }
     function shareBody() {
       const url = pageUrl();
@@ -1245,18 +1314,21 @@
         .replaceAll("{artist}", CONFIG.artist.name)
         .replaceAll("{song}", CONFIG.artist.songTitle)
         .replaceAll("{url}", url);
-      if (url && !text.includes(url)) text = `${text} ${url}`.trim();
+      if (url && text.indexOf(url) === -1) text = `${text} ${url}`.trim();
       return text;
     }
     function wireShare() {
       const url = pageUrl();
       const text = shareBody();
+      const button = $("share-native");
+      button.dataset.shareUrl = url;
+      button.dataset.shareTitle = shareTitle();
       $("share-sms").href = "sms:?&body=" + encodeURIComponent(text);
       $("share-wa").href = "https://wa.me/?text=" + encodeURIComponent(text);
       $("share-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
       $("share-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
-      $("share-native").addEventListener("click", async () => {
-        const payload = { title: document.title, text: shareBody(), url: pageUrl() };
+      button.addEventListener("click", async () => {
+        const payload = { title: shareTitle(), text: shareBody(), url: pageUrl() };
         if (navigator.share) {
           try { await navigator.share(payload); return; }
           catch (err) { if (err && err.name === "AbortError") return; }

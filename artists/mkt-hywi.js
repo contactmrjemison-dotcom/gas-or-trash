@@ -29,6 +29,6 @@ window.GOT_ARTISTS["mkt-hywi"] = {
   },
   "variation": 5,
   "shareText": "Is {artist} — \"{song}\" GAS or TRASH? Vote on TrunkBang Sessions. {url}",
-  "shortUrl": "",
+  "shortUrl": "https://contactmrjemison-dotcom.github.io/gas-or-trash/mkt",
   "voteKey": "mkt-hywi"
 };

@@ -25,6 +25,6 @@ window.GOT_ARTISTS["gmdcash-it-get-lonely"] = {
   },
   "variation": 5,
   "shareText": "Is {artist} — \"{song}\" GAS or TRASH? Vote on TrunkBang Sessions. {url}",
-  "shortUrl": "",
+  "shortUrl": "https://contactmrjemison-dotcom.github.io/gas-or-trash/gmdcash",
   "voteKey": "gmdcash-it-get-lonely"
 };

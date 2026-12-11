@@ -27,6 +27,6 @@ window.GOT_ARTISTS["blu-sauc3-money-in-the-way"] = {
   },
   "variation": 5,
   "shareText": "Is {artist} — \"{song}\" GAS or TRASH? Vote on TrunkBang Sessions. {url}",
-  "shortUrl": "",
+  "shortUrl": "https://contactmrjemison-dotcom.github.io/gas-or-trash/money",
   "voteKey": "blu-sauc3-money-in-the-way"
 };

@@ -25,6 +25,6 @@ window.GOT_ARTISTS["j-nyce-let-go"] = {
   },
   "variation": 5,
   "shareText": "Is {artist} — \"{song}\" GAS or TRASH? Vote on TrunkBang Sessions. {url}",
-  "shortUrl": "",
+  "shortUrl": "https://contactmrjemison-dotcom.github.io/gas-or-trash/j-nyce",
   "voteKey": "j-nyce-let-go"
 };
