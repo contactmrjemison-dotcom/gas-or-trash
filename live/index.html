@@ -107,6 +107,8 @@
         <button type="button" class="tab" data-panel="sound">Sound</button>
         <button type="button" class="tab" data-panel="library">Library</button>
         <button type="button" class="tab" data-panel="mic">Mic</button>
+        <button type="button" class="tab" data-panel="live">Live</button>
+        <button type="button" class="tab" data-panel="edit">Edit</button>
       </div>
 
       <section class="panel" data-panel="show">
@@ -120,7 +122,16 @@
           <button id="btnTrashPlus" class="mini" type="button">Trash +</button>
           <button id="btnMeterReset" class="mini" type="button">Reset meter</button>
         </div>
-        <p class="help">Keys 1–9, 0, -, = cut scenes. G is GAS. T is TRASH. Space plays the song.</p>
+        <label class="row">Transition
+          <select id="transition">
+            <option value="flash">Flash</option>
+            <option value="wipe">Wipe</option>
+            <option value="zoom">Zoom</option>
+            <option value="glitch">Glitch</option>
+            <option value="stinger">Stinger</option>
+          </select>
+        </label>
+        <p class="help">Keys 1–9, 0, -, = cut scenes. Duo puts the laptop and the phone side by side. G is GAS. T is TRASH. Space plays the song.</p>
       </section>
 
       <section class="panel" data-panel="cam" hidden>
@@ -146,6 +157,8 @@
         <h2>Background</h2>
         <div id="bgGrid" class="bg-grid"></div>
         <label class="row">Image or video <input id="bgFile" type="file" accept="image/*,video/*"></label>
+        <label class="row"><input id="beatBg" type="checkbox" checked> Pulse the background with the music</label>
+        <p class="help">Video backgrounds loop. Bring your own files. Nothing adult is included with the app.</p>
         <h2>Effects</h2>
         <div id="fxGrid" class="fx-grid"></div>
         <h2>Phone camera</h2>
@@ -153,7 +166,25 @@
         <button id="btnPhone" class="mini" type="button">Create phone link</button>
         <p id="phoneCode" class="help"></p>
         <canvas id="phoneQr" width="180" height="180" hidden></canvas>
-        <p id="phoneStatus" class="help"></p>
+        <p id="phoneStatus" class="help">The phone is a second camera. The laptop webcam stays on.</p>
+        <h2>Screen crop and frame</h2>
+        <label class="row">Frame
+          <select id="frameStyle">
+            <option value="gold">Gold</option>
+            <option value="tv">TV edge</option>
+            <option value="fire">Fire edge</option>
+            <option value="neon">Neon</option>
+            <option value="glitch">Glitch</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <div id="cropPad" class="crop-pad" title="Drag the box to crop the screen share">
+          <div id="cropBox"></div>
+        </div>
+        <label class="row">Crop X <input id="cropX" type="range" min="0" max="0.9" step="0.01" value="0"></label>
+        <label class="row">Crop Y <input id="cropY" type="range" min="0" max="0.9" step="0.01" value="0"></label>
+        <label class="row">Crop width <input id="cropW" type="range" min="0.1" max="1" step="0.01" value="1"></label>
+        <label class="row">Crop height <input id="cropH" type="range" min="0.1" max="1" step="0.01" value="1"></label>
         <h2>Screen and YouTube</h2>
         <button id="btnScreen" class="mini" type="button">Share screen</button>
         <label class="row">YouTube or video link <input id="ytInput" type="text" placeholder="https://youtu.be/… or a video file URL"></label>
@@ -214,6 +245,58 @@
         <label class="row"><input id="micMonitor" type="checkbox"> Monitor mic in speakers</label>
         <p id="micWarn" class="warn" hidden>Headphones. An open monitor will howl if the mic can hear the speakers.</p>
       </section>
+
+      <section class="panel" data-panel="live" hidden>
+        <h2>Go live</h2>
+        <p class="help">Keys stay in this browser only. The Windows app pushes RTMP to YouTube, Facebook, and a custom server at the same time. A phone or the website can send one WHIP ingest, or pair into the desktop app and stream from there.</p>
+        <label class="row">YouTube stream key <input id="ytKey" type="password" autocomplete="off"></label>
+        <label class="row">Facebook stream key <input id="fbKey" type="password" autocomplete="off"></label>
+        <label class="row">Custom RTMP URL <input id="rtmpUrl" type="text" placeholder="rtmp://…" autocomplete="off"></label>
+        <label class="row">WHIP URL (browser) <input id="whipUrl" type="text" placeholder="https://…/whip" autocomplete="off"></label>
+        <button id="btnGoLive" class="mini" type="button">Go live</button>
+        <p id="liveStatus" class="help">Not live.</p>
+        <h2>Record</h2>
+        <label class="row"><input id="recStems" type="checkbox" checked> Also keep mic, music, and SFX tracks</label>
+        <button id="btnRecord" class="mini" type="button">Record program</button>
+        <button id="btnThumb" class="mini" type="button">Thumbnail</button>
+      </section>
+
+      <section class="panel" data-panel="edit" hidden>
+        <h2>Editor</h2>
+        <label class="row">Recording <select id="recList"></select></label>
+        <video id="editVideo" controls playsinline></video>
+        <label class="row">In <input id="trimIn" type="range" min="0" max="60" step="0.1" value="0"></label>
+        <label class="row">Out <input id="trimOut" type="range" min="0" max="60" step="0.1" value="0"></label>
+        <label class="row">Transition
+          <select id="clipTransition">
+            <option value="cut">Cut</option>
+            <option value="fade">Fade</option>
+            <option value="wipe">Wipe</option>
+            <option value="glitch">Glitch</option>
+          </select>
+        </label>
+        <button id="btnSplit" class="mini" type="button">Split at playhead</button>
+        <label class="row">Look
+          <select id="gradePreset">
+            <option value="none">Sliders</option>
+            <option value="warm">Warm</option>
+            <option value="bleach">Bleach</option>
+            <option value="noir">Noir</option>
+            <option value="neon">Neon</option>
+          </select>
+        </label>
+        <label class="row">Brightness <input id="gradeBright" type="range" min="0.5" max="1.6" step="0.01" value="1"></label>
+        <label class="row">Contrast <input id="gradeContrast" type="range" min="0.5" max="1.6" step="0.01" value="1"></label>
+        <label class="row">Saturation <input id="gradeSat" type="range" min="0" max="2" step="0.01" value="1"></label>
+        <label class="row">Warmth <input id="gradeWarm" type="range" min="-1" max="1" step="0.01" value="0"></label>
+        <label class="row"><input id="magicAudio" type="checkbox"> Magic audio</label>
+        <p class="help">Magic audio is a high-pass, a little EQ, compression, and loudness normalize. The desktop export runs that in ffmpeg. The browser export is a WebM of the picture cut.</p>
+        <div class="rowish">
+          <button id="btnExport" class="mini" type="button">Export</button>
+          <button id="btnVertical" class="mini" type="button">Vertical clip</button>
+          <button id="btnEditor" class="mini" type="button">Notes</button>
+        </div>
+      </section>
     </aside>
   </div>
 
@@ -239,6 +322,26 @@
   </div>
   <div id="verdictAnnouncer" class="sr-only" hidden></div>
   <div id="toast" hidden></div>
+
+  <dialog id="thumbDialog">
+    <form method="dialog">
+      <h3>Thumbnail</h3>
+      <canvas id="thumbCanvas" width="1280" height="720"></canvas>
+      <label class="row">Title <input id="thumbTitle" type="text" value="GAS OR TRASH"></label>
+      <label class="row">Subtitle <input id="thumbSub" type="text" value="LIVE"></label>
+      <label class="row">Sticker
+        <select id="thumbSticker">
+          <option value="none">None</option>
+          <option value="GAS">GAS</option>
+          <option value="TRASH">TRASH</option>
+        </select>
+      </label>
+      <div class="rowish">
+        <button id="btnThumbSave" value="save" type="button">Save PNG</button>
+        <button value="cancel" type="submit">Close</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="padDialog">
     <form method="dialog">
