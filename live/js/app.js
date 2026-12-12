@@ -2,7 +2,7 @@ import { createStage, SCENES, BACKGROUNDS } from "./stage.js";
 import { createAudio } from "./audio.js";
 import { createMic } from "./mic.js";
 import { createLibrary, classifyPath, fileOf } from "./library.js";
-import { createDirectorLink, createOutputLink } from "./link.js";
+import { createDirectorLink, createOutputLink, directorBeat } from "./link.js";
 import { idbGet, idbSet } from "./idb.js";
 
 const params = new URLSearchParams(location.search);
@@ -49,8 +49,10 @@ let editing = null;
 let segmenter = null;
 let maskCanvas = null;
 let segBusy = false;
-let duckedMonitor = false;
+let savedMicId = "";
+let savedOutId = "";
 const remote = new MediaStream();
+const LOCAL_APP = (location.hostname === "127.0.0.1" || location.hostname === "localhost") && params.has("nosw");
 
 function toast(text) {
   const el = $("toast");
@@ -86,6 +88,7 @@ function arm() {
   audio.resume();
   const banner = $("arm");
   if (banner) banner.hidden = true;
+  applySink();
 }
 
 function placeSlot(rect) {
@@ -405,23 +408,57 @@ function playNext() {
   }
 }
 
+function fillDeviceSelect(id, list, kind, blank, saved) {
+  const sel = $(id);
+  if (!sel) return;
+  const prev = saved || sel.value;
+  sel.innerHTML = "";
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = blank;
+  sel.appendChild(first);
+  list.filter((d) => d.kind === kind).forEach((d, i) => {
+    const opt = document.createElement("option");
+    opt.value = d.deviceId;
+    const fallback = kind === "videoinput" ? "Camera" : kind === "audiooutput" ? "Speakers" : "Mic";
+    opt.textContent = d.label || `${fallback} ${i + 1}`;
+    sel.appendChild(opt);
+  });
+  if (prev && ![...sel.options].some((opt) => opt.value === prev)) {
+    const opt = document.createElement("option");
+    opt.value = prev;
+    opt.textContent = kind === "audiooutput" ? "Saved speakers" : "Saved microphone";
+    sel.appendChild(opt);
+  }
+  if (prev) sel.value = prev;
+}
+
 async function refreshDevices() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
   const list = await navigator.mediaDevices.enumerateDevices();
-  const fill = (id, kind) => {
+  fillDeviceSelect("camSelect", list, "videoinput", "Default", "");
+  fillDeviceSelect("micSelect", list, "audioinput", "Default", savedMicId);
+  fillDeviceSelect("micInput", list, "audioinput", "Default", savedMicId);
+  fillDeviceSelect("outSelect", list, "audiooutput", "Default speakers", savedOutId);
+  const out = $("outSelect");
+  if (out && audio && !audio.sinkSupported) {
+    out.disabled = true;
+    const opt = out.querySelector("option");
+    if (opt && !out.value) opt.textContent = "Default speakers";
+  }
+}
+
+function chosenMicId() {
+  return ($("micInput") && $("micInput").value) || ($("micSelect") && $("micSelect").value) || savedMicId || "";
+}
+
+function syncMicSelects(source) {
+  const value = source ? source.value : chosenMicId();
+  savedMicId = value;
+  ["micSelect", "micInput"].forEach((id) => {
     const sel = $(id);
-    const prev = sel.value;
-    sel.innerHTML = `<option value="">Default</option>`;
-    list.filter((d) => d.kind === kind).forEach((d, i) => {
-      const opt = document.createElement("option");
-      opt.value = d.deviceId;
-      opt.textContent = d.label || `${kind === "videoinput" ? "Camera" : "Mic"} ${i + 1}`;
-      sel.appendChild(opt);
-    });
-    if (prev) sel.value = prev;
-  };
-  fill("camSelect", "videoinput");
-  fill("micSelect", "audioinput");
+    if (sel && sel.value !== value) sel.value = value;
+  });
 }
 
 async function startCam() {
@@ -442,20 +479,46 @@ async function startCam() {
   await refreshDevices();
 }
 
+function micAudioConstraints(id) {
+  const processing = !!($("micProcessing") && $("micProcessing").checked);
+  const audioConstraints = {
+    echoCancellation: processing,
+    noiseSuppression: processing,
+    autoGainControl: processing,
+    channelCount: { ideal: 2 },
+  };
+  if (!processing) audioConstraints.voiceIsolation = false;
+  if (id) audioConstraints.deviceId = { exact: id };
+  return audioConstraints;
+}
+
 async function startMic() {
   if (!mic) return;
-  const id = $("micSelect").value;
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: id ? { deviceId: { exact: id }, echoCancellation: true, noiseSuppression: true, autoGainControl: true } : { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    video: false,
-  });
+  const id = chosenMicId();
+  const processing = !!($("micProcessing") && $("micProcessing").checked);
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: micAudioConstraints(id), video: false });
+  } catch (err) {
+    if (processing) throw err;
+    const audioConstraints = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+    if (id) audioConstraints.deviceId = { exact: id };
+    stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints, video: false });
+  }
   await mic.setStream(stream);
   $("pillMic").classList.add("on");
   await refreshDevices();
+  syncMicSelects();
 }
 
 async function shareScreen() {
-  const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+  } catch (err) {
+    if (err && err.name === "NotAllowedError") throw err;
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+  }
   if (!screenVideo) {
     screenVideo = document.createElement("video");
     screenVideo.muted = true;
@@ -522,6 +585,110 @@ function openPad(id) {
   $("padVol").value = editing.vol;
   $("padFile").value = "";
   $("padDialog").showModal();
+}
+
+function programUrl() {
+  const url = new URL(location.href);
+  url.searchParams.set("output", "1");
+  if (params.has("nosw") || window.gotDesktop || LOCAL_APP) url.searchParams.set("nosw", "1");
+  return url;
+}
+
+function controlRoomUrl() {
+  const url = new URL(location.href);
+  url.searchParams.delete("output");
+  url.hash = "";
+  return url;
+}
+
+function openProgram() {
+  const url = programUrl().toString();
+  const opened = window.open(url, "got-program", "popup,width=1280,height=720");
+  if (window.gotDesktop || LOCAL_APP) return;
+  if (!opened) toast(`Allow pop-ups, or paste the program page into OBS. ${url}`);
+}
+
+function openControlRoom(ev) {
+  if (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+  }
+  const url = controlRoomUrl().toString();
+  if (window.obsstudio) {
+    $("waitText").textContent = "This is the OBS output.";
+    $("waitHint").textContent = `Open the control room on the show PC, then come back to this page. ${url}`;
+    return;
+  }
+  if (window.gotDesktop || LOCAL_APP) {
+    $("waitText").textContent = "The main window is the control room.";
+    $("waitHint").textContent = "Leave this window as the program output for OBS.";
+    return;
+  }
+  const opened = window.open(url, "got-control");
+  if (!opened) location.assign(url);
+}
+
+async function applySink() {
+  if (!audio || !$("outSelect") || !$("outSelect").value || !audio.sinkSupported) return;
+  try { await audio.setOutputDevice($("outSelect").value); }
+  catch (err) { console.warn(err); }
+}
+
+function saveAudioPrefs() {
+  const prefs = {
+    micId: chosenMicId(),
+    outId: $("outSelect") ? $("outSelect").value : "",
+    processing: !!($("micProcessing") && $("micProcessing").checked),
+    micMonitor: !!($("micMonitor") && $("micMonitor").checked),
+    room: !$("monitorMix") || $("monitorMix").checked,
+    master: Number($("masterVol").value),
+    music: Number($("musicVol").value),
+    pads: Number($("padsVol").value),
+    mic: Number($("micVol").value),
+  };
+  savedMicId = prefs.micId;
+  savedOutId = prefs.outId;
+  idbSet("kv", "audioPrefs", prefs).catch(() => {});
+}
+
+async function restoreAudioPrefs() {
+  const saved = await idbGet("kv", "audioPrefs").catch(() => null);
+  if (!saved) return;
+  savedMicId = saved.micId || "";
+  savedOutId = saved.outId || "";
+  if ($("micProcessing")) $("micProcessing").checked = !!saved.processing;
+  if ($("micMonitor")) $("micMonitor").checked = !!saved.micMonitor;
+  if ($("monitorMix") && saved.room != null) $("monitorMix").checked = !!saved.room;
+  if (saved.master != null) $("masterVol").value = saved.master;
+  if (saved.music != null) $("musicVol").value = saved.music;
+  if (saved.pads != null) $("padsVol").value = saved.pads;
+  if (saved.mic != null) $("micVol").value = saved.mic;
+  audio.setMaster(Number($("masterVol").value));
+  audio.setMusic(Number($("musicVol").value));
+  audio.setPads(Number($("padsVol").value));
+  audio.setMic(Number($("micVol").value));
+  audio.setMonitor($("monitorMix").checked);
+  audio.setMicMonitor($("micMonitor").checked);
+  $("micWarn").hidden = !$("micMonitor").checked;
+  await refreshDevices();
+}
+
+function paintMeters() {
+  if (audio && audio.levels) {
+    const levels = audio.levels();
+    const paint = (id, value) => {
+      const el = $(id);
+      if (!el) return;
+      const amount = Math.max(0, Math.min(1, value || 0));
+      el.style.width = `${Math.round(amount * 100)}%`;
+      el.style.background = amount > 0.92 ? "#ff1a00" : amount > 0.72 ? "#f5c525" : "#3dd68c";
+    };
+    paint("meterMic", levels.mic);
+    paint("meterMusic", levels.music);
+    paint("meterSfx", levels.sfx);
+    paint("meterProgram", levels.program);
+  }
+  requestAnimationFrame(paintMeters);
 }
 
 function tracks() {
@@ -660,18 +827,37 @@ function bindChrome() {
   $("btnGasPlus").onclick = () => { stage.state.meter.gas += 1; saveSoon(); };
   $("btnTrashPlus").onclick = () => { stage.state.meter.trash += 1; saveSoon(); };
   $("btnMeterReset").onclick = () => { stage.state.meter.gas = 0; stage.state.meter.trash = 0; saveSoon(); };
-  $("masterVol").oninput = () => audio.setMaster(Number($("masterVol").value));
-  $("musicVol").oninput = () => audio.setMusic(Number($("musicVol").value));
-  $("padsVol").oninput = () => audio.setPads(Number($("padsVol").value));
-  $("micVol").oninput = () => audio.setMic(Number($("micVol").value));
-  $("monitorMix").onchange = () => audio.setMonitor($("monitorMix").checked);
+  $("masterVol").oninput = () => { audio.setMaster(Number($("masterVol").value)); saveAudioPrefs(); };
+  $("musicVol").oninput = () => { audio.setMusic(Number($("musicVol").value)); saveAudioPrefs(); };
+  $("padsVol").oninput = () => { audio.setPads(Number($("padsVol").value)); saveAudioPrefs(); };
+  $("micVol").oninput = () => { audio.setMic(Number($("micVol").value)); saveAudioPrefs(); };
+  $("monitorMix").onchange = () => { audio.setMonitor($("monitorMix").checked); saveAudioPrefs(); };
   $("gateSlider").oninput = () => { if (mic) mic.setGate(Number($("gateSlider").value)); };
   $("micMonitor").onchange = () => {
     const on = $("micMonitor").checked;
     $("micWarn").hidden = !on;
-    if (mic) mic.setMonitor(on);
+    audio.setMicMonitor(on);
+    saveAudioPrefs();
   };
-  $("btnOut").onclick = () => window.open("index.html?output=1", "got-program", "popup,width=1280,height=720");
+  $("micProcessing").onchange = () => {
+    saveAudioPrefs();
+    if ($("pillMic").classList.contains("on")) startMic().catch((err) => toast(err.message || "Mic blocked"));
+  };
+  const onMicPick = (ev) => {
+    syncMicSelects(ev.target);
+    saveAudioPrefs();
+    if ($("pillMic").classList.contains("on")) startMic().catch((err) => toast(err.message || "Mic blocked"));
+  };
+  $("micSelect").onchange = onMicPick;
+  if ($("micInput")) $("micInput").onchange = onMicPick;
+  $("outSelect").onchange = async () => {
+    savedOutId = $("outSelect").value;
+    saveAudioPrefs();
+    try { await audio.setOutputDevice($("outSelect").value); }
+    catch (err) { toast(err.message || "Could not switch speakers"); }
+  };
+  $("btnDevices").onclick = () => refreshDevices().catch(() => {});
+  $("btnOut").onclick = () => openProgram();
   $("btnFull").onclick = () => {
     const el = $("stage");
     if (el.requestFullscreen) el.requestFullscreen();
@@ -822,11 +1008,12 @@ async function segLoop() {
   segBusy = true;
   try {
     if (!segmenter) {
-      await loadScript("https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js");
+      const base = new URL("vendor/mediapipe/", new URL("./", location.href));
+      await loadScript(new URL("selfie_segmentation.js", base).href);
       const Ctor = window.SelfieSegmentation;
       if (!Ctor) throw new Error("AI model unavailable");
       segmenter = new Ctor({
-        locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`,
+        locateFile: (file) => new URL(file, base).href,
       });
       segmenter.setOptions({ modelSelection: 1 });
       maskCanvas = document.createElement("canvas");
@@ -885,22 +1072,81 @@ function bindDrop() {
 
 function bootReceive() {
   const video = $("programVideo");
+  const wait = $("wait");
+  const text = $("waitText");
+  const hint = $("waitHint");
+  let havePicture = false;
+  $("btnOpenControl").addEventListener("click", openControlRoom);
+  function paint(status, info) {
+    const seen = info && info.age < 2500;
+    $("pillOut").classList.toggle("on", status === "connected");
+    const liveVideo = remote.getVideoTracks().some((track) => track.readyState === "live");
+    if (status === "connected" && (liveVideo || video.videoWidth)) {
+      const playing = video.play();
+      if (playing && playing.then) {
+        playing.then(() => {
+          havePicture = true;
+          wait.hidden = true;
+        }).catch(() => {
+          text.textContent = "Click the picture to start the program.";
+          hint.textContent = "";
+          wait.hidden = false;
+        });
+      }
+      if (!video.paused) {
+        havePicture = true;
+        wait.hidden = true;
+        return;
+      }
+    }
+    if (havePicture && status === "connected") {
+      wait.hidden = true;
+      return;
+    }
+    wait.hidden = false;
+    if (status === "busy") {
+      text.textContent = "Another program window is already connected.";
+      hint.textContent = "Close the other program view, then this one will connect.";
+      return;
+    }
+    if (seen || status === "connecting" || status === "connected") {
+      text.textContent = status === "connected"
+        ? "Control room connected. Click the picture if it stays black."
+        : "Control room found. Connecting the program…";
+      hint.textContent = "Leave this window open for OBS. The control room is the other window.";
+      return;
+    }
+    text.textContent = "No control room is open.";
+    hint.textContent = "Open the control room in this browser, then keep this page as the program output.";
+  }
+  function showPicture() {
+    video.play().then(() => {
+      if (video.videoWidth || remote.getVideoTracks().some((track) => track.readyState === "live")) {
+        havePicture = true;
+        wait.hidden = true;
+      }
+    }).catch(() => {
+      text.textContent = "Click the picture to start the program.";
+      hint.textContent = "";
+      wait.hidden = false;
+    });
+  }
   createOutputLink((state) => {
     yt = state.yt || "";
     if (yt) {
       mountYt(false);
       placeSlot(state.media || { x: 0.51, y: 0.12, w: 0.46, h: 0.72, active: true });
-    } else {
+    } else if ($("ytSlot")) {
       $("ytSlot").hidden = true;
     }
   }, (track) => {
     remote.addTrack(track);
-    video.srcObject = remote;
-    video.play().then(() => { $("wait").hidden = true; }).catch(() => { $("wait").textContent = "Click to start the program"; });
-  }, (state) => {
-    $("pillOut").classList.toggle("on", state === "connected");
-  });
-  video.onclick = () => video.play();
+    if (video.srcObject !== remote) video.srcObject = remote;
+    if (track.kind === "video") showPicture();
+    else video.play().catch(() => {});
+  }, paint);
+  video.onclick = () => showPicture();
+  paint("waiting", { age: Infinity });
 }
 
 async function bootDirector() {
@@ -937,6 +1183,7 @@ async function bootDirector() {
   renderFx();
   renderBgs();
   renderPresets();
+  await restoreAudioPrefs();
   await restoreSettings();
   $("tickerInput").value = stage.state.ticker;
   if (DEMO) {
@@ -951,17 +1198,34 @@ async function bootDirector() {
     try { await library.restore(); } catch { /* permission */ }
   }
   if (!OUTPUT) {
+    let announced = false;
     director = createDirectorLink(tracks, (state) => {
       $("pillOut").classList.toggle("on", state === "connected");
-      if (state === "connected" && !duckedMonitor && $("monitorMix").checked) {
-        duckedMonitor = true;
-        $("monitorMix").checked = false;
-        audio.setMonitor(false);
+      if (state === "connected" && !announced) {
+        announced = true;
         if (yt) mountYt(true);
         toast("Program window has the mix.");
       }
+      if (state === "disconnected" || state === "failed" || state === "closed") announced = false;
     });
-    setInterval(publish, 400);
+    setInterval(() => {
+      directorBeat();
+      publish();
+    }, 400);
+    const obs = $("obsUrl");
+    if (obs) {
+      obs.hidden = false;
+      obs.textContent = window.gotDesktop && window.gotDesktop.obsUrl
+        ? `OBS browser source: ${window.gotDesktop.obsUrl}`
+        : `Program page: ${programUrl()} . Open that in this browser. For an OBS browser source, use the desktop app address on the Sound tab of that app.`;
+    }
+    try {
+      if (sessionStorage.getItem("got-live-bounce") === "1") {
+        sessionStorage.removeItem("got-live-bounce");
+        toast("This window stays the control room. Allow pop-ups for the program window, or paste the program page into OBS.");
+      }
+    } catch { /* */ }
+    paintMeters();
   }
   setInterval(segLoop, 90);
   document.addEventListener("keydown", onKeys);
@@ -971,6 +1235,7 @@ async function bootDirector() {
     classifyPath,
     stage,
     audio,
+    mic,
     library,
     get scene() { return stage.state.scene; },
     get verdict() { return stage.state.verdict; },
@@ -979,12 +1244,52 @@ async function bootDirector() {
 
 document.addEventListener("pointerdown", () => arm());
 
-if (RECEIVE) bootReceive();
+const hijackedOutput = OUTPUT && (() => {
+  try { return sessionStorage.getItem("got-live-role") === "control"; }
+  catch { return false; }
+})();
+
+if (hijackedOutput) {
+  const back = controlRoomUrl();
+  try { sessionStorage.setItem("got-live-bounce", "1"); } catch { /* */ }
+  location.replace(back.href);
+} else if (RECEIVE) bootReceive();
 else bootDirector().catch((err) => {
   console.error(err);
   toast("Live control failed to start");
 });
 
-if (!params.has("nosw") && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+function watchServiceWorker() {
+  if (window.gotDesktop || LOCAL_APP || params.has("nosw") || !("serviceWorker" in navigator)) return;
+  let reloadWhenControlled = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloadWhenControlled) location.reload();
+  });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+    const offer = (worker) => {
+      if (!worker || !navigator.serviceWorker.controller || !$("updateBar")) return;
+      $("updateBar").hidden = false;
+      $("btnUpdate").onclick = () => {
+        reloadWhenControlled = true;
+        worker.postMessage("skip-waiting");
+      };
+    };
+    if (reg.waiting) offer(reg.waiting);
+    reg.addEventListener("updatefound", () => {
+      const worker = reg.installing;
+      if (!worker) return;
+      worker.addEventListener("statechange", () => {
+        if (worker.state === "installed") offer(worker);
+      });
+    });
+    if (!navigator.serviceWorker.controller) {
+      const worker = reg.installing || reg.waiting;
+      if (worker) worker.postMessage("skip-waiting");
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") reg.update().catch(() => {});
+    });
+  }).catch(() => {});
 }
+
+watchServiceWorker();

@@ -1,0 +1,72 @@
+{
+  "name": "gas-or-trash-live",
+  "productName": "Gas or Trash Live Control",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop control room for the Gas or Trash live show.",
+  "main": "main.cjs",
+  "author": "Jovaun Jemison",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable nsis --x64"
+  },
+  "dependencies": {
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.gasortrash.livecontrol",
+    "productName": "Gas or Trash Live Control",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "server.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../live",
+        "to": "app/live",
+        "filter": [
+          "**/*",
+          "!**/*.md"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "../live/brand/apple-touch-icon.png",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "GasOrTrash-Live-Control-Portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Gas or Trash Live Control",
+      "artifactName": "GasOrTrash-Live-Control-Setup.${ext}"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+name: Windows desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "live-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install
+        working-directory: desktop
+        run: npm ci
+
+      - name: Build installer and portable exe
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npm run dist
+
+      - name: Upload exe artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-desktop
+          path: desktop/dist/*.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: live-desktop-v1
+          name: Gas or Trash Live Control for Windows
+          draft: false
+          prerelease: false
+          make_latest: true
+          files: desktop/dist/*.exe
+          fail_on_unmatched_files: true
+          body: |
+            Portable exe and installer for Gas or Trash Live Control.
+
+            The app runs on this PC. After it is installed it does not need GitHub Pages or a network to open. Camera, microphone, screen share, and the show-folder picker stay in the app.
+
+            OBS Browser Source (check Control audio via OBS):
+
+            `http://127.0.0.1:47831/live/?output=1&nosw=1`
+
+            Leave the Live Control window open while you stream. Your voice stays out of the room speakers unless Monitor mic in speakers is on.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
