@@ -131,7 +131,9 @@
             <option value="stinger">Stinger</option>
           </select>
         </label>
-        <p class="help">Keys 1–9, 0, -, = cut scenes. Duo puts the laptop and the phone side by side. G is GAS. T is TRASH. Space plays the song.</p>
+        <label class="row"><input id="songCardOn" type="checkbox" checked> Show the song card</label>
+        <label class="row">Card seconds <input id="songCardSec" type="number" min="0" max="600" step="1" value="0"></label>
+        <p class="help">0 keeps the artist and title on screen while the song plays. Keys 1–9, 0, -, = cut scenes. Duo puts the laptop and the phone side by side. G is GAS. T is TRASH. Space plays the song.</p>
       </section>
 
       <section class="panel" data-panel="cam" hidden>
@@ -187,6 +189,9 @@
         <label class="row">Crop height <input id="cropH" type="range" min="0.1" max="1" step="0.01" value="1"></label>
         <h2>Screen and YouTube</h2>
         <button id="btnScreen" class="mini" type="button">Share screen</button>
+        <label class="row"><input id="shareAudio" type="checkbox" checked> Include system audio in the program mix</label>
+        <label class="row"><input id="screenMonitor" type="checkbox"> Monitor shared audio in speakers</label>
+        <p class="help">Shared audio stays in the program mix. It is not played in the room unless that box is on, so the capture does not howl.</p>
         <label class="row">YouTube or video link <input id="ytInput" type="text" placeholder="https://youtu.be/… or a video file URL"></label>
         <div class="rowish">
           <button id="btnYt" class="mini" type="button">Put on stage</button>
@@ -223,8 +228,11 @@
           <button id="btnLibDir" class="mini" type="button">Add a folder of files</button>
         </div>
         <input id="libDir" type="file" accept="audio/*" webkitdirectory multiple hidden>
-        <input id="libFiles" type="file" accept="audio/*" multiple hidden>
-        <p id="libStatus" class="help">No library yet.</p>
+        <input id="libFiles" type="file" accept="audio/*,video/*" multiple hidden>
+        <p id="libStatus" class="help">No library yet. Drop songs or videos anywhere on this page. They stay on this device.</p>
+        <h2>Clips</h2>
+        <p class="empty" id="clipEmpty">Dropped videos show up here.</p>
+        <div id="clipList" class="songs"></div>
         <label class="row">Search <input id="songSearch" type="search" placeholder="Artist or title"></label>
         <div id="songList" class="songs"></div>
         <h2>Queue</h2>
@@ -249,14 +257,20 @@
       <section class="panel" data-panel="live" hidden>
         <h2>Go live</h2>
         <p class="help">Keys stay in this browser only. The Windows app pushes RTMP to YouTube, Facebook, and a custom server at the same time. A phone or the website can send one WHIP ingest, or pair into the desktop app and stream from there.</p>
-        <label class="row">YouTube stream key <input id="ytKey" type="password" autocomplete="off"></label>
-        <label class="row">Facebook stream key <input id="fbKey" type="password" autocomplete="off"></label>
-        <label class="row">Custom RTMP URL <input id="rtmpUrl" type="text" placeholder="rtmp://…" autocomplete="off"></label>
-        <label class="row">WHIP URL (browser) <input id="whipUrl" type="text" placeholder="https://…/whip" autocomplete="off"></label>
+        <label class="row">YouTube stream key <span class="paste-line"><input id="ytKey" type="password" autocomplete="off"><button type="button" class="mini" data-paste="ytKey">Paste</button></span></label>
+        <label class="row">Facebook stream key <span class="paste-line"><input id="fbKey" type="password" autocomplete="off"><button type="button" class="mini" data-paste="fbKey">Paste</button></span></label>
+        <label class="row">Custom RTMP URL <span class="paste-line"><input id="rtmpUrl" type="text" placeholder="rtmp://…" autocomplete="off"><button type="button" class="mini" data-paste="rtmpUrl">Paste</button></span></label>
+        <label class="row">WHIP URL (browser) <span class="paste-line"><input id="whipUrl" type="text" placeholder="https://…/whip" autocomplete="off"><button type="button" class="mini" data-paste="whipUrl">Paste</button></span></label>
         <button id="btnGoLive" class="mini" type="button">Go live</button>
         <p id="liveStatus" class="help">Not live.</p>
         <h2>Record</h2>
         <label class="row"><input id="recStems" type="checkbox" checked> Also keep mic, music, and SFX tracks</label>
+        <p id="recFolder" class="help"></p>
+        <div class="rowish">
+          <button id="btnRecFolder" class="mini" type="button">Change folder</button>
+          <button id="btnOpenRec" class="mini" type="button">Open folder</button>
+          <button id="btnLoadRec" class="mini" type="button">Open saved files</button>
+        </div>
         <button id="btnRecord" class="mini" type="button">Record program</button>
         <button id="btnThumb" class="mini" type="button">Thumbnail</button>
       </section>
@@ -322,6 +336,16 @@
   </div>
   <div id="verdictAnnouncer" class="sr-only" hidden></div>
   <div id="toast" hidden></div>
+
+  <dialog id="shareDialog">
+    <form method="dialog">
+      <h3>Share a screen or window</h3>
+      <div id="shareGrid" class="share-grid"></div>
+      <div class="rowish">
+        <button id="shareCancel" value="cancel" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="thumbDialog">
     <form method="dialog">

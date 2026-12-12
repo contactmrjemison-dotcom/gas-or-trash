@@ -107,6 +107,15 @@ export async function createAudio() {
   sfxBus.connect(room);
   micBus.connect(master);
 
+  // Shared-screen audio stays in the program mix. It does not feed the room speakers.
+  const screenGain = ctx.createGain();
+  screenGain.gain.value = 0.85;
+  screenGain.connect(master);
+  const screenMonitor = ctx.createGain();
+  screenMonitor.gain.value = 0;
+  screenGain.connect(screenMonitor);
+  screenMonitor.connect(speaker);
+
   const micStem = ctx.createMediaStreamDestination();
   const musicStem = ctx.createMediaStreamDestination();
   const sfxStem = ctx.createMediaStreamDestination();
@@ -214,6 +223,7 @@ export async function createAudio() {
     local: room,
     micBus,
     micMonitor,
+    screenGain,
     musicGain,
     pads,
     songEl,
@@ -240,6 +250,7 @@ export async function createAudio() {
     setMic(v) { micBus.gain.value = v; },
     setMonitor(on) { room.gain.value = on ? 1 : 0; },
     setMicMonitor(on) { micMonitor.gain.value = on ? 0.85 : 0; },
+    setScreenMonitor(on) { screenMonitor.gain.value = on ? 0.8 : 0; },
     sinkSupported: typeof ctx.setSinkId === "function",
     async setOutputDevice(deviceId) {
       if (typeof ctx.setSinkId !== "function") {

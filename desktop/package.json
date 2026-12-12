@@ -1,7 +1,7 @@
 {
   "name": "gas-or-trash-live",
   "productName": "Gas or Trash Live Control",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Desktop control room for the Gas or Trash live show.",
   "main": "main.cjs",
@@ -11,11 +11,11 @@
     "dist": "electron-builder --win portable nsis --x64"
   },
   "dependencies": {
-    "ffmpeg-static": "5.2.0",
+    "ffmpeg-static": "^5.2.0",
     "ws": "8.23.2"
   },
   "devDependencies": {
-    "electron": "45.7.0",
+    "electron": "^45.7.0",
     "electron-builder": "26.18.0"
   },
   "build": {

@@ -144,6 +144,14 @@ The **Live** tab stores YouTube, Facebook, and custom RTMP addresses in this bro
 
 The browser download of an edit is WebM. MP4, including magic audio, is the Windows app.
 
+## Screen share
+
+Share screen opens a picker of every screen and window in the Windows app, with a thumbnail. Include system audio puts that sound in the program mix only. **Monitor shared audio in speakers** is off, so the capture is not played back into the room and looped into the mix again. Right-click a stream key to paste, or use the Paste button. Ctrl+V works from the Edit menu.
+
+Recordings land in `Desktop\Gas or Trash Recordings` as MP4, with mic, music, and SFX beside them when that box is on. Stop shows the path and **Open folder**. Change the folder on the Live tab. The editor can open those saved files.
+
+When a song plays, the program shows cover art when the file or the artist folder has it, plus the artist and title across the bottom. Card seconds `0` keeps it up for the whole song.
+
 ## Limits
 
 - The announcer is a processed neural voice, not a booth recording.

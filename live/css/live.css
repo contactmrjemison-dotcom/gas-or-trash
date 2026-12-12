@@ -243,6 +243,16 @@ body.output .stage {
 }
 .help { font-size: 13px; color: #e7d7b0; line-height: 1.45; }
 code { color: var(--gold); }
+.paste-line { display: flex; gap: 6px; }
+.paste-line input { flex: 1; }
+.share-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; max-height: 50vh; overflow: auto; }
+.share-choice {
+  display: grid; gap: 4px; background: #1a0c10; border: 1px solid rgba(255,77,0,.35);
+  border-radius: 10px; padding: 6px; text-align: left;
+}
+.share-choice img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #000; border-radius: 6px; }
+#toast { display: flex; gap: 8px; align-items: center; }
+#toast button { background: var(--gold); color: var(--ink); border: 0; border-radius: 999px; padding: 4px 10px; }
 .crop-pad {
   position: relative; width: 100%; aspect-ratio: 16 / 9; background:
     linear-gradient(135deg, #1a0c10, #070406);

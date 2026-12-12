@@ -43,7 +43,7 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: live-desktop-v2
+          tag_name: live-desktop-v3
           name: Gas or Trash Live Control for Windows
           draft: false
           prerelease: false
