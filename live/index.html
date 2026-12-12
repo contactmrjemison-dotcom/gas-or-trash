@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070406">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GOT Live">
+  <title>Gas or Trash Live Control</title>
+  <link rel="icon" href="../assets/brand/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/live.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../assets/brand/logo-diamond.webp" alt="">
+      <div>
+        <h1>GAS OR TRASH</h1>
+        <p>LIVE CONTROL</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span id="pillCam" class="pill">CAM</span>
+      <span id="pillMic" class="pill">MIC</span>
+      <span id="pillOut" class="pill">OUT</span>
+      <span id="pillPhone" class="pill">PHONE</span>
+      <span id="fps" class="pill">— FPS</span>
+    </div>
+    <div class="top-actions">
+      <button id="btnOut" type="button">Program</button>
+      <button id="btnFloat" type="button">Float</button>
+      <button id="btnFull" type="button">Full</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="stage-col">
+      <div class="stage-frame" id="stageMount">
+        <div id="stage" class="stage">
+          <canvas id="view"></canvas>
+          <video id="programVideo" autoplay playsinline></video>
+          <div id="ytSlot" class="yt-slot" hidden></div>
+          <div id="wait" class="wait">Waiting for the control room…</div>
+        </div>
+      </div>
+      <div class="verdict-bar">
+        <button id="btnGas" class="gas" type="button">GAS</button>
+        <button id="btnTrash" class="trash" type="button">TRASH</button>
+      </div>
+      <div class="nowbar">
+        <div>
+          <p class="kicker" id="nowKicker">CUE</p>
+          <strong id="nowArtist">No song</strong>
+          <em id="nowTitle"></em>
+        </div>
+        <div class="rowish">
+          <button id="btnPlay" class="mini" type="button">Play</button>
+          <button id="btnNext" class="mini" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="tabs">
+        <button type="button" class="tab on" data-panel="show">Show</button>
+        <button type="button" class="tab" data-panel="cam">Cam</button>
+        <button type="button" class="tab" data-panel="sound">Sound</button>
+        <button type="button" class="tab" data-panel="library">Library</button>
+        <button type="button" class="tab" data-panel="mic">Mic</button>
+      </div>
+
+      <section class="panel" data-panel="show">
+        <h2>Scenes</h2>
+        <div id="sceneGrid" class="scene-grid"></div>
+        <label class="row">Ticker <input id="tickerInput" type="text"></label>
+        <label class="row">Lower third <input id="lowerTitle" type="text" value="JOVAUN JEMISON"></label>
+        <label class="row">Lower sub <input id="lowerSub" type="text" value="GAS OR TRASH"></label>
+        <div class="rowish">
+          <button id="btnGasPlus" class="mini" type="button">Gas +</button>
+          <button id="btnTrashPlus" class="mini" type="button">Trash +</button>
+          <button id="btnMeterReset" class="mini" type="button">Reset meter</button>
+        </div>
+        <p class="help">Keys 1–9, 0, -, = cut scenes. G is GAS. T is TRASH. Space plays the song.</p>
+      </section>
+
+      <section class="panel" data-panel="cam" hidden>
+        <h2>Camera</h2>
+        <label class="row">Camera <select id="camSelect"></select></label>
+        <label class="row">Mic <select id="micSelect"></select></label>
+        <div class="rowish">
+          <button id="btnCam" class="mini" type="button">Start camera</button>
+          <button id="btnMic" class="mini" type="button">Start mic</button>
+          <button id="btnFlip" class="mini" type="button">Mirror</button>
+        </div>
+        <h2>Green screen</h2>
+        <label class="row"><input id="chromaOn" type="checkbox"> Chroma key</label>
+        <label class="row">Key color <input id="chromaColor" type="color" value="#00ff00"></label>
+        <div class="rowish">
+          <button id="btnPick" class="mini" type="button">Pick color on stage</button>
+        </div>
+        <label class="row">Similarity <input id="chromaSim" type="range" min="0.05" max="0.7" step="0.01" value="0.28"></label>
+        <label class="row">Smoothness <input id="chromaSmooth" type="range" min="0.01" max="0.35" step="0.01" value="0.08"></label>
+        <label class="row">Spill <input id="chromaSpill" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+        <label class="row"><input id="aiOn" type="checkbox"> AI cutout</label>
+        <label class="row"><input id="aiBlur" type="checkbox"> Blur the background</label>
+        <h2>Background</h2>
+        <div id="bgGrid" class="bg-grid"></div>
+        <label class="row">Image or video <input id="bgFile" type="file" accept="image/*,video/*"></label>
+        <h2>Effects</h2>
+        <div id="fxGrid" class="fx-grid"></div>
+        <h2>Phone camera</h2>
+        <p class="help">Open this page on the phone, or scan the code. The phone sends its camera into this show.</p>
+        <button id="btnPhone" class="mini" type="button">Create phone link</button>
+        <p id="phoneCode" class="help"></p>
+        <canvas id="phoneQr" width="180" height="180" hidden></canvas>
+        <p id="phoneStatus" class="help"></p>
+        <h2>Screen and YouTube</h2>
+        <button id="btnScreen" class="mini" type="button">Share screen</button>
+        <label class="row">YouTube or video link <input id="ytInput" type="text" placeholder="https://youtu.be/… or a video file URL"></label>
+        <div class="rowish">
+          <button id="btnYt" class="mini" type="button">Put on stage</button>
+          <button id="btnYtClear" class="mini" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="sound" hidden>
+        <h2>Mix</h2>
+        <label class="row">Master <input id="masterVol" type="range" min="0" max="1" step="0.01" value="0.9"></label>
+        <label class="row">Songs <input id="musicVol" type="range" min="0" max="1" step="0.01" value="0.85"></label>
+        <label class="row">Pads <input id="padsVol" type="range" min="0" max="1" step="0.01" value="1"></label>
+        <label class="row">Mic in the mix <input id="micVol" type="range" min="0" max="1" step="0.01" value="1"></label>
+        <label class="row"><input id="monitorMix" type="checkbox" checked> Hear the mix in this window</label>
+        <p class="help">The program window carries the same mix for OBS. Turn this off if both windows are on the speakers.</p>
+      </section>
+
+      <section class="panel" data-panel="library" hidden>
+        <h2>Library</h2>
+        <p class="help">Pick the show folder once. Songs live in Songs\Artist, tags in Tags\Artist, and meme clips in SFX. On the show PC that folder is <code>C:\Users\new\Music\GasOrTrash</code>.</p>
+        <div class="rowish">
+          <button id="btnFolder" class="mini" type="button">Choose folder</button>
+          <button id="btnRegrant" class="mini" type="button">Allow folder again</button>
+        </div>
+        <div class="rowish">
+          <button id="btnLibFiles" class="mini" type="button">Add files</button>
+          <button id="btnLibDir" class="mini" type="button">Add a folder of files</button>
+        </div>
+        <input id="libDir" type="file" accept="audio/*" webkitdirectory multiple hidden>
+        <input id="libFiles" type="file" accept="audio/*" multiple hidden>
+        <p id="libStatus" class="help">No library yet.</p>
+        <label class="row">Search <input id="songSearch" type="search" placeholder="Artist or title"></label>
+        <div id="songList" class="songs"></div>
+        <h2>Queue</h2>
+        <div id="queueList" class="queue"></div>
+      </section>
+
+      <section class="panel" data-panel="mic" hidden>
+        <h2>Vocal chain</h2>
+        <div id="micPresets" class="presets"></div>
+        <label class="row">Noise gate <input id="gateSlider" type="range" min="0" max="0.2" step="0.005" value="0.02"></label>
+        <label class="row"><input id="micMonitor" type="checkbox"> Monitor mic in this window</label>
+        <p id="micWarn" class="warn" hidden>Headphones. An open monitor will howl if the mic can hear the speakers.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="bank">
+    <h2>Sound pads</h2>
+    <div id="padBank" class="pad-grid"></div>
+  </section>
+  <section class="bank">
+    <h2>My SFX</h2>
+    <p class="empty" id="sfxEmpty">Meme clips from the SFX folder show up here.</p>
+    <div id="sfxBank" class="pad-grid"></div>
+  </section>
+  <section class="bank">
+    <h2>Artist tags</h2>
+    <p class="empty" id="tagEmpty">Tags from Tags\Artist show up here.</p>
+    <div id="tagBank" class="pad-grid"></div>
+  </section>
+
+  <button id="arm" class="arm" type="button">TAP TO ARM AUDIO</button>
+  <div id="verdictAnnouncer" class="sr-only" hidden></div>
+  <div id="toast" hidden></div>
+
+  <dialog id="padDialog">
+    <form method="dialog">
+      <h3>Edit pad</h3>
+      <label class="row">Label <input id="padLabel" type="text"></label>
+      <label class="row">Color <input id="padColor" type="color"></label>
+      <label class="row">Hotkey <input id="padKey" type="text" maxlength="1"></label>
+      <label class="row">Volume <input id="padVol" type="range" min="0" max="1" step="0.01"></label>
+      <label class="row">Replace audio <input id="padFile" type="file" accept="audio/*"></label>
+      <div class="rowish">
+        <button value="save" type="submit">Save</button>
+        <button value="reset" type="submit">Reset</button>
+        <button value="cancel" type="submit">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/vendor/qrcode.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
