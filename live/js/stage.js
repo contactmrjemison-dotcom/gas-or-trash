@@ -226,6 +226,10 @@ export function createStage(canvas, hooks = {}) {
     ai: { on: false, blur: false, blurPx: 16 },
     bg: "inferno",
     song: { artist: "", title: "", playing: false, progress: 0 },
+    songCard: true,
+    songCardSec: 0,
+    songShownAt: 0,
+    cover: null,
     lower: { title: "JOVAUN JEMISON", sub: "GAS OR TRASH" },
     ticker: "TRUNK BANG SESSIONS   •   GAS OR TRASH   •   NEW MUSIC LIVE   •   JOVAUN JEMISON   •   ",
     meter: { gas: 0, trash: 0 },
@@ -765,6 +769,66 @@ export function createStage(canvas, hooks = {}) {
     ctx.restore();
   }
 
+  function drawSongCard(t) {
+    const song = state.song || {};
+    if (!state.songCard || (!song.artist && !song.title)) return;
+    if (!song.playing && !song.holdCard) return;
+    const age = Math.max(0, (performance.now() - (state.songShownAt || performance.now())) / 1000);
+    const limit = Number(state.songCardSec) || 0;
+    if (limit > 0 && age > limit) return;
+    let alpha = Math.min(1, age / 0.35);
+    if (limit > 0 && age > limit - 0.7) alpha = Math.min(alpha, Math.max(0, (limit - age) / 0.7));
+    const cover = state.cover;
+    const hasArt = !!(cover && cover.complete && cover.naturalWidth);
+    const barH = Math.floor(H * (hasArt ? 0.28 : 0.34));
+    const y = H - 46 - barH - 8;
+    const slide = Math.min(1, age / 0.45);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate((1 - slide) * W * 0.08, 0);
+    const g = ctx.createLinearGradient(0, y, 0, y + barH);
+    g.addColorStop(0, "rgba(20,6,8,.2)");
+    g.addColorStop(0.2, "rgba(12,4,6,.88)");
+    g.addColorStop(1, "rgba(7,4,6,.94)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, y, W, barH);
+    ctx.fillStyle = "#ff1a00";
+    ctx.fillRect(0, y, W, 6);
+    let textX = 36;
+    if (hasArt) {
+      const side = barH - 28;
+      ctx.save();
+      roundRect(ctx, 24, y + 14, side, side, 12);
+      ctx.clip();
+      ctx.drawImage(cover, 24, y + 14, side, side);
+      ctx.restore();
+      ctx.strokeStyle = "#f5c525";
+      ctx.lineWidth = 3;
+      roundRect(ctx, 24, y + 14, side, side, 12);
+      ctx.stroke();
+      textX = 24 + side + 28;
+    }
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#f6e8c3";
+    const artistSize = hasArt ? Math.floor(barH * 0.34) : Math.floor(H * 0.09);
+    ctx.font = `${artistSize}px Anton, Impact, sans-serif`;
+    const artist = song.artist || "UNKNOWN";
+    const maxW = W - textX - 36;
+    ctx.fillText(artist.length > 42 ? `${artist.slice(0, 40)}…` : artist, textX, y + (hasArt ? barH * 0.48 : barH * 0.46));
+    ctx.fillStyle = "#f5c525";
+    ctx.font = `${Math.floor(artistSize * 0.48)}px "Bebas Neue", Impact, sans-serif`;
+    const title = song.title || "";
+    const drift = title.length > 28 ? (t * 40) % (ctx.measureText(title).width + 80) : 0;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(textX, y, maxW, barH);
+    ctx.clip();
+    ctx.fillText(title, textX - drift, y + (hasArt ? barH * 0.78 : barH * 0.78));
+    ctx.restore();
+    ctx.restore();
+  }
+
   function drawTicker(t) {
     if (["intro", "end", "brb", "verdict"].includes(state.scene)) return;
     const y = H - 46;
@@ -1026,7 +1090,7 @@ export function createStage(canvas, hooks = {}) {
       ctx.lineWidth = 16;
       ctx.strokeRect(W * 0.14, H * 0.16, W * 0.72, H * 0.62);
     }
-    if (lay.kind === "full" && state.song.artist) {
+    if (!state.songCard && lay.kind === "full" && state.song.artist) {
       const y = H - 46 - 84;
       ctx.fillStyle = "rgba(7,4,6,.78)";
       ctx.fillRect(0, y, Math.min(W * 0.48, 760), 84);
@@ -1038,6 +1102,7 @@ export function createStage(canvas, hooks = {}) {
       ctx.font = "26px Bebas Neue, Impact, sans-serif";
       ctx.fillText(state.song.title || "", 28, y + 70);
     }
+    drawSongCard(t);
     drawTicker(t);
     drawBug();
     drawFx(t);
@@ -1090,6 +1155,8 @@ export function createStage(canvas, hooks = {}) {
     },
     setCamera(video) { cam = video; },
     setPhone(video) { phone = video; },
+    setCover(image) { state.cover = image; },
+    showSong() { state.songShownAt = performance.now(); },
     setMedia(video) { media = video; },
     sources() {
       return { cam: sourceReady(cam), phone: sourceReady(phone), media: sourceReady(media) };

@@ -5,6 +5,7 @@ import { createLibrary, classifyPath, fileOf } from "./library.js";
 import { createDirectorLink, createOutputLink, directorBeat } from "./link.js";
 import { idbGet, idbSet } from "./idb.js";
 import { createStudio } from "./studio.js";
+import { coverFromFile } from "./cover.js";
 
 const params = new URLSearchParams(location.search);
 const OUTPUT = params.get("output") === "1";
@@ -58,13 +59,20 @@ let savedOutId = "";
 const remote = new MediaStream();
 const LOCAL_APP = (location.hostname === "127.0.0.1" || location.hostname === "localhost") && params.has("nosw");
 
-function toast(text) {
+function toast(text, action) {
   const el = $("toast");
   if (!el) return;
   el.hidden = false;
-  el.textContent = text;
+  el.replaceChildren(document.createTextNode(text));
+  if (action && action.label) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = action.label;
+    button.onclick = () => action.run();
+    el.append(button);
+  }
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => { el.hidden = true; }, 3200);
+  toast._t = setTimeout(() => { el.hidden = true; }, action ? 8000 : 3200);
 }
 
 function ink(hex) {
@@ -394,6 +402,17 @@ async function playItem(row) {
     await audio.setSongFile(file);
     if (stage) {
       stage.state.song = { artist: row.artist, title: row.title, playing: true, progress: 0 };
+      stage.showSong();
+      let art = null;
+      try {
+        if (row.cover) art = await fileOf(row.cover);
+        if (!art) art = await coverFromFile(file);
+      } catch { /* no art */ }
+      if (art) {
+        const img = new Image();
+        img.src = URL.createObjectURL(art);
+        stage.setCover(img);
+      } else stage.setCover(null);
     }
     updateNow();
     renderQueue();
@@ -515,13 +534,68 @@ async function startMic() {
   syncMicSelects();
 }
 
+function shareAudioConstraints() {
+  return {
+    suppressLocalAudioPlayback: true,
+    echoCancellation: false,
+    noiseSuppression: false,
+    autoGainControl: false,
+  };
+}
+
+function pickShareSource(sources) {
+  const dialog = $("shareDialog");
+  const grid = $("shareGrid");
+  grid.innerHTML = "";
+  return new Promise((resolve) => {
+    sources.forEach((source) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "share-choice";
+      const img = document.createElement("img");
+      img.alt = "";
+      img.src = source.thumb || "";
+      const label = document.createElement("span");
+      label.textContent = source.app ? `${source.name} (this app)` : source.name;
+      button.append(img, label);
+      button.onclick = () => {
+        dialog.close();
+        resolve({
+          id: source.id,
+          audio: $("shareAudio").checked,
+        });
+      };
+      grid.appendChild(button);
+    });
+    $("shareCancel").onclick = () => {
+      dialog.close();
+      resolve(null);
+    };
+    dialog.showModal();
+  });
+}
+
 async function shareScreen() {
   let stream;
+  const audioOn = !$("shareAudio") || $("shareAudio").checked;
+  if (window.gotDesktop && window.gotDesktop.listSources) {
+    const sources = await window.gotDesktop.listSources();
+    const pick = await pickShareSource(sources);
+    if (!pick) return;
+    pick.audio = audioOn && pick.audio !== false ? $("shareAudio").checked : false;
+    await window.gotDesktop.armShare({ id: pick.id, audio: $("shareAudio").checked });
+  }
+  const display = {
+    video: true,
+    audio: audioOn ? shareAudioConstraints() : false,
+    selfBrowserSurface: "exclude",
+    systemAudio: audioOn ? "include" : "exclude",
+  };
   try {
-    stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+    stream = await navigator.mediaDevices.getDisplayMedia(display);
   } catch (err) {
-    if (err && err.name === "NotAllowedError") throw err;
-    stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+    if (err && (err.name === "NotAllowedError" || err.name === "AbortError")) throw err;
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
   }
   if (!screenVideo) {
     screenVideo = document.createElement("video");
@@ -531,15 +605,28 @@ async function shareScreen() {
   screenVideo.srcObject = stream;
   await screenVideo.play();
   stage.setMedia(screenVideo);
-  if (screenNode) screenNode.disconnect();
-  if (stream.getAudioTracks().length) {
+  if (screenNode) {
+    try { screenNode.disconnect(); } catch { /* */ }
+    screenNode = null;
+  }
+  if (stream.getAudioTracks().length && audio.screenGain) {
     screenNode = audio.ctx.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));
-    screenNode.connect(audio.musicGain);
+    screenNode.connect(audio.screenGain);
+    audio.setScreenMonitor(!!($("screenMonitor") && $("screenMonitor").checked));
   }
   yt = "";
   $("ytSlot").hidden = true;
   if (!["split", "pip"].includes(stage.state.scene)) cutScene("split");
-  stream.getVideoTracks()[0].addEventListener("ended", () => stage.setMedia(null));
+  const videoTrack = stream.getVideoTracks()[0];
+  if (videoTrack) {
+    videoTrack.addEventListener("ended", () => {
+      stage.setMedia(null);
+      if (screenNode) {
+        try { screenNode.disconnect(); } catch { /* */ }
+        screenNode = null;
+      }
+    });
+  }
 }
 
 async function openLink() {
@@ -561,7 +648,7 @@ async function openLink() {
       fileVideo.playsInline = true;
       fileVideo.crossOrigin = "anonymous";
       fileNode = audio.ctx.createMediaElementSource(fileVideo);
-      fileNode.connect(audio.musicGain);
+      fileNode.connect(audio.screenGain || audio.musicGain);
     }
     fileVideo.src = raw;
     await fileVideo.play();
@@ -872,6 +959,29 @@ function bindChrome() {
   if ($("beatBg")) {
     $("beatBg").onchange = () => { stage.state.beatOn = $("beatBg").checked; };
   }
+  if ($("songCardOn")) {
+    $("songCardOn").onchange = () => { stage.state.songCard = $("songCardOn").checked; };
+  }
+  if ($("songCardSec")) {
+    $("songCardSec").oninput = () => { stage.state.songCardSec = Number($("songCardSec").value) || 0; };
+  }
+  if ($("screenMonitor")) {
+    $("screenMonitor").onchange = () => audio.setScreenMonitor($("screenMonitor").checked);
+  }
+  document.querySelectorAll("[data-paste]").forEach((button) => {
+    button.onclick = async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        const input = $(button.dataset.paste);
+        if (!input) return;
+        input.focus();
+        input.value = text;
+        input.dispatchEvent(new Event("change"));
+      } catch {
+        toast("Allow clipboard paste, or use Ctrl+V.");
+      }
+    };
+  });
   const pushCrop = () => {
     const crop = {
       x: Number($("cropX").value),
@@ -1080,6 +1190,62 @@ function onLibrary(data) {
   renderSongs();
   renderTags(data.tags);
   renderSfx(data.sfx);
+  renderClips(data.videos || []);
+}
+
+function renderClips(rows) {
+  const root = $("clipList");
+  const empty = $("clipEmpty");
+  if (!root) return;
+  if (empty) empty.hidden = rows.length > 0;
+  root.innerHTML = "";
+  rows.forEach((row) => {
+    const line = document.createElement("div");
+    line.className = "song";
+    const name = document.createElement("span");
+    name.textContent = row.name;
+    const stageBtn = document.createElement("button");
+    stageBtn.type = "button";
+    stageBtn.className = "mini";
+    stageBtn.textContent = "On stage";
+    stageBtn.onclick = () => showVideoFile(row.file, "stage");
+    const bgBtn = document.createElement("button");
+    bgBtn.type = "button";
+    bgBtn.className = "mini";
+    bgBtn.textContent = "Background";
+    bgBtn.onclick = () => showVideoFile(row.file, "bg");
+    line.append(name, stageBtn, bgBtn);
+    root.appendChild(line);
+  });
+}
+
+async function showVideoFile(file, mode) {
+  if (!file || !stage) return;
+  const url = URL.createObjectURL(file);
+  const video = document.createElement("video");
+  video.src = url;
+  video.loop = true;
+  video.muted = mode === "bg";
+  video.playsInline = true;
+  await video.play();
+  if (mode === "bg") {
+    stage.state.beatOn = $("beatBg") ? $("beatBg").checked : true;
+    stage.setUserBg(video);
+    return;
+  }
+  if (!fileVideo) {
+    fileVideo = video;
+    if (audio) {
+      fileNode = audio.ctx.createMediaElementSource(fileVideo);
+      fileNode.connect(audio.screenGain || audio.musicGain);
+    }
+  } else {
+    fileVideo.src = url;
+    await fileVideo.play();
+  }
+  if (mode !== "bg") fileVideo.muted = true;
+  stage.setMedia(fileVideo);
+  if (!["split", "pip"].includes(stage.state.scene)) cutScene("split");
 }
 
 function onKeys(ev) {
@@ -1159,7 +1325,23 @@ function bindDrop() {
         return;
       }
     }
-    const file = ev.dataTransfer.files[0];
+    const files = [...ev.dataTransfer.files];
+    const videos = files.filter((item) => item.type.startsWith("video") || /\.(mp4|webm|mov|mkv|m4v)$/i.test(item.name));
+    const audios = files.filter((item) => item.type.startsWith("audio") || /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(item.name));
+    if (videos.length && library) {
+      await library.addVideos(videos);
+      await showVideoFile(videos[0], "stage");
+      toast(videos.length === 1 ? "Video saved and put on stage." : `${videos.length} videos saved. The first is on stage.`);
+    }
+    if (audios.length && library) {
+      const before = new Set(library.state.songs.map((row) => `${row.artist}|${row.title}`));
+      await library.addFiles(audios.map((item) => ({ file: item, path: `Songs/Dropped/${item.name}` })));
+      library.state.songs.filter((row) => !before.has(`${row.artist}|${row.title}`)).forEach((row) => queue.push(row));
+      renderQueue();
+      toast(`${audios.length} song${audios.length === 1 ? "" : "s"} added to the queue.`);
+      return;
+    }
+    const file = files[0];
     if (file && file.type.startsWith("image") && stage) {
       const img = new Image();
       img.src = URL.createObjectURL(file);
@@ -1296,6 +1478,7 @@ async function bootDirector() {
   bindChrome();
   if (!OUTPUT) {
     try { await library.restore(); } catch { /* permission */ }
+    try { await library.restoreDrops(); } catch { /* */ }
   }
   if (!OUTPUT) {
     let announced = false;

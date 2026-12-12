@@ -1,4 +1,4 @@
-const { app, BrowserWindow, session, desktopCapturer, shell, ipcMain, dialog } = require("electron");
+const { app, BrowserWindow, session, desktopCapturer, shell, ipcMain, dialog, Menu } = require("electron");
 const { spawn } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -25,6 +25,42 @@ function runFfmpeg(args) {
 }
 
 let encoder = null;
+let pendingShare = null;
+
+function recordingsDir() {
+  const cfg = path.join(app.getPath("userData"), "recordings-path.txt");
+  try {
+    if (fs.existsSync(cfg)) {
+      const saved = fs.readFileSync(cfg, "utf8").trim();
+      if (saved) return saved;
+    }
+  } catch { /* default */ }
+  return path.join(app.getPath("desktop"), "Gas or Trash Recordings");
+}
+
+function ensureRecordingsDir() {
+  const dir = recordingsDir();
+  fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+function safeRecordingName(name) {
+  const base = path.basename(String(name || "show"));
+  if (base !== name || base.includes("..")) throw new Error("Bad recording name");
+  return base;
+}
+
+function editItems() {
+  return [
+    { role: "undo" },
+    { role: "redo" },
+    { type: "separator" },
+    { role: "cut" },
+    { role: "copy" },
+    { role: "paste" },
+    { role: "selectAll" },
+  ];
+}
 
 function installIpc() {
   ipcMain.handle("rtmp-start", async (_event, urls) => {
@@ -79,6 +115,75 @@ function installIpc() {
     if (save.canceled || !save.filePath) return false;
     fs.copyFileSync(output, save.filePath);
     return true;
+  });
+  ipcMain.handle("list-sources", async () => {
+    const sources = await desktopCapturer.getSources({
+      types: ["screen", "window"],
+      thumbnailSize: { width: 320, height: 180 },
+      fetchWindowIcons: false,
+    });
+    const own = (name) => /gas or trash/i.test(String(name || ""));
+    return sources
+      .map((source) => ({
+        id: source.id,
+        name: source.name,
+        app: own(source.name),
+        screen: String(source.id).startsWith("screen:"),
+        thumb: source.thumbnail && !source.thumbnail.isEmpty() ? source.thumbnail.toDataURL() : "",
+      }))
+      .sort((a, b) => Number(b.screen) - Number(a.screen) || Number(a.app) - Number(b.app));
+  });
+  ipcMain.handle("arm-share", async (_event, pick) => {
+    pendingShare = pick && pick.id ? { id: pick.id, audio: !!pick.audio } : null;
+    return true;
+  });
+  ipcMain.handle("recordings-dir", async () => ensureRecordingsDir());
+  ipcMain.handle("choose-recordings-dir", async () => {
+    const pick = await dialog.showOpenDialog({
+      defaultPath: ensureRecordingsDir(),
+      properties: ["openDirectory", "createDirectory"],
+    });
+    if (pick.canceled || !pick.filePaths[0]) return recordingsDir();
+    fs.writeFileSync(path.join(app.getPath("userData"), "recordings-path.txt"), pick.filePaths[0]);
+    return ensureRecordingsDir();
+  });
+  ipcMain.handle("open-recordings", async () => {
+    const dir = ensureRecordingsDir();
+    await shell.openPath(dir);
+    return dir;
+  });
+  ipcMain.handle("list-recordings", async () => {
+    const dir = ensureRecordingsDir();
+    return fs.readdirSync(dir)
+      .filter((name) => /\.(mp4|m4a|webm|wav)$/i.test(name))
+      .map((name) => ({ name, path: path.join(dir, name) }));
+  });
+  ipcMain.handle("read-recording", async (_event, name) => {
+    const dir = ensureRecordingsDir();
+    const file = path.join(dir, safeRecordingName(name));
+    if (!file.startsWith(dir)) throw new Error("Outside the recordings folder");
+    return fs.readFileSync(file);
+  });
+  ipcMain.handle("save-recording", async (_event, payload) => {
+    const dir = ensureRecordingsDir();
+    const stamp = safeRecordingName(payload.name || `show-${Date.now()}`);
+    const programIn = path.join(dir, `${stamp}.webm`);
+    const programOut = path.join(dir, `${stamp}.mp4`);
+    fs.writeFileSync(programIn, Buffer.from(payload.program || []));
+    await runFfmpeg(["-y", "-i", programIn, "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", programOut]);
+    fs.unlinkSync(programIn);
+    const written = [programOut];
+    const stems = payload.stems || {};
+    for (const key of ["mic", "music", "sfx"]) {
+      if (!stems[key]) continue;
+      const stemIn = path.join(dir, `${stamp}-${key}.webm`);
+      const stemOut = path.join(dir, `${stamp}-${key}.m4a`);
+      fs.writeFileSync(stemIn, Buffer.from(stems[key]));
+      await runFfmpeg(["-y", "-i", stemIn, "-c:a", "aac", stemOut]);
+      fs.unlinkSync(stemIn);
+      written.push(stemOut);
+    }
+    return { dir, programPath: programOut, files: written };
   });
 }
 
@@ -137,6 +242,16 @@ if (!gotLock) {
       return { action: "deny" };
     });
     win.webContents.setBackgroundThrottling(false);
+    win.webContents.on("context-menu", (_event, params) => {
+      const menu = Menu.buildFromTemplate([
+        { role: "cut", enabled: params.editFlags.canCut },
+        { role: "copy", enabled: params.editFlags.canCopy },
+        { role: "paste", enabled: params.editFlags.canPaste },
+        { type: "separator" },
+        { role: "selectAll", enabled: params.editFlags.canSelectAll },
+      ]);
+      menu.popup({ window: win });
+    });
   }
 
   function openOutput(url) {
@@ -166,14 +281,20 @@ if (!gotLock) {
         types: ["screen", "window"],
         thumbnailSize: { width: 0, height: 0 },
       });
-      const screen = sources.find((item) => String(item.id).startsWith("screen")) || sources[0];
-      if (!screen) {
+      const armed = pendingShare;
+      pendingShare = null;
+      const chosen = armed && sources.find((item) => item.id === armed.id);
+      const source = chosen || sources.find((item) => String(item.id).startsWith("screen:")) || sources[0];
+      if (!source) {
         callback({});
         return;
       }
+      const wantAudio = armed ? !!armed.audio : !!(request && request.audioRequested);
+      // loopback is the Windows mix of what other apps play. It is not sent back
+      // to the speakers unless Monitor shared audio is on, so it cannot howl.
       callback({
-        video: screen,
-        audio: request && request.audioRequested ? "loopback" : undefined,
+        video: source,
+        audio: wantAudio ? "loopback" : undefined,
       });
     } catch {
       callback({});
@@ -186,11 +307,7 @@ if (!gotLock) {
       callback(allowPermission(permission));
     });
     ses.setPermissionCheckHandler((_wc, permission) => allowPermission(permission));
-    try {
-      ses.setDisplayMediaRequestHandler(showDisplay, { useSystemPicker: true });
-    } catch {
-      try { ses.setDisplayMediaRequestHandler(showDisplay); } catch { /* display share unavailable */ }
-    }
+    try { ses.setDisplayMediaRequestHandler(showDisplay); } catch { /* display share unavailable */ }
     if (typeof ses.setDevicePermissionHandler === "function") {
       ses.setDevicePermissionHandler((details) => allowPermission(details.deviceType || "media"));
     }
@@ -224,6 +341,7 @@ if (!gotLock) {
     }
   });
 
+  Menu.setApplicationMenu(Menu.buildFromTemplate([{ label: "Edit", submenu: editItems() }]));
   app.whenReady().then(createMain).catch((err) => {
     console.error(err);
     app.quit();

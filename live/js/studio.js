@@ -164,13 +164,41 @@ export function createStudio({ audio, stage, toast, canvas, getExtraVideo }) {
     clips.splice(0, clips.length, { id, in: 0, out: rec.duration || 0, transition: "cut" });
     await remember(rec);
     await loadPreview(id);
-    toast("Recording saved on this device.");
+    if (window.gotDesktop && window.gotDesktop.saveRecording) {
+      const pack = async (blob) => (blob ? new Uint8Array(await blob.arrayBuffer()) : null);
+      const saved = await window.gotDesktop.saveRecording({
+        program: await pack(program),
+        stems: {
+          mic: await pack(extra.mic),
+          music: await pack(extra.music),
+          sfx: await pack(extra.sfx),
+        },
+        name: `show-${new Date(started).toISOString().replace(/[:.]/g, "-")}`,
+      });
+      const where = saved && (saved.programPath || saved.dir);
+      toast(where ? `Saved ${where}` : "Recording saved.", where ? {
+        label: "Open folder",
+        run: () => window.gotDesktop.openRecordings(),
+      } : null);
+      return;
+    }
+    toast("Recording saved in this browser. The Windows app also writes MP4s to the Desktop folder.");
   }
 
   async function loadPreview(id) {
-    const rec = await idbGet("blobs", `rec:${id}`).catch(() => null);
     const video = $("editVideo");
-    if (!rec || !video) return;
+    if (!video) return;
+    let rec = null;
+    if (String(id).startsWith("disk:") && window.gotDesktop && window.gotDesktop.readRecording) {
+      const name = String(id).slice(5);
+      const bytes = await window.gotDesktop.readRecording(name);
+      const type = /\.mp4$/i.test(name) ? "video/mp4" : "application/octet-stream";
+      rec = { id, name, duration: 0, program: new Blob([new Uint8Array(bytes)], { type }) };
+      rec.duration = await blobDuration(rec.program).catch(() => 0);
+    } else {
+      rec = await idbGet("blobs", `rec:${id}`).catch(() => null);
+    }
+    if (!rec) return;
     activeId = id;
     if (!clips.length || clips[0].id !== id) clips.splice(0, clips.length, { id, in: 0, out: rec.duration || 0, transition: "cut" });
     video.src = URL.createObjectURL(rec.program);
@@ -465,6 +493,27 @@ export function createStudio({ audio, stage, toast, canvas, getExtraVideo }) {
       }, "image/png");
     };
     renderList().catch(() => {});
+    if ($("btnOpenRec") && window.gotDesktop && window.gotDesktop.openRecordings) {
+      $("btnOpenRec").onclick = () => window.gotDesktop.openRecordings();
+      $("btnRecFolder").onclick = async () => {
+        const dir = await window.gotDesktop.chooseRecordingsDir();
+        if (dir && $("recFolder")) $("recFolder").textContent = `Recordings folder: ${dir}`;
+      };
+      $("btnLoadRec").onclick = async () => {
+        const rows = await window.gotDesktop.listRecordings();
+        const sel = $("recList");
+        rows.filter((row) => /\.mp4$/i.test(row.name)).forEach((row) => {
+          const opt = document.createElement("option");
+          opt.value = `disk:${row.name}`;
+          opt.textContent = row.name;
+          sel.appendChild(opt);
+        });
+        toast(rows.length ? "Saved recordings are in the list." : "That folder has no recordings yet.");
+      };
+      window.gotDesktop.recordingsDir().then((dir) => {
+        if ($("recFolder")) $("recFolder").textContent = `Recordings folder: ${dir}`;
+      }).catch(() => {});
+    }
     if (getExtraVideo) getExtraVideo();
   }
 
