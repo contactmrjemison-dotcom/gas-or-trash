@@ -208,7 +208,7 @@ export function createStage(canvas, hooks = {}) {
   const sctx = sample.getContext("2d", { willReadFrequently: true });
 
   const logo = new Image();
-  logo.src = "../assets/brand/logo-diamond.webp";
+  logo.src = new URL("brand/logo-diamond.webp", new URL("./", location.href)).href;
 
   const state = {
     scene: "full",

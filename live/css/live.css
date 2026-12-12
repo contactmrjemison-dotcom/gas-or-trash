@@ -92,10 +92,37 @@ body.receive #programVideo { display: block; }
 .yt-slot { position: absolute; z-index: 4; overflow: hidden; border-radius: 10px; background: #000; }
 .yt-slot iframe { width: 100%; height: 100%; border: 0; }
 .wait {
-  position: absolute; inset: 0; display: grid; place-items: center;
+  position: absolute; inset: 0; z-index: 6; display: grid; place-items: center;
   font-family: Anton, Impact, sans-serif; letter-spacing: .06em; color: var(--gold); background: #070406;
+  text-align: center; padding: 24px;
+}
+.wait-card { display: grid; justify-items: center; gap: 10px; max-width: 42ch; }
+.wait .hint {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif; letter-spacing: 0;
+  font-size: 16px; color: var(--cream); margin: 0;
+}
+.wait-go {
+  margin-top: 6px; background: var(--gold); color: var(--ink); border: 0; border-radius: 999px;
+  padding: 12px 18px; font-family: Anton, Impact, sans-serif; letter-spacing: .04em; font-size: 22px;
+  text-decoration: none; display: inline-block;
 }
 body:not(.receive) .wait { display: none; }
+.meters { display: grid; gap: 6px; }
+.meter {
+  display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center;
+  font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; font-size: 14px;
+}
+.meter b { display: block; height: 10px; background: #1a0c10; border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0%; background: #3dd68c; }
+.update-bar {
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  margin: 0 12px 12px; padding: 8px 12px; border-radius: 12px;
+  background: #1a0c08; border: 1px solid var(--gold);
+}
+.update-bar button {
+  background: var(--gold); color: var(--ink); border: 0; border-radius: 999px; padding: 6px 12px;
+  font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .08em;
+}
 .verdict-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 .verdict-bar button {
   border: 0; min-height: 92px; border-radius: 18px; font-family: Anton, Impact, sans-serif;
@@ -203,7 +230,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 dialog form { display: grid; gap: 8px; }
 body.drop .workspace { outline: 2px dashed var(--gold); }
 body.output .topbar, body.output .workspace .side, body.output .verdict-bar, body.output .nowbar,
-body.output .bank, body.output .arm, body.output #toast { display: none !important; }
+body.output .bank, body.output .arm, body.output #toast, body.output .update-bar { display: none !important; }
 body.output { background: #000; }
 body.output .workspace { display: block; padding: 0; }
 body.output .stage-col { height: 100svh; }

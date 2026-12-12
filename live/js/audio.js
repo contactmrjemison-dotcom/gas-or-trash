@@ -38,37 +38,90 @@ function curve(amount) {
   return c;
 }
 
+function makeMeter(ctx) {
+  const node = ctx.createAnalyser();
+  node.fftSize = 512;
+  node.smoothingTimeConstant = 0.7;
+  return node;
+}
+
+function peakOf(node, bins) {
+  let buf = bins.get(node);
+  if (!buf) {
+    buf = new Uint8Array(node.fftSize);
+    bins.set(node, buf);
+  }
+  node.getByteTimeDomainData(buf);
+  let peak = 0;
+  for (let i = 0; i < buf.length; i++) {
+    const v = Math.abs(buf[i] - 128) / 128;
+    if (v > peak) peak = v;
+  }
+  return peak;
+}
+
 export async function createAudio() {
   const ctx = new AudioContext();
   const master = ctx.createGain();
   master.gain.value = 0.9;
   const comp = ctx.createDynamicsCompressor();
-  comp.threshold.value = -10;
-  comp.knee.value = 6;
+  comp.threshold.value = -14;
+  comp.knee.value = 8;
   comp.ratio.value = 3;
-  comp.attack.value = 0.005;
-  comp.release.value = 0.12;
+  comp.attack.value = 0.008;
+  comp.release.value = 0.18;
   const limiter = ctx.createGain();
-  limiter.gain.value = 0.95;
+  limiter.gain.value = 0.9;
   master.connect(comp);
   comp.connect(limiter);
-
-  const local = ctx.createGain();
-  local.gain.value = 1;
-  limiter.connect(local);
-  local.connect(ctx.destination);
 
   const dest = ctx.createMediaStreamDestination();
   limiter.connect(dest);
 
+  // Room speakers hear songs and sound effects only. The mic bus never joins this path.
+  const room = ctx.createGain();
+  room.gain.value = 1;
+  const speaker = ctx.createGain();
+  room.connect(speaker);
+  speaker.connect(ctx.destination);
+
+  const micMonitor = ctx.createGain();
+  micMonitor.gain.value = 0;
+  micMonitor.connect(speaker);
+
   const musicGain = ctx.createGain();
+  musicGain.gain.value = 0.75;
   const padGain = ctx.createGain();
+  padGain.gain.value = 0.85;
   const stingGain = ctx.createGain();
+  stingGain.gain.value = 1;
+  const sfxBus = ctx.createGain();
   const micBus = ctx.createGain();
+  micBus.gain.value = 0.9;
+
   musicGain.connect(master);
-  padGain.connect(master);
-  stingGain.connect(master);
+  musicGain.connect(room);
+  padGain.connect(sfxBus);
+  stingGain.connect(sfxBus);
+  sfxBus.connect(master);
+  sfxBus.connect(room);
   micBus.connect(master);
+
+  const meters = {
+    mic: makeMeter(ctx),
+    music: makeMeter(ctx),
+    sfx: makeMeter(ctx),
+    program: makeMeter(ctx),
+    room: makeMeter(ctx),
+    monitor: makeMeter(ctx),
+  };
+  micBus.connect(meters.mic);
+  musicGain.connect(meters.music);
+  sfxBus.connect(meters.sfx);
+  limiter.connect(meters.program);
+  room.connect(meters.room);
+  micMonitor.connect(meters.monitor);
+  const meterBins = new Map();
 
   const songEl = new Audio();
   songEl.preload = "auto";
@@ -151,8 +204,9 @@ export async function createAudio() {
   const api = {
     ctx,
     master,
-    local,
+    local: room,
     micBus,
+    micMonitor,
     musicGain,
     pads,
     songEl,
@@ -170,7 +224,25 @@ export async function createAudio() {
     setPads(v) { padGain.gain.value = v; },
     setSting(v) { stingGain.gain.value = v; },
     setMic(v) { micBus.gain.value = v; },
-    setMonitor(on) { local.gain.value = on ? 1 : 0; },
+    setMonitor(on) { room.gain.value = on ? 1 : 0; },
+    setMicMonitor(on) { micMonitor.gain.value = on ? 0.85 : 0; },
+    sinkSupported: typeof ctx.setSinkId === "function",
+    async setOutputDevice(deviceId) {
+      if (typeof ctx.setSinkId !== "function") {
+        throw new Error("This browser cannot pick a speaker device.");
+      }
+      await ctx.setSinkId(deviceId || "");
+    },
+    levels() {
+      return {
+        mic: peakOf(meters.mic, meterBins),
+        music: peakOf(meters.music, meterBins),
+        sfx: peakOf(meters.sfx, meterBins),
+        program: peakOf(meters.program, meterBins),
+        room: peakOf(meters.room, meterBins),
+        micMonitor: peakOf(meters.monitor, meterBins),
+      };
+    },
     playPad(id) {
       const pad = pads.find((p) => p.id === id);
       if (!pad) return;

@@ -12,7 +12,7 @@ Run it in Chrome on the show laptop. The same page works on a phone. Add it to t
 2. **Cam** → Start camera and Start mic. Pick the devices. Mirror is only for a selfie preview.
 3. **Library** → Choose folder. On the show PC that folder is `C:\Users\new\Music\GasOrTrash`. Chrome remembers it. Next time, hit **Allow folder again** if the browser asks.
 4. Cut a scene (or press its key), play a song, and hit **GAS** or **TRASH**.
-5. Click **Program** and capture that window in OBS (1920×1080, control audio on). The window has no buttons. Lowest delay on one screen: **Full** or **Float** on the preview, and capture Chrome’s audio.
+5. Click **Program** so a second window opens, or point OBS at the program page. The program window has no buttons. Songs, pads, and stingers play in the room. The microphone goes to the program mix only, unless **Monitor mic in speakers** is on.
 
 Folder layout:
 
@@ -52,9 +52,11 @@ Nothing in those folders is uploaded. Do not put artist audio in this git repo.
 
 GAS and TRASH each have three announcer stingers and they rotate. The built-in pads are real recordings where a free commercial recording was available, and original foley where it was not. Sources are in `CREDITS.md`.
 
-Mic presets: clean, demon, chipmunk, robot, radio, echo, stadium, tune, distort, plus a noise gate. **Monitor mic** plays the processed voice in this window. Use headphones or it will howl. The processed mic is already in the program mix.
+Mic presets: clean, demon, chipmunk, robot, radio, echo, stadium, tune, distort, plus a noise gate. Pick the microphone on the **Mic** tab (the Focusrite, if that is what is plugged in). **Voice processing** is off, so echo cancel, noise suppression, and auto gain stay off for a music-grade vocal. Turn it on only for a laptop mic.
 
-**Hear the mix in this window** follows the laptop speakers. When the program window connects, that box turns off so the room does not hear it twice.
+**Monitor mic in speakers** is off. The processed voice goes into the program mix and does not play out of the room speakers. Turn it on only with headphones, or the mic will howl.
+
+**Hear songs and sound effects in speakers** stays on. Songs, pads, and GAS/TRASH play in the room and in the program mix together with the voice. The Sound tab meters show Mic, Music, SFX, and Program. Where Chrome allows it, **Speakers** picks the local output device.
 
 ## Phone camera
 
@@ -64,19 +66,56 @@ Mic presets: clean, demon, chipmunk, robot, radio, echo, stadium, tune, distort,
 
 Full cam, song card, split, picture-in-picture, verdict, countdown, be right back, ending, artist spotlight, crowd meter, lower third, and trunk. Transitions are a gold flash. The countdown starts when you cut to that scene.
 
-## OBS
+## Audio setup with OBS and a Focusrite
 
-Browser source:
+1. Plug the Focusrite into the show PC and pick it as **Microphone** on the Mic tab. Leave **Voice processing** off. Leave **Monitor mic in speakers** off so the room does not hear a live copy of his voice.
+2. Arm audio, start the mic, and play a song or a pad. He should hear the music and the sound effects from this PC. He should not hear his own voice from the speakers. The Program meter should move when he talks, when a song plays, and when a pad or GAS/TRASH stinger fires.
+3. In OBS, add a **Browser Source**. Width 1920, height 1080. Check **Control audio via OBS** so OBS takes that audio and it does not also blast the room speakers. Shut the source off when it is not visible: off. Custom CSS: empty.
+
+Desktop app (this is the one that reaches OBS on the same PC, including with no internet):
+
+`http://127.0.0.1:47831/live/?output=1&nosw=1`
+
+Leave the Live Control window open behind OBS. The Sound tab shows the program address, including the port if 47831 was already taken.
+
+Website or installed Chrome app, same browser: open the control room, click **Program**, and allow the pop-up. Capture that program window, or use a Browser Source only when it can see the control room. A Browser Source inside OBS cannot see a control room that is open in Chrome on github.io, because those are two different browsers. Use the desktop address above for that setup.
 
 `https://contactmrjemison-dotcom.github.io/gas-or-trash/live/?output=1`
 
-Open the control page first, then the program window, so they find each other. Width 1920, height 1080. Shut the source off when it is not visible: off. Custom CSS: empty.
+If the program page cannot find the control room, it says so and shows **Open control room** instead of waiting with a blank screen. Open the control room first, then the program page.
 
-Songs, pads, stingers, screen-share audio, and the processed mic are in that window’s audio. A YouTube embed plays its own audio in the program window (browsers will not hand a YouTube frame to the mixer). A direct video file URL does go through the mixer.
+Songs, pads, stingers, screen-share audio, and the processed mic are in the program mix. A YouTube embed plays its own audio in the program window (browsers will not hand a YouTube frame to the mixer). A direct video file URL does go through the mixer.
+
+## Install on this PC
+
+Two ways. Either one keeps working after the browser is closed. The show files in `C:\Users\new\Music\GasOrTrash` stay on the PC. They are not part of the app download.
+
+### Chrome app (installed page)
+
+The live page is its own installable app. In Chrome, open the live page and choose **Install Gas or Trash Live Control** (the install icon in the address bar, or the menu). The name is Gas or Trash Live Control. It opens in its own window.
+
+The service worker stores the app, the pads, the stingers, and the cutout model on the first online visit. After that it opens with no network. When a new version is published, the app shows **A new version of Live Control is ready** and waits for **Reload**, so a show is not swapped out from under him.
+
+The installed window is always the control room. **Program** opens the output beside it. If a pop-up is blocked, this window stays on the controls and tells him so.
+
+### Windows desktop app
+
+The desktop build is a normal Windows app under `desktop/`. It does not need GitHub Pages to start, and it does not need a network once it is installed. Camera, microphone, screen share, and **Choose folder** use the same Chrome features as the website.
+
+Download the latest Windows build from the Releases page:
+
+[https://github.com/contactmrjemison-dotcom/gas-or-trash/releases/latest](https://github.com/contactmrjemison-dotcom/gas-or-trash/releases/latest)
+
+- `GasOrTrash-Live-Control-Portable.exe` runs without an installer. Put it anywhere and double-click it.
+- `GasOrTrash-Live-Control-Setup.exe` installs a Start menu shortcut.
+
+Windows may warn that the app is unsigned. That is the same file built by the Windows desktop workflow. The app serves itself at `http://127.0.0.1:47831/live/` and listens only on this PC.
+
+GitHub builds it from the **Windows desktop** workflow. The workflow attaches both exe files to the `live-desktop-v1` release.
 
 ## Offline
 
-The live page is its own installable app. Static files and the shipped stingers and pads cache after the first visit. The phone link, YouTube, and the first AI-cutout download need a network.
+Static files, stingers, pads, and the bundled cutout model are stored after the first online visit. The phone link and YouTube still need a network. The desktop app already has those files on disk and opens with no network.
 
 ## Limits
 

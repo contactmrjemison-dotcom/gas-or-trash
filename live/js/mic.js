@@ -22,11 +22,7 @@ export async function createMic(audio) {
   dry.connect(makeup);
   wetOut.connect(makeup);
   makeup.connect(micBus);
-
-  const localMic = ctx.createGain();
-  localMic.gain.value = 0;
-  makeup.connect(localMic);
-  localMic.connect(ctx.destination);
+  makeup.connect(audio.micMonitor);
 
   const nodes = [];
   let stream = null;
@@ -164,7 +160,7 @@ export async function createMic(audio) {
       gate.port.postMessage({ th });
     },
     setMonitor(on) {
-      localMic.gain.value = on ? 0.9 : 0;
+      audio.setMicMonitor(on);
     },
     setOutputGain(v) {
       makeup.gain.value = v;

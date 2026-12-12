@@ -2,21 +2,22 @@
   "name": "Gas or Trash Live Control",
   "short_name": "GOT Live",
   "description": "Live control room for Jovaun Jemison's Gas or Trash show.",
-  "start_url": "index.html",
-  "scope": "./",
+  "id": "/gas-or-trash/live/",
+  "start_url": "/gas-or-trash/live/",
+  "scope": "/gas-or-trash/live/",
   "display": "standalone",
   "background_color": "#070406",
   "theme_color": "#ff1a00",
   "orientation": "any",
   "icons": [
     {
-      "src": "../assets/brand/favicon.png",
+      "src": "brand/favicon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../assets/brand/apple-touch-icon.png",
+      "src": "brand/apple-touch-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
