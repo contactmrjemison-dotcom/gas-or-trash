@@ -93,26 +93,58 @@
       try { await cameraStream(); } catch (err) { setStatus(err.message || "Camera blocked"); }
     };
 
-    document.querySelector("#go").onclick = async () => {
+    let phonePeer = null;
+    let tries = 0;
+    let retryTimer = 0;
+
+    function scheduleRetry() {
+      tries += 1;
+      if (tries > 6) {
+        setStatus("Could not stay connected. Check the code and the Wi-Fi, then tap Connect.");
+        return;
+      }
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(() => {
+        connectPhone().catch((err) => setStatus(err.message || "Camera blocked"));
+      }, 1200 * tries);
+    }
+
+    async function connectPhone() {
       const id = codeInput.value.trim();
       if (!id) { setStatus("Type the code from the laptop."); return; }
-      try {
-        const stream = await cameraStream();
-        const peer = new Peer();
-        peer.on("open", () => {
-          const call = peer.call(id, stream);
-          setStatus(call ? "Live on the show." : "Could not call the laptop.");
-          if (!call) return;
-          call.on("close", () => setStatus("Laptop hung up."));
-          call.on("error", () => setStatus("Call failed. Check the code and the network."));
-        });
-        peer.on("error", () => setStatus("Phone link needs a network. The code has to match the laptop."));
-      } catch (err) {
-        setStatus(err.message || "Camera blocked");
+      const stream = current && current.getVideoTracks().some((track) => track.readyState === "live")
+        ? current
+        : await cameraStream();
+      if (phonePeer) {
+        try { phonePeer.destroy(); } catch { /* replace */ }
       }
+      phonePeer = new Peer({ config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] } });
+      phonePeer.on("open", () => {
+        const call = phonePeer.call(id, stream);
+        if (!call) { setStatus("Could not call the laptop."); scheduleRetry(); return; }
+        setStatus("Calling the laptop…");
+        call.on("stream", () => {
+          tries = 0;
+          setStatus("Live beside the laptop camera.");
+        });
+        call.on("close", () => { setStatus("Laptop hung up. Trying again…"); scheduleRetry(); });
+        call.on("error", () => { setStatus("Call failed. Trying again…"); scheduleRetry(); });
+      });
+      phonePeer.on("error", () => { setStatus("Phone link needs a network. Trying again…"); scheduleRetry(); });
+    }
+
+    document.querySelector("#go").onclick = () => {
+      tries = 0;
+      clearTimeout(retryTimer);
+      connectPhone().catch((err) => setStatus(err.message || "Camera blocked"));
     };
 
     listDevices().catch(() => {});
+    if (codeInput.value) {
+      cameraStream()
+        .then(() => connectPhone())
+        .catch((err) => setStatus(err.message || "Allow the camera, then tap Connect."));
+    }
   </script>
 </body>
 </html>

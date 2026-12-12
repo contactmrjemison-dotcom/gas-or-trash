@@ -1,6 +1,86 @@
-const { app, BrowserWindow, session, desktopCapturer, shell } = require("electron");
+const { app, BrowserWindow, session, desktopCapturer, shell, ipcMain, dialog } = require("electron");
+const { spawn } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 const { createAppServer, listen } = require("./server.cjs");
+
+function ffmpegPath() {
+  let bin = require("ffmpeg-static");
+  if (typeof bin !== "string") throw new Error("ffmpeg is not in this build");
+  if (bin.includes("app.asar")) bin = bin.replace("app.asar", "app.asar.unpacked");
+  return bin;
+}
+
+function runFfmpeg(args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(ffmpegPath(), args, { windowsHide: true });
+    let err = "";
+    child.stderr.on("data", (chunk) => { err += chunk.toString(); });
+    child.on("error", reject);
+    child.on("exit", (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(err.slice(-500) || `ffmpeg exited ${code}`));
+    });
+  });
+}
+
+let encoder = null;
+
+function installIpc() {
+  ipcMain.handle("rtmp-start", async (_event, urls) => {
+    if (!Array.isArray(urls) || !urls.length) throw new Error("No stream destination");
+    if (encoder) {
+      try { encoder.stdin.end(); } catch { /* */ }
+      try { encoder.kill(); } catch { /* */ }
+      encoder = null;
+    }
+    const args = [
+      "-hide_banner", "-loglevel", "warning",
+      "-fflags", "+genpts", "-i", "pipe:0",
+      "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
+      "-pix_fmt", "yuv420p", "-g", "60", "-b:v", "4000k",
+      "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+    ];
+    if (urls.length === 1) args.push("-f", "flv", urls[0]);
+    else args.push("-f", "tee", urls.map((url) => `[f=flv]${url}`).join("|"));
+    encoder = spawn(ffmpegPath(), args, { windowsHide: true });
+    encoder.on("exit", () => { encoder = null; });
+    return { destinations: urls.length };
+  });
+  ipcMain.on("rtmp-chunk", (_event, bytes) => {
+    if (!encoder || !encoder.stdin.writable) return;
+    try { encoder.stdin.write(Buffer.from(bytes)); } catch { /* pipe closed */ }
+  });
+  ipcMain.handle("rtmp-stop", async () => {
+    if (!encoder) return false;
+    try { encoder.stdin.end(); } catch { /* */ }
+    encoder = null;
+    return true;
+  });
+  ipcMain.handle("export-mp4", async (_event, bytes, opts = {}) => {
+    const dir = app.getPath("temp");
+    const stamp = Date.now();
+    const input = path.join(dir, `got-${stamp}.webm`);
+    const output = path.join(dir, `got-${stamp}.mp4`);
+    fs.writeFileSync(input, Buffer.from(bytes));
+    const vf = opts.vertical ? "crop=ih*9/16:ih,scale=720:1280" : "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2";
+    const af = opts.magic
+      ? "highpass=f=90,equalizer=f=300:t=q:w=1:g=-3,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-18dB:ratio=3:attack=8:release=180,loudnorm=I=-16:TP=-1.5:LRA=11"
+      : "anull";
+    const args = ["-y", "-i", input];
+    if (opts.ss != null) args.push("-ss", String(opts.ss));
+    if (opts.to != null) args.push("-to", String(opts.to));
+    args.push("-vf", vf, "-af", af, "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", output);
+    await runFfmpeg(args);
+    const save = await dialog.showSaveDialog({
+      defaultPath: opts.vertical ? "gas-or-trash-vertical.mp4" : "gas-or-trash.mp4",
+      filters: [{ name: "MP4", extensions: ["mp4"] }],
+    });
+    if (save.canceled || !save.filePath) return false;
+    fs.copyFileSync(output, save.filePath);
+    return true;
+  });
+}
 
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 app.commandLine.appendSwitch("disable-features", "WebRtcHideLocalIpsWithMdns");
@@ -117,6 +197,7 @@ if (!gotLock) {
   }
 
   async function createMain() {
+    installIpc();
     const { server } = createAppServer(appRoot());
     port = await listen(server, 47831);
     installSessionHandlers();

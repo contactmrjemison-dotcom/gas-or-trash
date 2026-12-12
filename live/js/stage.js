@@ -11,6 +11,7 @@ export const SCENES = [
   { id: "meter", name: "Gas Meter", key: "0" },
   { id: "lower", name: "Lower Third", key: "-" },
   { id: "trunk", name: "Trunk", key: "=" },
+  { id: "duo", name: "Duo", key: "" },
 ];
 
 const BG = ["inferno", "embers", "gold", "smoke", "trash", "night", "versus", "trunk", "vinyl"];
@@ -152,6 +153,13 @@ function layoutOf(scene, pip) {
       return { cam: { x: 0, y: 0, w: 1, h: 1 }, media: null, kind: "lower" };
     case "trunk":
       return { cam: { x: 0.16, y: 0.18, w: 0.68, h: 0.58 }, media: null, kind: "trunk" };
+    case "duo":
+      return {
+        cam: { x: 0.02, y: 0.12, w: 0.47, h: 0.72 },
+        phone: { x: 0.51, y: 0.12, w: 0.47, h: 0.72 },
+        media: null,
+        kind: "duo",
+      };
     default:
       return { cam: { x: 0, y: 0, w: 1, h: 1 }, media: null, kind: "full" };
   }
@@ -223,13 +231,23 @@ export function createStage(canvas, hooks = {}) {
     meter: { gas: 0, trash: 0 },
     verdict: null,
     userBg: null,
+    crop: { x: 0, y: 0, w: 1, h: 1 },
+    frame: "gold",
+    beat: 0,
+    beatOn: true,
+    transition: "flash",
   };
 
   const sparks = Array.from({ length: 70 }, () => spawnSpark());
   const smokes = Array.from({ length: 36 }, () => spawnSmoke());
   let mask = null;
   let cam = null;
+  let phone = null;
   let media = null;
+  const snap = document.createElement("canvas");
+  snap.width = W;
+  snap.height = H;
+  let trans = null;
   let raf = 0;
   let last = performance.now();
   let flash = 0;
@@ -373,10 +391,15 @@ export function createStage(canvas, hooks = {}) {
 
   function paintBg(x, y, w, h, t) {
     const id = state.bg;
+    const pulse = state.beatOn ? Math.max(0, Math.min(1, state.beat || 0)) : 0;
     ctx.save();
     ctx.beginPath();
     ctx.rect(x, y, w, h);
     ctx.clip();
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.scale(1 + pulse * 0.04, 1 + pulse * 0.04);
+    ctx.translate(-(x + w / 2), -(y + h / 2));
+    if (pulse > 0.15) ctx.filter = `brightness(${1 + pulse * 0.35})`;
     if (state.userBg && (state.bg === "custom" || state.userBg)) {
       try {
         if (state.bg === "custom") ctx.drawImage(state.userBg, x, y, w, h);
@@ -435,18 +458,78 @@ export function createStage(canvas, hooks = {}) {
     ctx.restore();
   }
 
-  function frame(x, y, w, h, circle) {
+  function paintFrame(x, y, w, h, t, circle) {
+    const style = state.frame || "gold";
+    if (style === "none" || w > W * 0.97) return;
     ctx.save();
-    ctx.strokeStyle = "#f5c525";
-    ctx.lineWidth = Math.max(4, w * 0.012);
-    if (circle) {
+    if (style === "tv") {
+      ctx.fillStyle = "#121418";
+      ctx.fillRect(x, y, w, Math.max(10, h * 0.045));
+      ctx.fillRect(x, y + h - Math.max(12, h * 0.06), w, Math.max(12, h * 0.06));
+      ctx.fillRect(x, y, Math.max(8, w * 0.02), h);
+      ctx.fillRect(x + w - Math.max(8, w * 0.02), y, Math.max(8, w * 0.02), h);
+      ctx.fillStyle = "rgba(255,255,255,.08)";
+      for (let i = 0; i < 6; i++) ctx.fillRect(x, y + (h / 6) * i, w, 1);
+      ctx.fillStyle = "#8d939c";
+      ctx.beginPath();
+      ctx.arc(x + w * 0.5, y + h - Math.max(6, h * 0.03), 3, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (style === "fire") {
+      ctx.strokeStyle = "#ff4d00";
+      ctx.shadowColor = "#ff1a00";
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = Math.max(4, w * 0.012);
+      ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
+      ctx.shadowBlur = 0;
+      for (let i = 0; i < 8; i++) {
+        const px = x + ((i + 0.5) / 8) * w;
+        const fy = y + h - 6 - Math.abs(Math.sin(t * 8 + i)) * 14;
+        ctx.fillStyle = i % 2 ? "#ffe14a" : "#ff4d00";
+        ctx.beginPath();
+        ctx.ellipse(px, fy, 7, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (style === "neon") {
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#3aa0ff";
+      ctx.shadowColor = "#3aa0ff";
+      ctx.strokeRect(x + 3, y + 3, w - 6, h - 6);
+      ctx.strokeStyle = "#ff1a00";
+      ctx.shadowColor = "#ff1a00";
+      ctx.strokeRect(x + 8, y + 8, w - 16, h - 16);
+    } else if (style === "glitch") {
+      const j = Math.sin(t * 28) * 5;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ff1a00";
+      ctx.strokeRect(x + j, y, w, h);
+      ctx.strokeStyle = "#3aa0ff";
+      ctx.strokeRect(x - j, y + 2, w, h);
+    } else if (circle) {
+      ctx.strokeStyle = "#f5c525";
+      ctx.lineWidth = Math.max(4, w * 0.012);
       ctx.beginPath();
       ctx.ellipse(x + w / 2, y + h / 2, w / 2 - 4, h / 2 - 4, 0, 0, Math.PI * 2);
       ctx.stroke();
     } else {
+      ctx.strokeStyle = "#f5c525";
+      ctx.lineWidth = Math.max(4, w * 0.012);
       ctx.strokeRect(x + 3, y + 3, w - 6, h - 6);
     }
     ctx.restore();
+  }
+
+  function drawSource(src, x, y, w, h, crop) {
+    const vw = src.videoWidth || src.width;
+    const vh = src.videoHeight || src.height;
+    if (!vw || !vh) {
+      try { ctx.drawImage(src, x, y, w, h); } catch { /* */ }
+      return;
+    }
+    const c = crop || { x: 0, y: 0, w: 1, h: 1 };
+    try {
+      ctx.drawImage(src, c.x * vw, c.y * vh, Math.max(1, c.w * vw), Math.max(1, c.h * vh), x, y, w, h);
+    } catch { /* */ }
   }
 
   function drawCam(rect, circle, keyed) {
@@ -476,7 +559,29 @@ export function createStage(canvas, hooks = {}) {
       try { ctx.drawImage(src, x, y, w, h); } catch { /* */ }
     }
     ctx.restore();
-    if (w < W * 0.97 || h < H * 0.97) frame(x, y, w, h, circle);
+    if (w < W * 0.97 || h < H * 0.97) paintFrame(x, y, w, h, performance.now() / 1000, circle);
+  }
+
+  function drawPhone(rect) {
+    if (!rect || !sourceReady(phone)) return;
+    const x = rect.x * W;
+    const y = rect.y * H;
+    const w = rect.w * W;
+    const h = rect.h * H;
+    ctx.save();
+    roundRect(ctx, x, y, w, h, 16);
+    ctx.clip();
+    drawSource(phone, x, y, w, h, null);
+    ctx.restore();
+    paintFrame(x, y, w, h, performance.now() / 1000, false);
+    ctx.save();
+    ctx.fillStyle = "rgba(7,4,6,.72)";
+    ctx.fillRect(x + 8, y + 8, 74, 22);
+    ctx.fillStyle = "#f5c525";
+    ctx.font = "16px Bebas Neue, Impact, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("PHONE", x + 16, y + 24);
+    ctx.restore();
   }
 
   function drawMedia(rect) {
@@ -488,7 +593,14 @@ export function createStage(canvas, hooks = {}) {
     roundRect(ctx, x, y, w, h, 18);
     ctx.clip();
     if (media && sourceReady(media)) {
-      try { ctx.drawImage(media, x, y, w, h); } catch { /* */ }
+      drawSource(media, x, y, w, h, state.crop);
+    } else if (state.scene === "duo" && !sourceReady(phone)) {
+      ctx.fillStyle = "#12080c";
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#f5c525";
+      ctx.font = `${Math.floor(h * 0.1)}px Anton, Impact, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("PHONE", x + w / 2, y + h / 2);
     } else {
       const g = ctx.createLinearGradient(x, y, x + w, y + h);
       g.addColorStop(0, "#1a0c10");
@@ -501,7 +613,7 @@ export function createStage(canvas, hooks = {}) {
       ctx.fillText("STAGE", x + w / 2, y + h / 2);
     }
     ctx.restore();
-    frame(x, y, w, h, false);
+    paintFrame(x, y, w, h, performance.now() / 1000, false);
   }
 
   function drawTicket() {
@@ -722,6 +834,59 @@ export function createStage(canvas, hooks = {}) {
       ctx.fillStyle = "rgba(255,255,255,.28)";
       ctx.fillRect(0, 0, W, H);
     }
+    if (fx.leak) {
+      const g = ctx.createRadialGradient(W * 0.12, H * 0.15, 8, W * 0.2, H * 0.2, W * 0.5);
+      g.addColorStop(0, "rgba(255,190,70,.4)");
+      g.addColorStop(1, "rgba(255,40,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  function phoneSlot(lay) {
+    if (lay.phone) return lay.phone;
+    if (!sourceReady(phone)) return null;
+    if (lay.media && sourceReady(media)) return { x: 0.04, y: 0.64, w: 0.24, h: 0.28 };
+    if (state.scene === "pip") return null;
+    return { x: 0.70, y: 0.58, w: 0.26, h: 0.34 };
+  }
+
+  function drawTransition(t) {
+    if (!trans) return;
+    trans.age += Math.min(0.05, t);
+    const k = Math.min(1, trans.age / trans.dur);
+    ctx.save();
+    if (trans.type === "wipe") {
+      ctx.beginPath();
+      ctx.rect(W * k, 0, W, H);
+      ctx.clip();
+      ctx.drawImage(snap, 0, 0, W, H);
+    } else if (trans.type === "zoom") {
+      ctx.globalAlpha = 1 - k;
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(1 + k * 0.45, 1 + k * 0.45);
+      ctx.translate(-W / 2, -H / 2);
+      ctx.drawImage(snap, 0, 0, W, H);
+    } else if (trans.type === "glitch") {
+      const slice = 28;
+      for (let y = 0; y < H; y += slice) {
+        const shift = (Math.sin(y * 0.3 + trans.age * 40) * 70) * (1 - k);
+        ctx.drawImage(snap, 0, y, W, slice, shift, y, W, slice);
+      }
+      ctx.fillStyle = `rgba(255,26,0,${0.18 * (1 - k)})`;
+      ctx.fillRect(0, 0, W, H);
+    } else if (trans.type === "stinger") {
+      ctx.globalAlpha = 1 - k;
+      ctx.drawImage(snap, 0, 0, W, H);
+      ctx.globalAlpha = Math.sin(Math.min(1, k) * Math.PI);
+      ctx.fillStyle = "#ffe14a";
+      ctx.font = `${Math.floor(W * 0.12)}px Anton, Impact, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("CUT", W / 2, H / 2);
+    }
+    ctx.restore();
+    if (k >= 1) trans = null;
   }
 
   function drawVerdict(t) {
@@ -811,7 +976,23 @@ export function createStage(canvas, hooks = {}) {
     flash = Math.max(0, flash - dt * 1.8);
     shake = Math.max(0, shake - dt * 2.2);
     punch = Math.max(0, punch - dt * 2.4);
-    const lay = layoutOf(state.scene, state.pip);
+    let lay = layoutOf(state.scene, state.pip);
+    if (sourceReady(phone) && state.scene === "split" && !(media && sourceReady(media))) {
+      lay = {
+        cam: { x: 0.02, y: 0.12, w: 0.47, h: 0.72 },
+        phone: { x: 0.51, y: 0.12, w: 0.47, h: 0.72 },
+        media: null,
+        kind: "split",
+      };
+    } else if (sourceReady(phone) && state.scene === "pip" && !(media && sourceReady(media))) {
+      const corners = [
+        { x: 0.70, y: 0.58, w: 0.26, h: 0.34 },
+        { x: 0.04, y: 0.58, w: 0.26, h: 0.34 },
+        { x: 0.70, y: 0.08, w: 0.26, h: 0.34 },
+        { x: 0.04, y: 0.08, w: 0.26, h: 0.34 },
+      ];
+      lay = { cam: { x: 0, y: 0, w: 1, h: 1 }, phone: corners[state.pip % 4], media: null, kind: "pip" };
+    }
     mediaRect.active = !!lay.media;
     if (lay.media) Object.assign(mediaRect, lay.media);
     else mediaRect.active = false;
@@ -827,7 +1008,9 @@ export function createStage(canvas, hooks = {}) {
     paintBg(0, 0, W, H, t);
     const keyed = state.chroma.on || state.ai.on;
     if (lay.media && state.scene !== "full") drawMedia(lay.media);
+    else if (lay.phone && state.scene === "duo" && !sourceReady(phone)) drawMedia(lay.phone);
     drawCam(lay.cam, !!lay.circle, keyed);
+    drawPhone(lay.phone || phoneSlot(lay));
     if (lay.kind === "card") drawTicket();
     if (lay.kind === "lower") drawLower();
     if (lay.kind === "meter") drawMeter();
@@ -859,6 +1042,7 @@ export function createStage(canvas, hooks = {}) {
     drawBug();
     drawFx(t);
     drawVerdict(t);
+    drawTransition(raw);
     if (flash > 0) {
       ctx.fillStyle = `rgba(245,197,37,${flash * 0.35})`;
       ctx.fillRect(0, 0, W, H);
@@ -890,8 +1074,14 @@ export function createStage(canvas, hooks = {}) {
     mediaRect,
     backgrounds: BG,
     setScene(id) {
+      if (id !== state.scene && state.transition && state.transition !== "flash") {
+        try {
+          snap.getContext("2d").drawImage(canvas, 0, 0, W, H);
+          trans = { type: state.transition, age: 0, dur: 0.6 };
+        } catch { /* snapshot */ }
+      }
       state.scene = id;
-      flash = 1;
+      flash = !state.transition || state.transition === "flash" ? 1 : 0.2;
       if (id === "intro") {
         introOn = true;
         count = 3;
@@ -899,7 +1089,11 @@ export function createStage(canvas, hooks = {}) {
       }
     },
     setCamera(video) { cam = video; },
+    setPhone(video) { phone = video; },
     setMedia(video) { media = video; },
+    sources() {
+      return { cam: sourceReady(cam), phone: sourceReady(phone), media: sourceReady(media) };
+    },
     setMask(canvasMask) { mask = canvasMask; },
     setUserBg(source) {
       state.userBg = source;

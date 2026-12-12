@@ -107,6 +107,13 @@ export async function createAudio() {
   sfxBus.connect(room);
   micBus.connect(master);
 
+  const micStem = ctx.createMediaStreamDestination();
+  const musicStem = ctx.createMediaStreamDestination();
+  const sfxStem = ctx.createMediaStreamDestination();
+  micBus.connect(micStem);
+  musicGain.connect(musicStem);
+  sfxBus.connect(sfxStem);
+
   const meters = {
     mic: makeMeter(ctx),
     music: makeMeter(ctx),
@@ -218,6 +225,13 @@ export async function createAudio() {
     },
     programTrack() {
       return dest.stream.getAudioTracks()[0] || null;
+    },
+    stemTracks() {
+      return {
+        mic: micStem.stream.getAudioTracks()[0] || null,
+        music: musicStem.stream.getAudioTracks()[0] || null,
+        sfx: sfxStem.stream.getAudioTracks()[0] || null,
+      };
     },
     setMaster(v) { master.gain.value = v; },
     setMusic(v) { musicGain.gain.value = v; },

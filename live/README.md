@@ -117,6 +117,33 @@ GitHub builds it from the **Windows desktop** workflow. The workflow attaches bo
 
 Static files, stingers, pads, and the bundled cutout model are stored after the first online visit. The phone link and YouTube still need a network. The desktop app already has those files on disk and opens with no network.
 
+## Phone beside the laptop
+
+**Cam → Create phone link.** The phone at `/live/cam/` is a second camera. Split, PiP, and Duo show it next to the laptop webcam. It does not replace that webcam. The phone retries the code if the network blips. Both sides need a network for the pairing service. A guest Wi-Fi that blocks WebRTC will still fail.
+
+## Screen, frames, backgrounds
+
+Share a screen, then drag the crop box or the crop sliders. Frame styles (gold, TV, fire, neon, glitch) draw on the camera tiles and the screen tile. Backgrounds are the built-in plates or a picture or looping video you supply. **Pulse the background with the music** is on by default. The app does not ship background videos.
+
+Transitions on the Show tab: flash, wipe, zoom, glitch, and stinger. Light leak sits with the other effects.
+
+## Phone as the control room
+
+Open `/live/` on the phone. That is the same control room: camera, mic, pads, GAS, TRASH, and scenes. Add it to the home screen. The layout stacks and the buttons stay large enough to tap. Folder memory is a desktop Chrome feature. On a phone, use **Add files**.
+
+## Go live
+
+The **Live** tab stores YouTube, Facebook, and custom RTMP addresses in this browser only.
+
+- **Windows app:** Go live pushes all of the filled-in destinations at once through ffmpeg (RTMP and RTMPS). Export in **Edit** writes an MP4. Magic audio on that export is a high-pass, EQ, compression, and loudness normalize.
+- **Website and phone:** a browser cannot open a raw RTMP socket. Paste a WHIP URL if YouTube (or another host) gives you one. That is a single WebRTC ingest. To put a phone picture on YouTube and Facebook together, pair the phone to the Windows app and go live there.
+
+## Record, edit, thumbnail
+
+**Record program** saves the program mix on this device. Leave **Also keep mic, music, and SFX tracks** on to store those separately. **Edit** trims, splits at the playhead, and plays a cut with a fade, wipe, or glitch between pieces. Grade sliders and Warm / Bleach / Noir / Neon sit on the preview. **Vertical clip** center-crops 9:16. **Thumbnail** grabs the program frame, adds a title and a GAS or TRASH sticker, and saves a 1280×720 PNG.
+
+The browser download of an edit is WebM. MP4, including magic audio, is the Windows app.
+
 ## Limits
 
 - The announcer is a processed neural voice, not a booth recording.

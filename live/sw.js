@@ -1,4 +1,4 @@
-const VERSION = "got-live-v2";
+const VERSION = "got-live-v3";
 
 // The page URL decides control room vs program output. This worker never redirects
 // and never rewrites that URL, so a cached copy cannot stick the app on the waiting screen.
@@ -42,6 +42,7 @@ const PRECACHE = [
   "./fonts/bebas-latin.woff2",
   "./index.html",
   "./js/app.js",
+  "./js/studio.js",
   "./js/audio.js",
   "./js/idb.js",
   "./js/library.js",

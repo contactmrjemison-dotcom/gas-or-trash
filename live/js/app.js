@@ -4,6 +4,7 @@ import { createMic } from "./mic.js";
 import { createLibrary, classifyPath, fileOf } from "./library.js";
 import { createDirectorLink, createOutputLink, directorBeat } from "./link.js";
 import { idbGet, idbSet } from "./idb.js";
+import { createStudio } from "./studio.js";
 
 const params = new URLSearchParams(location.search);
 const OUTPUT = params.get("output") === "1";
@@ -24,6 +25,7 @@ const FX = [
   ["mirror", "Mirror"],
   ["pixel", "Pixel"],
   ["strobe", "Strobe"],
+  ["leak", "Light leak"],
 ];
 const GRADES = ["Grade", "Warm", "Bleach", "Noir", "Neon", "Ice"];
 const SFX_COLORS = ["#ff1a00", "#ff4d00", "#f5c525", "#f6e8c3", "#c41600", "#3aa0ff", "#7dce6a", "#e8d7b2"];
@@ -36,6 +38,8 @@ let library = null;
 let director = null;
 let capStream = null;
 let camVideo = null;
+let phoneVideo = null;
+let studio = null;
 let screenVideo = null;
 let fileVideo = null;
 let fileNode = null;
@@ -687,6 +691,7 @@ function paintMeters() {
     paint("meterMusic", levels.music);
     paint("meterSfx", levels.sfx);
     paint("meterProgram", levels.program);
+    if (stage) stage.state.beat = Math.min(1, (levels.music || 0) * 1.6);
   }
   requestAnimationFrame(paintMeters);
 }
@@ -813,6 +818,7 @@ function bindChrome() {
       video.loop = true;
       video.playsInline = true;
       video.play();
+      stage.state.beatOn = $("beatBg") ? $("beatBg").checked : true;
       stage.setUserBg(video);
     } else {
       const img = new Image();
@@ -857,6 +863,57 @@ function bindChrome() {
     catch (err) { toast(err.message || "Could not switch speakers"); }
   };
   $("btnDevices").onclick = () => refreshDevices().catch(() => {});
+  if ($("transition")) {
+    $("transition").onchange = () => { stage.state.transition = $("transition").value; };
+  }
+  if ($("frameStyle")) {
+    $("frameStyle").onchange = () => { stage.state.frame = $("frameStyle").value; };
+  }
+  if ($("beatBg")) {
+    $("beatBg").onchange = () => { stage.state.beatOn = $("beatBg").checked; };
+  }
+  const pushCrop = () => {
+    const crop = {
+      x: Number($("cropX").value),
+      y: Number($("cropY").value),
+      w: Number($("cropW").value),
+      h: Number($("cropH").value),
+    };
+    if (crop.x + crop.w > 1) crop.w = Math.max(0.1, 1 - crop.x);
+    if (crop.y + crop.h > 1) crop.h = Math.max(0.1, 1 - crop.y);
+    stage.state.crop = crop;
+    const box = $("cropBox");
+    if (box) {
+      box.style.left = `${crop.x * 100}%`;
+      box.style.top = `${crop.y * 100}%`;
+      box.style.width = `${crop.w * 100}%`;
+      box.style.height = `${crop.h * 100}%`;
+    }
+  };
+  ["cropX", "cropY", "cropW", "cropH"].forEach((id) => { if ($(id)) $(id).oninput = pushCrop; });
+  const pad = $("cropPad");
+  if (pad) {
+    let drag = null;
+    pad.addEventListener("pointerdown", (ev) => {
+      const rect = pad.getBoundingClientRect();
+      drag = { x: (ev.clientX - rect.left) / rect.width, y: (ev.clientY - rect.top) / rect.height };
+      pad.setPointerCapture(ev.pointerId);
+    });
+    pad.addEventListener("pointermove", (ev) => {
+      if (!drag) return;
+      const rect = pad.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) / rect.width;
+      const y = (ev.clientY - rect.top) / rect.height;
+      const crop = stage.state.crop;
+      crop.x = Math.max(0, Math.min(0.9, crop.x + (x - drag.x)));
+      crop.y = Math.max(0, Math.min(0.9, crop.y + (y - drag.y)));
+      drag = { x, y };
+      $("cropX").value = String(crop.x);
+      $("cropY").value = String(crop.y);
+      pushCrop();
+    });
+    pad.addEventListener("pointerup", () => { drag = null; });
+  }
   $("btnOut").onclick = () => openProgram();
   $("btnFull").onclick = () => {
     const el = $("stage");
@@ -924,34 +981,77 @@ async function floatStage() {
   pip.addEventListener("pagehide", () => mount.prepend($("stage")));
 }
 
+function attachPhone(stream) {
+  if (!phoneVideo) {
+    phoneVideo = document.createElement("video");
+    phoneVideo.muted = true;
+    phoneVideo.playsInline = true;
+    phoneVideo.autoplay = true;
+  }
+  phoneVideo.srcObject = stream;
+  return phoneVideo.play().then(() => {
+    stage.setPhone(phoneVideo);
+    if (!["split", "duo", "pip"].includes(stage.state.scene)) stage.setScene("duo");
+    markScene();
+    $("pillPhone").classList.add("on");
+    $("phoneStatus").textContent = "Phone camera is live beside the laptop camera.";
+  });
+}
+
 async function startPhone() {
   await loadScript("js/vendor/peerjs.min.js");
-  const id = `got${Math.random().toString(36).slice(2, 8)}`;
-  const peer = new window.Peer(id);
-  peer.on("open", () => {
+  let id = "";
+  try { id = sessionStorage.getItem("got-phone-peer") || ""; } catch { /* */ }
+  if (!id) id = `got${Math.random().toString(36).slice(2, 8)}`;
+  const peer = new window.Peer(id, {
+    config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] },
+  });
+  const publish = () => {
+    try { sessionStorage.setItem("got-phone-peer", peer.id); } catch { /* */ }
     const url = new URL("cam/", new URL("./", location.href));
     url.searchParams.set("peer", peer.id);
     $("phoneCode").textContent = peer.id;
     drawQr(url.toString());
-    $("phoneStatus").textContent = "Phone is ready to connect.";
+    $("phoneStatus").textContent = "Phone is ready. It joins beside the laptop camera.";
+  };
+  peer.on("open", publish);
+  peer.on("disconnected", () => {
+    $("phoneStatus").textContent = "Phone link dropped. Reconnecting the code…";
+    peer.reconnect();
   });
   peer.on("call", (call) => {
-    call.answer();
-    call.on("stream", async (stream) => {
-      if (!camVideo) {
-        camVideo = document.createElement("video");
-        camVideo.muted = true;
-        camVideo.playsInline = true;
-      }
-      camVideo.srcObject = stream;
-      await camVideo.play();
-      stage.setCamera(camVideo);
-      $("pillCam").classList.add("on");
-      $("pillPhone").classList.add("on");
-      $("phoneStatus").textContent = "Phone camera is live.";
+    let answer = undefined;
+    try {
+      const dest = audio.ctx.createMediaStreamDestination();
+      const osc = audio.ctx.createOscillator();
+      const gain = audio.ctx.createGain();
+      gain.gain.value = 0;
+      osc.connect(gain);
+      gain.connect(dest);
+      osc.start();
+      answer = dest.stream;
+    } catch { /* answer with no media */ }
+    call.answer(answer);
+    call.on("stream", (stream) => {
+      attachPhone(stream).catch(() => toast("Phone picture would not start."));
+    });
+    call.on("close", () => {
+      stage.setPhone(null);
+      $("pillPhone").classList.remove("on");
+      $("phoneStatus").textContent = "Phone hung up. The laptop camera is still yours. Connect again with the same code.";
+    });
+    call.on("error", () => {
+      $("phoneStatus").textContent = "Phone call failed. Leave this page open and try the code again.";
     });
   });
-  peer.on("error", () => toast("Phone link needs a network."));
+  peer.on("error", (err) => {
+    if (err && err.type === "unavailable-id") {
+      try { sessionStorage.removeItem("got-phone-peer"); } catch { /* */ }
+      toast("That phone code was taken. Create the link again.");
+      return;
+    }
+    toast("Phone link needs a network.");
+  });
 }
 
 function drawQr(text) {
@@ -1226,6 +1326,15 @@ async function bootDirector() {
       }
     } catch { /* */ }
     paintMeters();
+    if ($("btnRecord")) {
+      studio = createStudio({
+        audio,
+        stage,
+        toast,
+        canvas: $("view"),
+      });
+      studio.bind();
+    }
   }
   setInterval(segLoop, 90);
   document.addEventListener("keydown", onKeys);
