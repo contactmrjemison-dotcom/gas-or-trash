@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070406">
+  <title>Gas or Trash Phone Cam</title>
+  <link rel="icon" href="../../assets/brand/favicon.png">
+  <link rel="stylesheet" href="../css/live.css">
+  <style>
+    body { min-height: 100svh; }
+    .cam-wrap { padding: 12px; display: grid; gap: 10px; }
+    video { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 16px; object-fit: cover; border: 1px solid rgba(255,77,0,.6); }
+    .go {
+      min-height: 64px; border: 0; border-radius: 14px;
+      background: linear-gradient(180deg, #ffe14a, #ff4d00); color: #2a0600;
+      font-family: Anton, Impact, sans-serif; font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../../assets/brand/logo-diamond.webp" alt="">
+      <div>
+        <h1>PHONE CAM</h1>
+        <p>GAS OR TRASH</p>
+      </div>
+    </div>
+  </header>
+  <main class="cam-wrap">
+    <video id="preview" autoplay playsinline muted></video>
+    <label class="row">Camera <select id="cam"></select></label>
+    <label class="row">Mic <select id="mic"></select></label>
+    <label class="row"><input id="sendMic" type="checkbox"> Send the phone mic too</label>
+    <label class="row">Pairing code <input id="code" type="text" autocomplete="off" placeholder="code from the laptop"></label>
+    <div class="rowish">
+      <button id="flip" class="mini" type="button">Flip camera</button>
+    </div>
+    <button id="go" class="go" type="button">Connect</button>
+    <p id="status" class="help">Point this phone at the laptop code, then connect.</p>
+  </main>
+  <script src="../js/vendor/peerjs.min.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const camSel = document.querySelector("#cam");
+    const micSel = document.querySelector("#mic");
+    const statusEl = document.querySelector("#status");
+    const preview = document.querySelector("#preview");
+    const codeInput = document.querySelector("#code");
+    let facing = "user";
+    let current = null;
+    codeInput.value = params.get("peer") || "";
+
+    function setStatus(text) { statusEl.textContent = text; }
+
+    async function listDevices() {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const fill = (sel, kind) => {
+        const currentId = sel.value;
+        sel.innerHTML = "";
+        devices.filter((d) => d.kind === kind).forEach((d, i) => {
+          const opt = document.createElement("option");
+          opt.value = d.deviceId;
+          opt.textContent = d.label || (kind === "videoinput" ? "Camera " : "Mic ") + (i + 1);
+          sel.appendChild(opt);
+        });
+        if (currentId) sel.value = currentId;
+      };
+      fill(camSel, "videoinput");
+      fill(micSel, "audioinput");
+    }
+
+    async function cameraStream() {
+      if (current) current.getTracks().forEach((t) => t.stop());
+      const video = camSel.value
+        ? { deviceId: { exact: camSel.value }, width: { ideal: 1280 }, height: { ideal: 720 } }
+        : { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } };
+      const audio = document.querySelector("#sendMic").checked
+        ? (micSel.value ? { deviceId: { exact: micSel.value } } : true)
+        : false;
+      current = await navigator.mediaDevices.getUserMedia({ video, audio });
+      preview.srcObject = current;
+      await preview.play();
+      await listDevices();
+      return current;
+    }
+
+    document.querySelector("#flip").onclick = async () => {
+      facing = facing === "user" ? "environment" : "user";
+      camSel.value = "";
+      try { await cameraStream(); } catch (err) { setStatus(err.message || "Camera blocked"); }
+    };
+
+    document.querySelector("#go").onclick = async () => {
+      const id = codeInput.value.trim();
+      if (!id) { setStatus("Type the code from the laptop."); return; }
+      try {
+        const stream = await cameraStream();
+        const peer = new Peer();
+        peer.on("open", () => {
+          const call = peer.call(id, stream);
+          setStatus(call ? "Live on the show." : "Could not call the laptop.");
+          if (!call) return;
+          call.on("close", () => setStatus("Laptop hung up."));
+          call.on("error", () => setStatus("Call failed. Check the code and the network."));
+        });
+        peer.on("error", () => setStatus("Phone link needs a network. The code has to match the laptop."));
+      } catch (err) {
+        setStatus(err.message || "Camera blocked");
+      }
+    };
+
+    listDevices().catch(() => {});
+  </script>
+</body>
+</html>
