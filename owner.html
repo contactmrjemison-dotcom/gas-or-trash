@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14060a">
+  <title>Owner · Gas or Trash</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: radial-gradient(ellipse at 10% 0%, rgba(255,70,0,.35), transparent 42%), #070406; color: #f6e8c3; font-family: "Trebuchet MS", sans-serif; }
+    main { width: min(920px, calc(100% - 24px)); margin: 0 auto; padding: 16px 0 40px; }
+    h1, h2 { font-family: Anton, Impact, sans-serif; letter-spacing: .03em; }
+    h1 { font-size: 40px; margin: 0 0 8px; background: linear-gradient(#fff, #ffb000 60%, #ff3b00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    a { color: #ffb000; }
+    .card { background: #120806; border: 1px solid rgba(255,90,0,.45); border-radius: 16px; padding: 14px; margin: 12px 0; }
+    label { display: block; font-size: 13px; margin: 8px 0 4px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; background: #1a0c10; color: #f6e8c3; border: 1px solid rgba(245,197,37,.35); border-radius: 10px; padding: 10px; }
+    button, .btn { background: linear-gradient(180deg, #ffb000, #ff3b00); color: #1a0604; border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 900; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+    .err { color: #ffb4a8; }
+    .ok { color: #b6f3c4; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="./">← Show</a></p>
+    <h1>OWNER</h1>
+    <p>Sign in with a GitHub token for <strong>contactmrjemison-dotcom</strong> that can edit this repo. The token stays in this browser tab. It is not saved in the site code.</p>
+    <section class="card" id="login-card">
+      <label for="token">GitHub token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+      <p><button type="button" id="sign-in">Sign in</button> <button type="button" id="sign-out">Sign out</button></p>
+      <p id="login-msg"></p>
+      <p>One-time setup: GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Resource owner contactmrjemison-dotcom, only the gas-or-trash repo, Contents: Read and write. Paste it here.</p>
+    </section>
+    <section class="card" id="dash" hidden>
+      <h2>Song of the day</h2>
+      <label for="spot-artist">Artist</label>
+      <select id="spot-artist"></select>
+      <label for="spot-name">Name override (optional)</label>
+      <input id="spot-name" type="text">
+      <label for="spot-song">Song title override (optional)</label>
+      <input id="spot-song" type="text">
+      <label for="spot-cover">Cover URL override (optional)</label>
+      <input id="spot-cover" type="url">
+      <label for="spot-audio">Audio URL override (optional)</label>
+      <input id="spot-audio" type="url">
+      <p><button type="button" id="save-spot">Save spotlight</button></p>
+      <p id="spot-msg"></p>
+      <h2>Numbers</h2>
+      <p id="merch-line">Merch link clicks: …</p>
+      <p id="comment-line">Comment count: …</p>
+      <div style="overflow:auto"><table id="stats"><thead><tr><th>Song</th><th>Plays</th><th>GAS</th><th>TRASH</th></tr></thead><tbody></tbody></table></div>
+      <h2>Votes with a name</h2>
+      <p>The live counter stores GAS and TRASH totals, not a person's name. When someone types a name and votes, that note is listed here if it was saved.</p>
+      <ul id="named-votes"></ul>
+      <h2>Comments</h2>
+      <ul id="comment-list"></ul>
+      <h2>Merch sales</h2>
+      <p>Sales stay in Fourthwall. This site does not have a Fourthwall key, so it does not pull orders.</p>
+      <p><a class="btn" href="https://fourthwall.com/admin" target="_blank" rel="noopener">Open Fourthwall orders</a></p>
+    </section>
+  </main>
+  <script src="assets/owner.js"></script>
+  <script>
+    var ARTISTS = [
+      ["jcutta-baddie", "J Cutta — Baddie", "got-jcutta-baddie"],
+      ["john2tact-text-me-back", "John2tact — Text me Back", "john2tact-text-me-back"],
+      ["j-nyce-let-go", "J-Nyce — Let Go", "j-nyce-let-go"],
+      ["lordsoulja-the-phone", "LordSoulja — The Phone", "lordsoulja-the-phone"],
+      ["lordsoulja-trouble", "LordSoulja — Trouble", "lordsoulja-trouble"],
+      ["funeral-cinderella", "Funeral — Cinderella", "funeral-cinderella"],
+      ["milleni-madonna", "Milleni — Madonna", "milleni-madonna"],
+      ["mkt-hywi", "MKT — HYWI", "mkt-hywi"],
+      ["james-diem-float", "James Diem — FLOAT", "james-diem-float"],
+      ["gmdcash-it-get-lonely", "GMDCASH — IT GET LONELY", "gmdcash-it-get-lonely"],
+      ["gmdcash-salt-shaker", "GMDCASH — SALT SHAKER", "gmdcash-salt-shaker"],
+      ["primo-dollaz-candy-rain", "Primo Dollaz — Candy Rain", "primo-dollaz-candy-rain"],
+      ["blu-sauc3-blue-pill", "Blu Sauc3 — Blue Pill", "blu-sauc3-blue-pill"],
+      ["blu-sauc3-okay", "Blu Sauc3 — Okay", "blu-sauc3-okay"],
+      ["blu-sauc3-money-in-the-way", "Blu Sauc3 — Money In The Way", "blu-sauc3-money-in-the-way"]
+    ];
+    var msg = document.getElementById("login-msg");
+    var dash = document.getElementById("dash");
+    var select = document.getElementById("spot-artist");
+    ARTISTS.forEach(function (row) {
+      var opt = document.createElement("option");
+      opt.value = row[0];
+      opt.textContent = row[1];
+      select.appendChild(opt);
+    });
+    function showDash(on) { dash.hidden = !on; }
+    async function abacus(key) {
+      try {
+        var res = await fetch("https://abacus.jasoncameron.dev/get/" + encodeURIComponent(key) + "/count");
+        if (!res.ok) return 0;
+        var data = await res.json();
+        return Number(data.value) || 0;
+      } catch (err) { return 0; }
+    }
+    async function abacusSide(key, side) {
+      try {
+        var res = await fetch("https://abacus.jasoncameron.dev/get/" + encodeURIComponent(key) + "/" + side);
+        if (!res.ok) return 0;
+        var data = await res.json();
+        return Number(data.value) || 0;
+      } catch (err) { return 0; }
+    }
+    async function loadStats() {
+      document.getElementById("merch-line").textContent = "Merch link clicks: " + await abacus("got-merch-clicks");
+      document.getElementById("comment-line").textContent = "Comment count: " + await abacus("got-comments");
+      var body = document.querySelector("#stats tbody");
+      body.innerHTML = "";
+      for (var i = 0; i < ARTISTS.length; i += 1) {
+        var row = ARTISTS[i];
+        var plays = await abacus("got-play-" + row[2]);
+        var gas = await abacusSide(row[2], "gas");
+        var trash = await abacusSide(row[2], "trash");
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td></td><td></td><td></td><td></td>";
+        tr.children[0].textContent = row[1];
+        tr.children[1].textContent = String(plays);
+        tr.children[2].textContent = String(gas);
+        tr.children[3].textContent = String(trash);
+        body.appendChild(tr);
+        if (i % 4 === 3) await new Promise(function (r) { setTimeout(r, 700); });
+      }
+      var comments = [];
+      try { comments = await (await fetch("comments.json", { cache: "no-store" })).json(); } catch (err) { comments = []; }
+      if (!Array.isArray(comments)) comments = [];
+      var votes = document.getElementById("named-votes");
+      var list = document.getElementById("comment-list");
+      votes.innerHTML = "";
+      list.innerHTML = "";
+      comments.forEach(function (item) {
+        var li = document.createElement("li");
+        li.textContent = (item.at || "") + " · " + (item.name || "Someone") + " · " + (item.song || "") + " · " + (item.text || item.side || "");
+        if (item.type === "vote") votes.appendChild(li);
+        else list.appendChild(li);
+      });
+      if (!votes.children.length) votes.innerHTML = "<li>No named votes saved yet.</li>";
+      if (!list.children.length) list.innerHTML = "<li>No comments saved yet.</li>";
+    }
+    async function loadSpot() {
+      try {
+        var data = await (await fetch("spotlight.json", { cache: "no-store" })).json();
+        if (data.artistId) select.value = data.artistId;
+        document.getElementById("spot-name").value = data.name || "";
+        document.getElementById("spot-song").value = data.songTitle || "";
+        document.getElementById("spot-cover").value = data.cover || "";
+        document.getElementById("spot-audio").value = data.songUrl || "";
+      } catch (err) { /* keep defaults */ }
+    }
+    document.getElementById("sign-in").addEventListener("click", async function () {
+      msg.textContent = "Checking with GitHub…";
+      msg.className = "";
+      try {
+        await window.GOT_OWNER.loginWith(document.getElementById("token").value);
+        msg.textContent = "Signed in.";
+        msg.className = "ok";
+        showDash(true);
+        document.getElementById("token").value = "";
+        await loadSpot();
+        await loadStats();
+      } catch (err) {
+        msg.textContent = err.message || "Sign-in failed.";
+        msg.className = "err";
+        showDash(false);
+      }
+    });
+    document.getElementById("sign-out").addEventListener("click", function () {
+      window.GOT_OWNER.logout();
+      showDash(false);
+      msg.textContent = "Signed out.";
+    });
+    document.getElementById("save-spot").addEventListener("click", async function () {
+      var spotMsg = document.getElementById("spot-msg");
+      spotMsg.textContent = "Saving…";
+      try {
+        await window.GOT_OWNER.saveJson("spotlight.json", {
+          artistId: select.value,
+          name: document.getElementById("spot-name").value.trim(),
+          songTitle: document.getElementById("spot-song").value.trim(),
+          cover: document.getElementById("spot-cover").value.trim(),
+          songUrl: document.getElementById("spot-audio").value.trim(),
+          updatedAt: new Date().toISOString()
+        }, "Update the Song of the Day");
+        spotMsg.textContent = "Saved. The public page picks it up on the next refresh after GitHub Pages rebuilds.";
+      } catch (err) {
+        spotMsg.textContent = err.message || "Save failed.";
+      }
+    });
+    window.GOT_OWNER.ready.then(function (ok) {
+      if (!ok) return;
+      showDash(true);
+      msg.textContent = "Signed in.";
+      msg.className = "ok";
+      loadSpot();
+      loadStats();
+    });
+  </script>
+</body>
+</html>

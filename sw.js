@@ -1,4 +1,4 @@
-const CACHE = "got-pwa-v6";
+const CACHE = "got-pwa-v7";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -16,6 +16,10 @@ const PRECACHE = [
   "./assets/audio/welcome.mp3",
   "./assets/audio/welcome-back.mp3",
   "./assets/gallery.js",
+  "./assets/owner.js",
+  "./owner.html",
+  "./spotlight.json",
+  "./comments.json",
   "./assets/brand/gallery/promo-host-thumb.webp",
   "./assets/brand/gallery/studio-flyer-thumb.webp",
   "./assets/brand/gallery/greenscreen-thumb.webp",

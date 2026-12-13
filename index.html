@@ -289,6 +289,8 @@ body.shake { animation: shake .3s linear; }
 .pay-grid { display: grid; gap: 8px; }
 .rules { font-size: 14px; }
 .mail { color: var(--gold); }
+#fan-comment { display: grid; gap: 8px; }
+#fan-comment input { width: 100%; box-sizing: border-box; background: #1a0c10; color: #f6e8c3; border: 1px solid rgba(245,197,37,.35); border-radius: 10px; padding: 10px; }
 .foot { padding: 8px 12px 28px; color: #c8b49a; display: flex; gap: 8px; align-items: center; }
 .foot img { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; }
 .toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--gold); color: #1a0a08; padding: 10px 14px; border-radius: 999px; font-weight: 800; z-index: 60; }
@@ -392,7 +394,7 @@ body.shake { animation: shake .3s linear; }
 
   <section class="section reveal" id="submit">
     <h2>Submit your song — FREE</h2>
-    <a id="submit-link" href="mailto:contacttrunkbang@gmail.com?subject=Submit%20your%20song">
+    <a id="submit-link" href="mailto:trunkbangsessions@gmail.com?subject=Submit%20your%20song">
       <img class="submit-banner" src="assets/brand/batch2/submit-banner.webp" alt="Gas or Trash. Free to submit." width="1600" height="533" loading="lazy">
     </a>
   </section>
@@ -442,7 +444,7 @@ body.shake { animation: shake .3s linear; }
       <article class="way">
         <strong>2 · 15-SECOND SHOUT-OUT = 10 VOTES</strong>
         <p>Free. Record a 15-second shout-out and email it.</p>
-        <a id="shout-mail" href="mailto:contacttrunkbang@gmail.com?subject=15%20SEC%20SHOUT-OUT">Email the shout-out</a>
+        <a id="shout-mail" href="mailto:trunkbangsessions@gmail.com?subject=15%20SEC%20SHOUT-OUT">Email the shout-out</a>
       </article>
       <article class="way">
         <strong>3 · FREE CALL-IN</strong>
@@ -507,9 +509,16 @@ body.shake { animation: shake .3s linear; }
     <p><a class="btn" id="merch-shop" href="https://trunkbang-sessions-shop.fourthwall.com" target="_blank" rel="noopener">Shop TrunkBang</a></p>
   </section>
 
+  <form class="section" id="fan-comment">
+    <h2>Comment</h2>
+    <input id="fan-name" type="text" maxlength="40" placeholder="Your name">
+    <input id="fan-text" type="text" maxlength="180" placeholder="Say GAS or TRASH" required>
+    <button type="submit">Post</button>
+  </form>
+
   <footer class="foot">
     <img src="assets/brand/trunkbang-diamond-logo.jpg" alt="">
-    <span>TrunkBang Sessions · Gas or Trash · Jovaun Rell Jemison</span>
+    <span>TrunkBang Sessions · Gas or Trash · Jovaun Rell Jemison · <a href="owner.html">Owner</a></span>
   </footer>
   <p class="toast" id="toast" hidden role="status"></p>
 
@@ -520,7 +529,7 @@ body.shake { animation: shake .3s linear; }
       <p id="pay-lead">Your free play or vote on this song is used.</p>
       <ol class="rules">
         <li>Like + comment GAS or TRASH + share on Facebook = 100 votes and a spot on the show. Free. Not auto-added to the live tally.</li>
-        <li>15-second shout-out = 10 votes. Email contacttrunkbang@gmail.com.</li>
+        <li>15-second shout-out = 10 votes. Email trunkbangsessions@gmail.com.</li>
         <li>Call or text (440) 253-9534. Chime $Trunkbang440.</li>
         <li>Video call-in is free.</li>
         <li>Send $1.99 for a Mega Vote = 50 live votes, or an Unlimited Pass for 24 hours.</li>
@@ -541,6 +550,7 @@ body.shake { animation: shake .3s linear; }
 
   <audio id="audio" preload="auto" playsinline></audio>
 
+  <script src="assets/owner.js"></script>
   <script src="site-config.js"></script>
   <script src="artists/jcutta-baddie.js"></script>
   <script src="artists/john2tact-text-me-back.js"></script>
@@ -560,7 +570,7 @@ body.shake { animation: shake .3s linear; }
   <script>
     (function () {
       "use strict";
-      const SITE = window.GOT_SITE || { PAYMENT_LINK: "", MERCH_URL: "", email: "contacttrunkbang@gmail.com", facebook: "https://www.facebook.com/Trunkbangsessions/", prices: {} };
+      const SITE = window.GOT_SITE || { PAYMENT_LINK: "", MERCH_URL: "", email: "trunkbangsessions@gmail.com", facebook: "https://www.facebook.com/Trunkbangsessions/", prices: {} };
       const LINEUP = ["jcutta-baddie","john2tact-text-me-back","j-nyce-let-go","lordsoulja-the-phone","lordsoulja-trouble","funeral-cinderella","milleni-madonna","mkt-hywi","james-diem-float","gmdcash-it-get-lonely","gmdcash-salt-shaker","primo-dollaz-candy-rain","blu-sauc3-blue-pill","blu-sauc3-okay","blu-sauc3-money-in-the-way"];
       const ARTISTS = LINEUP.map((id) => (window.GOT_ARTISTS || {})[id]).filter(Boolean);
       const STORE = "got-root-access-v1";
@@ -658,13 +668,16 @@ body.shake { animation: shake .3s linear; }
         }
       }
 
+      function ownerUnlocked() {
+        return window.GOT_OWNER && window.GOT_OWNER.ok;
+      }
       function canStart(id) {
-        if (hasPass()) return true;
+        if (ownerUnlocked() || hasPass()) return true;
         if (sessionPlay === id) return true;
         return (loadAccess().plays || {})[id] !== "used";
       }
       function canVote(id) {
-        if (hasPass()) return true;
+        if (ownerUnlocked() || hasPass()) return true;
         return !(loadAccess().votes || {})[id];
       }
       function markPlay(id) {
@@ -830,6 +843,29 @@ body.shake { animation: shake .3s linear; }
         }
       }
 
+      async function applySpotlight() {
+        try {
+          const res = await fetch("spotlight.json", { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          const spot = ARTISTS.findIndex((a) => a.id === data.artistId);
+          if (spot >= 0 && !params.get("now")) index = spot;
+          const artist = ARTISTS[index];
+          if (!artist || artist.id !== data.artistId) return;
+          if (data.name) artist.name = data.name;
+          if (data.songTitle) artist.songTitle = data.songTitle;
+          if (data.cover) artist.cover = data.cover;
+          if (data.songUrl) artist.songUrl = data.songUrl;
+        } catch (err) { /* keep the lineup default */ }
+      }
+      function countPlay(artist) {
+        const key = "got-play-" + (artist.voteKey || artist.id);
+        try {
+          if (sessionStorage.getItem("got-counted-" + key)) return;
+          sessionStorage.setItem("got-counted-" + key, "1");
+        } catch (err) { /* still count */ }
+        fetch("https://abacus.jasoncameron.dev/hit/" + encodeURIComponent(key) + "/count").catch(() => {});
+      }
       function show(artist) {
         $("who").textContent = artist.name;
         $("song").textContent = artist.songTitle;
@@ -842,7 +878,7 @@ body.shake { animation: shake .3s linear; }
         const price = money("megaVote") || "$1.99";
         $("super").textContent = "MEGA VOTE ×50 · send " + price;
         audio.src = artist.songUrl || "";
-        audio.loop = hasPass();
+        audio.loop = hasPass() || ownerUnlocked();
         $("scrub").value = 0;
         refreshVotes();
       }
@@ -857,6 +893,7 @@ body.shake { animation: shake .3s linear; }
           ensureAudio();
           document.body.classList.add("playing");
           markPlay(artist.id);
+          countPlay(artist);
           renderChips(artist);
         } catch (err) {
           $("tap").hidden = false;
@@ -955,7 +992,7 @@ body.shake { animation: shake .3s linear; }
           toast("Noted. Cash App $Trunkbang, amount and song in the note. Chime $Trunkbang440 works too.");
         }
         renderChips(current());
-        audio.loop = hasPass();
+        audio.loop = hasPass() || ownerUnlocked();
         const clean = new URL(location.href);
         clean.searchParams.delete("paid");
         history.replaceState(null, "", clean);
@@ -1078,8 +1115,8 @@ body.shake { animation: shake .3s linear; }
         if (watch) watch.href = SITE.VIDEO_CALL_URL;
       }
       var submit = $("submit-link");
-      if (submit) submit.href = "mailto:" + (SITE.email || "contacttrunkbang@gmail.com") + "?subject=" + encodeURIComponent("Submit your song");
-      $("shout-mail").href = "mailto:" + (SITE.email || "contacttrunkbang@gmail.com") + "?subject=" + encodeURIComponent("15 SEC SHOUT-OUT");
+      if (submit) submit.href = "mailto:" + (SITE.email || "trunkbangsessions@gmail.com") + "?subject=" + encodeURIComponent("Submit your song");
+      $("shout-mail").href = "mailto:" + (SITE.email || "trunkbangsessions@gmail.com") + "?subject=" + encodeURIComponent("15 SEC SHOUT-OUT");
       $("did-three").addEventListener("click", () => {
         try { localStorage.setItem("got-fb-trio", "1"); } catch (err) { /* ignore */ }
         toast("Logged on this phone. 100 votes is the show rule. Not added to the live tally.");
@@ -1113,9 +1150,38 @@ body.shake { animation: shake .3s linear; }
       fillPaywall();
       fillServices();
       fillMerch();
-      show(current());
       draw();
-      startPlayback();
+      const bootShow = async () => {
+        if (window.GOT_OWNER && window.GOT_OWNER.ready) await window.GOT_OWNER.ready;
+        await applySpotlight();
+        show(current());
+        startPlayback();
+      };
+      bootShow();
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest && event.target.closest("a[href*='fourthwall.com']");
+        if (!link) return;
+        fetch("https://abacus.jasoncameron.dev/hit/" + encodeURIComponent("got-merch-clicks") + "/count").catch(() => {});
+      });
+      const commentForm = $("fan-comment");
+      if (commentForm) {
+        commentForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const name = ($("fan-name").value || "").trim();
+          const text = ($("fan-text").value || "").trim();
+          if (!text) return;
+          fetch("https://abacus.jasoncameron.dev/hit/" + encodeURIComponent("got-comments") + "/count").catch(() => {});
+          if (window.GOT_OWNER && window.GOT_OWNER.ok && window.GOT_OWNER.saveJson) {
+            let list = [];
+            try { list = await (await fetch("comments.json", { cache: "no-store" })).json(); } catch (err) { list = []; }
+            if (!Array.isArray(list)) list = [];
+            list.push({ type: "comment", name: name || "Someone", text: text, song: current().songTitle, at: new Date().toISOString() });
+            try { await window.GOT_OWNER.saveJson("comments.json", list, "Save a comment"); } catch (err) { /* count still landed */ }
+          }
+          $("fan-text").value = "";
+          toast("Comment counted");
+        });
+      }
       if (params.get("paid") === "1") claimPaid();
       pollTimer = setInterval(refreshVotes, 4000);
     })();
