@@ -392,7 +392,7 @@ body.shake { animation: shake .3s linear; }
 
   <section class="section reveal" id="submit">
     <h2>Submit your song — FREE</h2>
-    <a id="submit-link" href="mailto:contacttrunkbang@gmail.com?subject=Submit%20your%20song">
+    <a id="submit-link" href="mailto:trunkbangsessions@gmail.com?subject=Submit%20your%20song">
       <img class="submit-banner" src="assets/brand/batch2/submit-banner.webp" alt="Gas or Trash. Free to submit." width="1600" height="533" loading="lazy">
     </a>
   </section>
@@ -410,11 +410,11 @@ body.shake { animation: shake .3s linear; }
     <h2>Featured / Winners</h2>
     <div class="features">
       <article>
-        <img src="assets/brand/batch2/cleveland.webp" alt="MGK featuring Doe Boy, 06 Cleveland. Winner gets a custom video and a DJ Gang and Them remix." width="1600" height="900" loading="lazy">
+        <img src="assets/brand/batch2/cleveland.webp" alt="MGK featuring Doe Boy, 06 Cleveland. Winner gets a custom video and a DJ Gang An Nem remix." width="1600" height="900" loading="lazy">
         <p>MGK ft. Doe Boy — 06 Cleveland. Winner gets a custom video and a remix by DJ Gang &amp; Them.</p>
       </article>
       <article>
-        <img src="assets/brand/batch2/lego-remix.webp" alt="GMD Cash, It Gets Lonely, Lego edition. Remix by DJ Gang and Them." width="1600" height="1600" loading="lazy">
+        <img src="assets/brand/batch2/lego-remix.webp" alt="GMD Cash, It Gets Lonely, Lego edition. Remix by DJ Gang An Nem." width="1600" height="1600" loading="lazy">
         <p>GMD Cash — It Gets Lonely, Lego edition. Remix by DJ Gang &amp; Them.</p>
       </article>
     </div>
@@ -442,7 +442,7 @@ body.shake { animation: shake .3s linear; }
       <article class="way">
         <strong>2 · 15-SECOND SHOUT-OUT = 10 VOTES</strong>
         <p>Free. Record a 15-second shout-out and email it.</p>
-        <a id="shout-mail" href="mailto:contacttrunkbang@gmail.com?subject=15%20SEC%20SHOUT-OUT">Email the shout-out</a>
+        <a id="shout-mail" href="mailto:trunkbangsessions@gmail.com?subject=15%20SEC%20SHOUT-OUT">Email the shout-out</a>
       </article>
       <article class="way">
         <strong>3 · FREE CALL-IN</strong>
@@ -474,7 +474,7 @@ body.shake { animation: shake .3s linear; }
 
   <section class="section" id="services">
     <h2>Services for Artists</h2>
-    <p>Prices are placeholders in site-config.js. Pay on Cash App. Chime $Trunkbang440 works too.</p>
+    <p>Pay on Cash App. Chime $Trunkbang440 works too.</p>
     <div class="cards" id="services-cards"></div>
   </section>
 
@@ -520,7 +520,7 @@ body.shake { animation: shake .3s linear; }
       <p id="pay-lead">Your free play or vote on this song is used.</p>
       <ol class="rules">
         <li>Like + comment GAS or TRASH + share on Facebook = 100 votes and a spot on the show. Free. Not auto-added to the live tally.</li>
-        <li>15-second shout-out = 10 votes. Email contacttrunkbang@gmail.com.</li>
+        <li>15-second shout-out = 10 votes. Email trunkbangsessions@gmail.com.</li>
         <li>Call or text (440) 253-9534. Chime $Trunkbang440.</li>
         <li>Video call-in is free.</li>
         <li>Send $1.99 for a Mega Vote = 50 live votes, or an Unlimited Pass for 24 hours.</li>
@@ -560,7 +560,7 @@ body.shake { animation: shake .3s linear; }
   <script>
     (function () {
       "use strict";
-      const SITE = window.GOT_SITE || { PAYMENT_LINK: "", MERCH_URL: "", email: "contacttrunkbang@gmail.com", facebook: "https://www.facebook.com/Trunkbangsessions/", prices: {} };
+      const SITE = window.GOT_SITE || { PAYMENT_LINK: "", MERCH_URL: "", email: "trunkbangsessions@gmail.com", facebook: "https://www.facebook.com/Trunkbangsessions/", prices: {} };
       const LINEUP = ["jcutta-baddie","john2tact-text-me-back","j-nyce-let-go","lordsoulja-the-phone","lordsoulja-trouble","funeral-cinderella","milleni-madonna","mkt-hywi","james-diem-float","gmdcash-it-get-lonely","gmdcash-salt-shaker","primo-dollaz-candy-rain","blu-sauc3-blue-pill","blu-sauc3-okay","blu-sauc3-money-in-the-way"];
       const ARTISTS = LINEUP.map((id) => (window.GOT_ARTISTS || {})[id]).filter(Boolean);
       const STORE = "got-root-access-v1";
@@ -1078,8 +1078,8 @@ body.shake { animation: shake .3s linear; }
         if (watch) watch.href = SITE.VIDEO_CALL_URL;
       }
       var submit = $("submit-link");
-      if (submit) submit.href = "mailto:" + (SITE.email || "contacttrunkbang@gmail.com") + "?subject=" + encodeURIComponent("Submit your song");
-      $("shout-mail").href = "mailto:" + (SITE.email || "contacttrunkbang@gmail.com") + "?subject=" + encodeURIComponent("15 SEC SHOUT-OUT");
+      if (submit) submit.href = "mailto:" + (SITE.email || "trunkbangsessions@gmail.com") + "?subject=" + encodeURIComponent("Submit your song");
+      $("shout-mail").href = "mailto:" + (SITE.email || "trunkbangsessions@gmail.com") + "?subject=" + encodeURIComponent("15 SEC SHOUT-OUT");
       $("did-three").addEventListener("click", () => {
         try { localStorage.setItem("got-fb-trio", "1"); } catch (err) { /* ignore */ }
         toast("Logged on this phone. 100 votes is the show rule. Not added to the live tally.");

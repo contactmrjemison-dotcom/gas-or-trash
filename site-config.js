@@ -6,7 +6,7 @@ window.GOT_SITE = {
   PHONE: "+14402539534",
   VIDEO_CALL_URL: "https://meet.jit.si/GasOrTrashLive",
   chime: "$Trunkbang440",
-  email: "contacttrunkbang@gmail.com",
+  email: "trunkbangsessions@gmail.com",
   facebook: "https://www.facebook.com/Trunkbangsessions/",
   prices: {
     unlimitedPass: "1.99",
