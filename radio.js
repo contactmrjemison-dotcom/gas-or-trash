@@ -51,10 +51,21 @@
 
   /* ---------- engagement gate ---------- */
   function lockedElements() {
+    /* Only page content BELOW the radio gets blurred. Fixed overlays
+       (paywall sheet, count popup, lightbox, toast) are also siblings
+       after #radio in the DOM — blurring/inerting them made any modal
+       open as one big blur over the whole viewport (Dec 15 screenshot),
+       with no way to tap Close. Never gate them, the nav, hero, or radio. */
     var els = [];
     var node = section.nextElementSibling;
     while (node) {
-      if (node.tagName !== "SCRIPT") els.push(node);
+      var tag = node.tagName;
+      var isOverlay = node.classList && (
+        node.classList.contains("sheet") ||
+        node.classList.contains("count-pop") ||
+        node.classList.contains("lightbox") ||
+        node.classList.contains("toast"));
+      if (tag !== "SCRIPT" && tag !== "AUDIO" && !isOverlay) els.push(node);
       node = node.nextElementSibling;
     }
     return els;

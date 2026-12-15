@@ -358,6 +358,9 @@ body.shake { animation: shake .3s linear; }
 }
 .radio-tap[hidden] { display: none; }
 .gate-blur { filter: blur(14px) saturate(.7); pointer-events: none; user-select: none; transition: filter .6s ease; }
+/* Gate blur must NEVER touch nav, hero, radio, or fixed overlays —
+   a blurred paywall/count popup reads as the whole page blurred. */
+.top, .hero-main, .radio, .sheet, .count-pop, .lightbox, .toast { filter: none !important; }
 /* Tape-deck artist card selector (Dec 15): spinning ring of the same artist cards.
    Pick a card to load it in the player/votes below, or download that card as a PNG. */
 .deck { position: relative; z-index: 1; margin: 10px; padding: 14px 10px 16px; border-radius: 22px;
