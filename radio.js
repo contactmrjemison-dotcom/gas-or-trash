@@ -145,15 +145,15 @@
     while (next === current) next = Math.floor(Math.random() * playlist.length);
     return next;
   }
-  var FIRST_TRACK_ID = "jcutta-baddie"; // Jovaun's call: radio always opens on J Cutta "Baddie"
+  // Jovaun's call: radio opens on a RANDOM track every load, never
+  // John2tact first (he stays in the later shuffle via pickNext).
+  var NO_OPEN_ID = "john2tact-text-me-back";
   function pickFirst() {
-    var first = playlist.findIndex(function (t) { return t.id === FIRST_TRACK_ID; });
-    if (first >= 0) return first;
-    // Fallback if that track ever leaves the playlist: embeds can't
-    // autoplay with sound, so open on a random audio/video track.
+    // Embeds can't autoplay with sound, so open on a random
+    // audio/video track, excluding the no-open track.
     var playable = playlist
       .map(function (t, i) { return i; })
-      .filter(function (i) { return !isEmbed(playlist[i]); });
+      .filter(function (i) { return !isEmbed(playlist[i]) && playlist[i].id !== NO_OPEN_ID; });
     var pool = playable.length ? playable : playlist.map(function (t, i) { return i; });
     return pool[Math.floor(Math.random() * pool.length)];
   }
