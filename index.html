@@ -509,7 +509,7 @@ body.shake { animation: shake .3s linear; }
       </article>
       <article class="way">
         <strong>5 · $1.99 MEGA VOTE = 50 VOTES</strong>
-        <p>Paid. Send $1.99 on Cash App with the song in the note. Counts as fifty on the live tally and is labeled paid. Unlimited Pass is still $1.99 for 24 hours.</p>
+        <p>Paid. Mega Votes are verified before they count — send $1.99 on Cash App $Trunkbang with the song in the note, submit your $cashtag, votes land after verification. Unlimited Pass is verified the same way.</p>
         <button type="button" id="open-mega">Send $1.99 · Mega Vote</button>
       </article>
       <article class="way">
@@ -582,10 +582,14 @@ body.shake { animation: shake .3s linear; }
         <li>15-second shout-out = 10 votes. Email trunkbangsessions@gmail.com.</li>
         <li>Call or text (440) 253-9534. Chime $Trunkbang440.</li>
         <li>Video call-in is free.</li>
-        <li>Send $1.99 for a Mega Vote = 50 live votes, or an Unlimited Pass for 24 hours.</li>
+        <li>Mega Votes are verified before they count — send $1.99 with song in note, submit your $cashtag, votes land after verification. Unlimited Pass verified the same way.</li>
       </ol>
       <div class="pay-grid" id="pay-grid"></div>
-      <p><button type="button" id="paid-return" hidden>I sent $1.99 — unlock on this phone</button></p>
+      <div id="claim-box" hidden>
+        <p>Mega Votes are verified before they count — send $1.99 with song in note, submit your $cashtag, votes land after verification.</p>
+        <input id="claim-tag" type="text" maxlength="40" placeholder="Your Cash App $cashtag or name">
+        <button type="button" id="paid-return">I sent $1.99 — submit for verification</button>
+      </div>
     </article>
   </div>
 
@@ -1016,44 +1020,65 @@ body.shake { animation: shake .3s linear; }
         sessionStorage.setItem("got-pending-pay", JSON.stringify({
           product: product, artistId: artist.id, side: wantedSide, at: Date.now()
         }));
-        $("paid-return").hidden = false;
+        $("claim-box").hidden = false;
         window.open(withNote(String(SITE.PAYMENT_LINK).trim(), note), "_blank", "noopener");
       }
 
       function claimPaid() {
         const pending = JSON.parse(sessionStorage.getItem("got-pending-pay") || "null");
-        const data = loadAccess();
-        data.applied = data.applied || {};
-        const nonce = pending ? String(pending.at || "") : "";
-        if (nonce && data.applied[nonce]) { toast("Already applied on this phone"); return; }
-        if (nonce) data.applied[nonce] = true;
+        const tag = ($("claim-tag").value || "").trim();
+        if (!pending) { toast("Pick Mega Vote or Unlimited Pass first, send $1.99, then submit your $cashtag."); return; }
+        if (!tag) { toast("Enter your Cash App $cashtag or name so we can verify your $1.99."); return; }
+        const artist = ARTISTS.find((a) => a.id === pending.artistId) || current();
+        const claimId = "MV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        const claim = { id: claimId, product: pending.product, artistId: artist.id, artist: artist.name, song: artist.songTitle, side: pending.side === "trash" ? "trash" : "gas", cashtag: tag, at: new Date().toISOString() };
+        try {
+          const mine = JSON.parse(localStorage.getItem("got-my-claims") || "[]");
+          mine.push(claim);
+          localStorage.setItem("got-my-claims", JSON.stringify(mine));
+        } catch (err) { /* claim still emailed */ }
+        fetch("https://abacus.jasoncameron.dev/hit/got-mega-pending/count").catch(() => {});
         sessionStorage.removeItem("got-pending-pay");
-        const product = pending && pending.product;
-        if (product === "megaVote") {
-          saveAccess(data);
-          const at = ARTISTS.findIndex((a) => a.id === pending.artistId);
-          if (at >= 0) index = at;
-          show(current());
-          cast(pending.side === "trash" ? "trash" : "gas", 50, true);
-        } else if (!product || product === "unlimitedPass") {
-          data.passUntil = Date.now() + 24 * 60 * 60 * 1000;
-          saveAccess(data);
-          toast("Unlimited pass is on for 24 hours");
-        } else {
-          saveAccess(data);
-          toast("Noted. Cash App $Trunkbang, amount and song in the note. Chime $Trunkbang440 works too.");
-        }
-        renderChips(current());
-        audio.loop = hasPass() || ownerUnlocked();
+        const subject = "Mega Vote verification " + claimId + " · " + artist.name + " — " + artist.songTitle;
+        const body = "I sent $1.99 on Cash App $Trunkbang.\nClaim ID: " + claimId + "\nProduct: " + claim.product + "\nArtist: " + artist.name + "\nSong: " + artist.songTitle + "\nVote side: " + claim.side.toUpperCase() + "\nMy $cashtag/name: " + tag + "\nTime: " + claim.at;
+        window.open("mailto:trunkbangsessions@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body), "_blank");
+        toast("Claim " + claimId + " submitted. Votes land after verification — keep this claim ID.");
         const clean = new URL(location.href);
         clean.searchParams.delete("paid");
         history.replaceState(null, "", clean);
       }
+      async function applyApprovedClaims() {
+        let approved;
+        try {
+          const res = await fetch("approved-mega.json", { cache: "no-store" });
+          if (!res.ok) return;
+          approved = (await res.json()).approved || [];
+        } catch (err) { return; }
+        const data = loadAccess();
+        data.applied = data.applied || {};
+        let changed = false;
+        for (const claim of approved) {
+          if (!claim || !claim.id || data.applied[claim.id]) continue;
+          data.applied[claim.id] = true;
+          changed = true;
+          if (claim.product === "unlimitedPass") {
+            data.passUntil = Date.now() + 24 * 60 * 60 * 1000;
+            saveAccess(data);
+            toast("Verified! Unlimited pass is on for 24 hours");
+          } else if (claim.product === "megaVote") {
+            const at = ARTISTS.findIndex((a) => a.id === claim.artistId);
+            if (at >= 0) { index = at; show(current()); }
+            saveAccess(data);
+            await cast(claim.side === "trash" ? "trash" : "gas", 50, true);
+          }
+        }
+        if (changed) { saveAccess(data); renderChips(current()); audio.loop = hasPass() || ownerUnlocked(); }
+      }
 
       function fillPaywall() {
         const products = [
-          ["unlimitedPass", "Unlimited Pass", "Send $1.99. Unlimited replays and votes for 24 hours on this phone."],
-          ["megaVote", "Mega Vote ×50", "Send $1.99. One paid vote that counts as fifty on the live tally. Labeled paid."],
+          ["unlimitedPass", "Unlimited Pass", "Send $1.99, then submit your $cashtag. Pass turns on for 24 hours after verification."],
+          ["megaVote", "Mega Vote ×50", "Send $1.99 with the song in the note, then submit your $cashtag. 50 votes land after verification."],
           ["skipTheLine", "Skip the Line", "Send $1.99. Put this song on the next live Gas or Trash show."],
           ["tip", "Tip the Artist / Fill their Gas Tank", "Send $1.99 with the artist name in the Cash App note."]
         ];
@@ -1234,7 +1259,7 @@ body.shake { animation: shake .3s linear; }
           toast("Comment counted");
         });
       }
-      if (params.get("paid") === "1") claimPaid();
+      applyApprovedClaims();
       pollTimer = setInterval(refreshVotes, 4000);
     })();
   </script>

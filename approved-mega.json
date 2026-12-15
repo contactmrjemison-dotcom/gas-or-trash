@@ -1,0 +1,4 @@
+{
+  "howToApprove": "Jovaun: when a $1.99 Cash App payment lands and matches a claim email (subject: Mega Vote verification MV-...), add one entry to approved below with the claim id, product (megaVote or unlimitedPass), artistId, and side (gas or trash). The site applies it once per device on next visit. Never add a claim you have not seen paid in Cash App.",
+  "approved": []
+}
