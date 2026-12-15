@@ -145,8 +145,12 @@
     while (next === current) next = Math.floor(Math.random() * playlist.length);
     return next;
   }
+  var FIRST_TRACK_ID = "jcutta-baddie"; // Jovaun's call: radio always opens on J Cutta "Baddie"
   function pickFirst() {
-    // Embeds can't autoplay with sound, so open on an audio/video track.
+    var first = playlist.findIndex(function (t) { return t.id === FIRST_TRACK_ID; });
+    if (first >= 0) return first;
+    // Fallback if that track ever leaves the playlist: embeds can't
+    // autoplay with sound, so open on a random audio/video track.
     var playable = playlist
       .map(function (t, i) { return i; })
       .filter(function (i) { return !isEmbed(playlist[i]); });
