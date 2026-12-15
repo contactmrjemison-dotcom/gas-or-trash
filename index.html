@@ -291,6 +291,9 @@ body.shake { animation: shake .3s linear; }
 .mail { color: var(--gold); }
 #fan-comment { display: grid; gap: 8px; }
 #fan-comment input { width: 100%; box-sizing: border-box; background: #1a0c10; color: #f6e8c3; border: 1px solid rgba(245,197,37,.35); border-radius: 10px; padding: 10px; }
+.merch-foot { margin-top:16px; padding:16px 12px; border-top:2px solid #d90429; text-align:center; color:#c8b49a; font-size:14px; line-height:1.6; }
+.merch-foot strong { color:#fff; letter-spacing:.08em; }
+.merch-foot a { color:#ff7a00; }
 .foot { padding: 8px 12px 28px; color: #c8b49a; display: flex; gap: 8px; align-items: center; }
 .foot img { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; }
 .toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--gold); color: #1a0a08; padding: 10px 14px; border-radius: 999px; font-weight: 800; z-index: 60; }
@@ -721,6 +724,12 @@ body { background:#050505; }
       <img src="assets/brand/merch/certified-gas-seal.webp" alt="Certified Gas seal">
     </div>
     <p><a class="btn" id="merch-shop" href="https://trunkbang-sessions-shop.fourthwall.com" target="_blank" rel="noopener">Shop TrunkBang</a></p>
+    <footer class="merch-foot">
+      <strong>GAS OR TRASH · TRUNKBANG SESSIONS</strong><br>
+      Hosted by Jovaun Rell Jemison aka DJ Gang An Nem<br>
+      Submit FREE: <a href="mailto:trunkbangsessions@gmail.com">trunkbangsessions@gmail.com</a><br>
+      <a href="https://is.gd/48WuDC">is.gd/48WuDC</a>
+    </footer>
   </section>
 
   <form class="section" id="fan-comment">
@@ -915,7 +924,18 @@ body { background:#050505; }
         saveAccess(data);
       }
 
+      let popupScrollY = null;
+      function rememberPopupScroll() { if (popupScrollY === null) popupScrollY = window.scrollY; }
+      function closePopup(el) {
+        el.hidden = true;
+        if (popupScrollY !== null) {
+          const y = popupScrollY;
+          popupScrollY = null;
+          requestAnimationFrame(() => window.scrollTo(0, y));
+        }
+      }
       function openPaywall(reason) {
+        rememberPopupScroll();
         if (!$("count-popup").hidden) { payQueued = reason || "vote"; return; }
         const lead = $("pay-lead");
         lead.textContent = reason === "play"
@@ -924,10 +944,11 @@ body { background:#050505; }
         $("paywall").hidden = false;
       }
       function showPopup() {
+        rememberPopupScroll();
         $("count-popup").hidden = false;
       }
       function hidePopup() {
-        $("count-popup").hidden = true;
+        closePopup($("count-popup"));
         if (payQueued) {
           const reason = payQueued;
           payQueued = false;
@@ -1458,8 +1479,8 @@ body { background:#050505; }
       $("gas").addEventListener("click", () => onVote("gas"));
       $("trash").addEventListener("click", () => onVote("trash"));
       $("super").addEventListener("click", () => { wantedSide = "gas"; openPaywall("vote"); });
-      $("pay-x").addEventListener("click", () => { $("paywall").hidden = true; });
-      $("count-x").addEventListener("click", hidePopup);
+      $("pay-x").addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); closePopup($("paywall")); });
+      $("count-x").addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); hidePopup(); });
       $("count-popup").addEventListener("click", (event) => { if (event.target.id === "count-popup") hidePopup(); });
       $("paid-return").addEventListener("click", claimPaid);
       if (SITE.facebook) { $("fb-open").href = SITE.facebook; $("count-go").href = SITE.facebook; }
@@ -1499,7 +1520,7 @@ body { background:#050505; }
       document.addEventListener("keydown", (event) => {
         if (event.key === "ArrowRight") go(index + 1, true);
         if (event.key === "ArrowLeft") go(index - 1, true);
-        if (event.key === "Escape") { $("paywall").hidden = true; hidePopup(); }
+        if (event.key === "Escape") { closePopup($("paywall")); hidePopup(); }
       });
 
       fillPaywall();
