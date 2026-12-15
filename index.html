@@ -313,6 +313,51 @@ body.shake { animation: shake .3s linear; }
   .reveal { opacity: 1; transform: none; }
 }
 
+
+/* TrunkBang Sessions Radio + engagement gate */
+.radio {
+  position: relative; z-index: 1;
+  margin: 8px 10px 0; padding: 14px 14px 16px; border-radius: 22px;
+  background: linear-gradient(180deg, #1c0c0a, #0a060c);
+  border: 1px solid rgba(255, 90, 0, .55);
+  box-shadow: 0 0 36px rgba(255, 70, 0, .3), 0 0 70px rgba(120, 20, 180, .2);
+  overflow: hidden;
+}
+.radio-kicker { margin: 0; color: var(--gold); font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .18em; font-size: 18px; }
+.radio-title {
+  font-family: "Anton", Impact, sans-serif; font-size: clamp(30px, 8vw, 52px);
+  line-height: .95; margin: 2px 0 0; letter-spacing: .02em;
+}
+.radio-artist { margin: 2px 0 10px; font-size: 17px; font-weight: 800; color: var(--cream); }
+.radio-screen { border-radius: 16px; overflow: hidden; background: #000; border: 1px solid rgba(245, 197, 37, .3); }
+.radio-media { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: block; background: #000; border: 0; }
+.radio-controls { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.radio-controls button, .radio-like {
+  background: #1a0c08; color: var(--cream); border: 1px solid var(--gold);
+  border-radius: 999px; min-height: 46px; padding: 0 20px;
+  font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; font-size: 19px;
+}
+.radio-controls button:disabled { opacity: .55; }
+.radio-like.liked { background: linear-gradient(180deg, #ff4d6a, #c4004a); border-color: #ff8fa8; color: #fff; }
+.radio-gate-prompt { margin: 12px 0 8px; font-weight: 900; font-size: 17px; color: var(--gold); }
+.radio-comment { display: flex; gap: 8px; }
+.radio-comment input {
+  flex: 1; min-width: 0; min-height: 46px; border-radius: 999px;
+  border: 1px solid rgba(245, 197, 37, .45); background: #120806; color: var(--cream);
+  padding: 0 16px; font-size: 16px;
+}
+.radio-comment button {
+  background: linear-gradient(180deg, #ffb000, #ff3b00); color: #1a0604; border: 0;
+  border-radius: 999px; min-height: 46px; padding: 0 18px; font-weight: 900;
+}
+.radio-tap {
+  position: absolute; inset: 0; z-index: 5; border: 0; width: 100%;
+  background: rgba(0, 0, 0, .45); color: #fff;
+  font-family: "Anton", Impact, sans-serif; font-size: clamp(26px, 6vw, 40px);
+  letter-spacing: .03em; cursor: pointer;
+}
+.radio-tap[hidden] { display: none; }
+.gate-blur { filter: blur(14px) saturate(.7); pointer-events: none; user-select: none; transition: filter .6s ease; }
 </style>
 </head>
 <body>
@@ -326,6 +371,25 @@ body.shake { animation: shake .3s linear; }
       <a href="#merch" id="merch-link">Merch</a>
     </nav>
   </header>
+
+
+  <section class="radio" id="radio" aria-label="TrunkBang Sessions Radio">
+    <p class="radio-kicker">🔴 TRUNKBANG SESSIONS RADIO</p>
+    <h2 class="radio-title" id="radio-song">Loading…</h2>
+    <p class="radio-artist" id="radio-artist"></p>
+    <div class="radio-screen" id="radio-screen"></div>
+    <div class="radio-controls">
+      <button type="button" id="radio-play" aria-label="Play or pause the radio">▶ Play</button>
+      <button type="button" id="radio-next" aria-label="Next song, shuffle">🔀 Next</button>
+      <button type="button" class="radio-like" id="radio-like" aria-pressed="false">🤍 Like <span id="radio-like-count"></span></button>
+    </div>
+    <p class="radio-gate-prompt" id="radio-gate-prompt">Like or comment on the track to unlock the artist cards 🔥</p>
+    <form class="radio-comment" id="radio-comment-form">
+      <input id="radio-comment-input" type="text" maxlength="500" placeholder="Drop a comment on this track…" aria-label="Comment on this track" autocomplete="off">
+      <button type="submit">Comment</button>
+    </form>
+    <button type="button" class="radio-tap" id="radio-tap">📻 Tap to play the radio</button>
+  </section>
 
   <section class="hero-billboard">
     <img class="promo" src="assets/brand/hero-host-pointing.jpg" alt="Gas or Trash. Jovaun in the studio, pointing, with the flaming GAS sign and the metal TRASH box.">
@@ -405,20 +469,6 @@ body.shake { animation: shake .3s linear; }
       <figure class="gas"><img src="assets/brand/batch2/question.webp" alt="Gas or Trash?" width="1600" height="900" loading="lazy"></figure>
       <figure class="trash"><img src="assets/brand/batch2/straight-trash.webp" alt="Straight Trash verdict" width="1600" height="900" loading="lazy"></figure>
       <figure class="gas"><img src="assets/brand/batch2/hype.webp" alt="Jovaun hyped in flames with the Gas or Trash banner" width="1600" height="900" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <section class="section reveal" id="winners">
-    <h2>Featured / Winners</h2>
-    <div class="features">
-      <article>
-        <img src="assets/brand/batch2/cleveland.webp" alt="MGK featuring Doe Boy, 06 Cleveland. Winner gets a custom video and a DJ Gang An Nem remix." width="1600" height="900" loading="lazy">
-        <p>MGK ft. Doe Boy — 06 Cleveland. Winner gets a custom video and a remix by DJ Gang &amp; Them.</p>
-      </article>
-      <article>
-        <img src="assets/brand/batch2/lego-remix.webp" alt="GMD Cash, It Gets Lonely, Lego edition. Remix by DJ Gang An Nem." width="1600" height="1600" loading="lazy">
-        <p>GMD Cash — It Gets Lonely, Lego edition. Remix by DJ Gang &amp; Them.</p>
-      </article>
     </div>
   </section>
 
@@ -552,6 +602,8 @@ body.shake { animation: shake .3s linear; }
 
   <script src="assets/owner.js"></script>
   <script src="site-config.js"></script>
+  <script src="radio-playlist.js"></script>
+  <script src="radio.js"></script>
   <script src="artists/jcutta-baddie.js"></script>
   <script src="artists/john2tact-text-me-back.js"></script>
   <script src="artists/j-nyce-let-go.js"></script>
