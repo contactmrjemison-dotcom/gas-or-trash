@@ -403,6 +403,35 @@ body.playing .deck-reel { animation-duration: 1.1s; }
 @media (min-width: 900px) { .show-videos { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .deck-reel { animation: none; } .deck-ring { transition: none; } }
 
+
+/* Minimalist design pass Dec 15 2026: black, red/orange/white from Jovaun's art, clean straight type. */
+:root { --cream:#f5f2ea; --gold:#ff7a00; --orange:#ff4d00; }
+html, body { background:#050505; color:#f5f2ea; }
+body { background:#050505; }
+.atmosphere { display:none; }
+.top { background:#050505; border-bottom:2px solid #d90429; }
+.nav a { color:#fff; border:1px solid #333; border-radius:6px; }
+.nav a:hover { border-color:#ff4d00; color:#ff7a00; }
+.hero-main { margin:0; background:#000; border-bottom:3px solid #d90429; }
+.hero-main img { width:100%; max-height:62svh; object-fit:cover; object-position:center 30%; display:block; background:#000; }
+.radio, .deck, .hero-billboard, .show-band, .reel-show, .stage { background:#0a0a0a; border:1px solid #262626; box-shadow:none; border-radius:14px; }
+.hero-billboard::after { display:none; }
+.section h2, .deck h2, .way strong { background:none; -webkit-background-clip:initial; background-clip:initial; color:#fff; animation:none; letter-spacing:.02em; }
+.section h2 { border-left:6px solid #d90429; padding-left:10px; }
+.radio-kicker, .kicker, .deck-card span, .show-video span { color:#ff7a00; }
+.way, .card, .merch-card, .show-video, .gallery button, .verdicts figure, .features article, .bts figure { background:#0d0d0d; border:1px solid #262626; box-shadow:none; border-radius:12px; }
+.way a, .way button, .card button, .card a.btn, .pay-grid button, .count-go, .merch-card a, .deck-controls button.deck-download, .radio-comment button { background:#d90429; color:#fff; border-radius:8px; }
+.way button.ghost, a.ghost { background:transparent; color:#ff7a00; border:1px solid #ff7a00; }
+.mega { border:2px solid #ff4d00; color:#ff7a00; background:#0a0a0a; border-radius:10px; }
+.ticker { background:#0a0a0a; border-block:1px solid #262626; }
+.foot { border-top:1px solid #262626; color:#bbb; }
+.mixtape-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
+.mixtape-grid figure, .host-figure { margin:0; background:#0d0d0d; border:1px solid #262626; border-radius:12px; overflow:hidden; }
+.mixtape-grid img, .host-figure img { width:100%; display:block; background:#000; }
+.mixtape-grid figcaption, .host-figure figcaption { padding:10px 12px; font-weight:800; }
+.host-wrap { display:grid; gap:12px; }
+@media (min-width:900px){ .host-wrap{grid-template-columns:340px 1fr; align-items:center;} .hero-main img{max-height:72svh;} }
+
 </style>
 </head>
 <body>
@@ -413,10 +442,15 @@ body.playing .deck-reel { animation-duration: 1.1s; }
       <a href="#show">Show</a>
       <a href="#ways">Vote</a>
       <a href="#services">Services</a>
+      <a href="#mixtape">Mixtape</a>
       <a href="#merch" id="merch-link">Merch</a>
     </nav>
   </header>
 
+
+  <section class="hero-main" aria-label="Gas or Trash TrunkBang Sessions">
+    <img data-brand="hero" alt="Gas or Trash, TrunkBang Sessions. Jovaun in the studio holding the GAS notebook, gas cans and trash can beside him.">
+  </section>
 
   <section class="radio" id="radio" aria-label="TrunkBang Sessions Radio">
     <p class="radio-kicker">🔴 TRUNKBANG SESSIONS RADIO</p>
@@ -583,8 +617,8 @@ body.playing .deck-reel { animation-duration: 1.1s; }
   </section>
 
   <figure class="cert">
-    <img src="assets/brand/certificate.jpg" alt="Gas or Trash Certificate of Authenticity signed by Jovaun">
-    <figcaption>Official Gas or Trash Certificate of Authenticity</figcaption>
+    <img data-brand="certificate" loading="lazy" alt="Trunk Bang Certificate of Authentication example, officially voted GAS on Gas or Trash, signed by Jovaun Rell Jemison">
+    <figcaption>Official certificate — every participant gets one, signed by Jovaun</figcaption>
   </figure>
 
   <section class="section" id="services">
@@ -624,6 +658,35 @@ body.playing .deck-reel { animation-duration: 1.1s; }
     </div>
   </section>
 
+  <section class="section" id="mixtape">
+    <h2>FROM BUMP 2 BANG</h2>
+    <p>Gas or Trash: From Bump 2 Bang — Trunk Rattlers Edition Vol 1. The mixtape CD, coming soon.</p>
+    <div class="mixtape-grid">
+      <figure>
+        <img data-brand="mixtape-cover" loading="lazy" alt="From Bump 2 Bang mixtape cover: Jovaun center with Milleni, ELI5EVER, GMD Cash, J-Nyce, MKT, J Cutta, S.L. Perion, Lay Luscious, Blu Sauc3, LordSoulja and YRM Asavv">
+        <figcaption>The cover — all 11 artists</figcaption>
+      </figure>
+      <figure>
+        <img data-brand="mixtape-poster" loading="lazy" alt="Gas or Trash From Bump 2 Bang poster: Jovaun dunking with Lay Luscious, J Cutta and Blu Sauc3, featured artists listed, coming soon">
+        <figcaption>Coming soon</figcaption>
+      </figure>
+    </div>
+    <p>Featuring LordSoulja, Blu Sauc3, GMD Cash, Lay Luscious, S.L. Perion, J Cutta, ELI5EVER, J-Nyce, MKT, Milleni and YRM Asavv.</p>
+  </section>
+
+  <section class="section" id="host">
+    <h2>THE HOST</h2>
+    <div class="host-wrap">
+      <figure class="host-figure">
+        <img data-brand="host-solo" loading="lazy" alt="Jovaun Rell Jemison aka DJ Gang An Nem, Gas or Trash From Bump 2 Bang">
+      </figure>
+      <div>
+        <p><strong>Jovaun Rell Jemison aka DJ Gang An Nem</strong> — host of Gas or Trash on TrunkBang Sessions. Your music. Our verdict.</p>
+        <p>Submit free, get rated on the show, and every participant gets the signed certificate.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="merch">
     <h2>Merch</h2>
     <img data-merch="header" alt="Gas or Trash TrunkBang Sessions store header" style="width:100%;border-radius:16px;display:block;margin:0 0 12px">
@@ -634,6 +697,7 @@ body.playing .deck-reel { animation-duration: 1.1s; }
       <img data-merch="cap-flame" alt="Gas or Trash Flame Cap with flaming gas can and trash can">
       <img data-merch="cap-patch" alt="Gas or Trash patch cap">
       <img data-merch="cap-holiday" alt="Gas or Trash cap, holiday edition">
+      <img data-brand="kid-store" loading="lazy" alt="Gas or Trash tee and cap in the store">
     </div>
     <div class="merch-grid">
       <article class="merch-card">
@@ -1612,5 +1676,7 @@ if ('serviceWorker' in navigator) {
 </script>
   <script src="assets/merch/merch-images.js"></script>
   <script>document.querySelectorAll("[data-merch]").forEach(function(el){var src=window.MERCH_IMAGES&&window.MERCH_IMAGES[el.getAttribute("data-merch")];if(src)el.src=src;});</script>
+  <script src="assets/brand-design/brand-images.js"></script>
+  <script>document.querySelectorAll("[data-brand]").forEach(function(el){var src=window.BRAND_IMAGES&&window.BRAND_IMAGES[el.getAttribute("data-brand")];if(src)el.src=src;});</script>
 </body>
 </html>
