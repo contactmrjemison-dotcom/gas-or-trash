@@ -710,20 +710,20 @@ body { background:#050505; }
         <img src="assets/brand/merch/hat-flame-gas.jpg" alt="Gas or Trash Flame Cap, black dad hat with a flaming gas can and trash can">
         <h3>Gas or Trash Flame Cap</h3>
         <p class="price">$30</p>
-        <a href="https://trunkbang-sessions-shop.fourthwall.com/products/gas-or-trash-flame-cap" target="_blank" rel="noopener">Shop Now</a>
+        <a href="https://trunkbang-shop.fourthwall.com/" target="_blank" rel="noopener">Shop Now</a>
       </article>
       <article class="merch-card">
         <img src="assets/brand/merch/hat-red-gas.jpg" alt="Gas or Trash Classic Cap, black dad hat with a red gas can and silver trash can">
         <h3>Gas or Trash Classic Cap</h3>
         <p class="price">$30</p>
-        <a href="https://trunkbang-sessions-shop.fourthwall.com/products/gas-or-trash-classic-cap" target="_blank" rel="noopener">Shop Now</a>
+        <a href="https://trunkbang-shop.fourthwall.com/" target="_blank" rel="noopener">Shop Now</a>
       </article>
       <img src="assets/brand/merch/hat-patch.png" alt="Gas or Trash hat patch">
       <img src="assets/brand/merch/back-print-hoodie.webp" alt="Hoodie back print">
       <img src="assets/brand/merch/front-chest-logo.png" alt="Chest logo">
       <img src="assets/brand/merch/certified-gas-seal.webp" alt="Certified Gas seal">
     </div>
-    <p><a class="btn" id="merch-shop" href="https://trunkbang-sessions-shop.fourthwall.com" target="_blank" rel="noopener">Shop TrunkBang</a></p>
+    <p><a class="btn" id="merch-shop" href="https://trunkbang-shop.fourthwall.com/" target="_blank" rel="noopener">Shop TrunkBang</a></p>
     <img data-merch="footer-flatlay" loading="lazy" alt="Gas or Trash TrunkBang Sessions merch lineup: hoodie, tees, varsity jacket, cap and sweatpants" style="width:100%;border-radius:16px;display:block;margin:12px 0 0">
     <footer class="merch-foot">
       <strong>GAS OR TRASH · TRUNKBANG SESSIONS</strong><br>
@@ -742,7 +742,7 @@ body { background:#050505; }
 
   <footer class="foot">
     <img src="assets/brand/trunkbang-diamond-logo.jpg" alt="">
-    <span>TrunkBang Sessions · Gas or Trash · Jovaun Rell Jemison · <a href="owner.html">Owner</a></span>
+    <span>TrunkBang Sessions · Gas or Trash · Jovaun Rell Jemison · <a href="owner.html">Owner</a> · <a href="dashboard.html">Dashboard</a> · <span id="visitor-count">👀 … visitors</span></span>
   </footer>
   <p class="toast" id="toast" hidden role="status"></p>
 
@@ -1703,5 +1703,9 @@ if ('serviceWorker' in navigator) {
   <script>document.querySelectorAll("[data-merch]").forEach(function(el){var src=window.MERCH_IMAGES&&window.MERCH_IMAGES[el.getAttribute("data-merch")];if(src)el.src=src;});</script>
   <script src="assets/brand-design/brand-images.js"></script>
   <script>document.querySelectorAll("[data-brand]").forEach(function(el){var src=window.BRAND_IMAGES&&window.BRAND_IMAGES[el.getAttribute("data-brand")];if(src)el.src=src;});</script>
+<script>
+(function(){try{if(sessionStorage.getItem("got-visit-counted")){fetch("https://abacus.jasoncameron.dev/get/got-visitors/count").then(r=>r.json()).then(d=>{var e=document.getElementById("visitor-count");if(e)e.textContent="👀 "+Number(d.value||0).toLocaleString()+" visitors"}).catch(()=>{});return}sessionStorage.setItem("got-visit-counted","1")}catch(e){}
+fetch("https://abacus.jasoncameron.dev/hit/got-visitors/count").then(r=>r.json()).then(d=>{var e=document.getElementById("visitor-count");if(e)e.textContent="👀 "+Number(d.value||0).toLocaleString()+" visitors"}).catch(()=>{});})();
+</script>
 </body>
 </html>

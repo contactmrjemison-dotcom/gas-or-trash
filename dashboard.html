@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gas or Trash Dashboard</title>
+<style>body{background:#070406;color:#f6e8c3;font-family:Trebuchet MS,sans-serif;margin:0;padding:24px}h1{color:#ff4d00}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:#1a0d12;border:1px solid #ff4d00;border-radius:16px;padding:18px}.num{font-size:2.2rem;font-weight:900}a{color:#f5c525}</style></head>
+<body><h1>🔥 GAS OR TRASH DASHBOARD</h1><p>Owner counts — free Abacus counters, live. Money is tracked in the ledger sheet, never guessed here.</p>
+<div class="grid" id="grid"></div>
+<h2>Money + votes ledger</h2>
+<p>💰 Merch money: Fourthwall pays out to the shop owner account — check <a href="https://trunkbang-shop.fourthwall.com/" target="_blank" rel="noopener">trunkbang-shop.fourthwall.com</a> dashboard / payouts. Log every payout, Mega Vote ($1.99 Cash App $Trunkbang, manual verification), and expense in the money ledger Google Sheet (date, source, artist, amount, status). Vote totals per artist live in the master sheet; live GAS/TRASH tallies are the Abacus counters on each song.</p>
+<p><a href="index.html">← Back to Gas or Trash</a></p>
+<script>
+var counters=[["👀 Visitors","got-visitors"],["🛍️ Merch clicks","got-merch-clicks"],["💬 Comments","got-comments"],["⭐ Mega Vote claims pending","got-mega-pending"]];
+var grid=document.getElementById("grid");
+counters.forEach(function(c){var d=document.createElement("div");d.className="card";d.innerHTML="<div>"+c[0]+"</div><div class='num'>…</div>";grid.appendChild(d);
+fetch("https://abacus.jasoncameron.dev/get/"+c[1]+"/count").then(r=>r.json()).then(j=>{d.querySelector(".num").textContent=Number(j.value||0).toLocaleString()}).catch(()=>{d.querySelector(".num").textContent="—"});});
+</script></body></html>
