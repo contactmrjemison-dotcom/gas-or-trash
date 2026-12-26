@@ -25,7 +25,7 @@ button,input,textarea,select{font-family:'Anton','Barlow Condensed',sans-serif;l
 section{padding:22px 14px;max-width:1180px;margin:auto}h2,h3{font-family:'Luckiest Guy','Anton',sans-serif;font-size:clamp(30px,6.5vw,58px);margin:8px 0;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:3px 3px 0 #c00,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,0 6px 14px #000}h3{font-size:clamp(20px,4vw,30px)}
 .now{text-align:center;background:linear-gradient(#2a0000,#000);border-top:4px solid #e00;border-bottom:4px solid #e00}
 .decks{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.decks{grid-template-columns:1fr 1fr;gap:8px}}
-.deck{background:#151515;border:3px solid #444;border-radius:18px;padding:12px;text-align:center}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pad{background:linear-gradient(145deg,#3a0000,#111);color:#fff;border:3px solid #e00;border-radius:14px;padding:16px 4px;font-size:clamp(12px,2.6vw,18px);min-height:84px;box-shadow:0 0 16px #f004}.pad.playing{background:linear-gradient(#00e65a,#007a2e);transform:scale(1.07);box-shadow:0 0 34px #00ff55}.deck{background:#151515;border:3px solid #444;border-radius:18px;padding:12px;text-align:center}
 .record{width:min(38vw,240px);aspect-ratio:1;margin:auto;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#222 4px 6px);border:6px solid #000;box-shadow:0 0 28px #f00a;display:grid;place-items:center;touch-action:none;user-select:none}
 .record .label{font-family:'Luckiest Guy','Anton',sans-serif;width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#e00 9% 65%,#600);display:grid;place-items:center;font-size:12px;padding:8px}
 .spin{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
@@ -59,7 +59,7 @@ img.full{width:100%;border-radius:14px}
 <button id="bigPlay" style="display:block;width:min(92vw,560px);margin:14px auto;padding:26px 10px;font-size:clamp(30px,8vw,48px);background:linear-gradient(#00e65a,#007a2e);color:#fff;border:5px solid #fff;border-radius:80px;box-shadow:0 0 40px #00ff55">▶ TAP PLAY 🔊</button>
 <p id="playStatus" class="small" style="font-size:17px;color:#ffcf00">Tap the green button — drop + TrevoLand plays. Turn phone volume up.</p>
 <div class="decks">
-<div class="deck" id="deckA"><h3>DECK A</h3><div class="record" data-deck="A"><div class="label">GAS<br>OR<br>TRASH</div></div>
+<div class="deck" id="deckA"><h3>🎧 TURNTABLE</h3><div class="record" data-deck="A"><div class="label">GAS<br>OR<br>TRASH</div></div>
 <div class="ctl"><button data-act="play" data-d="A">▶ PLAY</button><button data-act="cue" data-d="A">CUE</button><button data-act="screw" data-d="A">CHOP &amp; SCREW</button><button data-act="echo" data-d="A">ECHO</button></div>
 <label>SPEED <span id="spA">1.00x</span></label><input type="range" min="50" max="150" value="100" data-speed="A">
 <label>BASS</label><input type="range" min="-15" max="15" value="0" data-eq="A:low">
@@ -67,16 +67,8 @@ img.full{width:100%;border-radius:14px}
 <label>HIGHS</label><input type="range" min="-15" max="15" value="0" data-eq="A:high">
 <p class="small">Drag record to scratch</p></div>
 
-<div class="deck" id="deckB"><h3>DECK B</h3><div class="record" data-deck="B"><div class="label">DJ GANG<br>AN NEM</div></div>
-<div class="ctl"><button data-act="play" data-d="B">▶ PLAY</button><button data-act="cue" data-d="B">CUE</button><button data-act="screw" data-d="B">CHOP &amp; SCREW</button><button data-act="echo" data-d="B">ECHO</button></div>
-<label>SPEED <span id="spB">1.00x</span></label><input type="range" min="50" max="150" value="100" data-speed="B">
-<label>BASS</label><input type="range" min="-15" max="15" value="0" data-eq="B:low">
-<label>MIDS</label><input type="range" min="-15" max="15" value="0" data-eq="B:mid">
-<label>HIGHS</label><input type="range" min="-15" max="15" value="0" data-eq="B:high">
-<p class="small">Drag record to scratch</p></div>
+<div class="deck" id="padDeck"><h3>🔊 SOUND PAD</h3><div class="pads" id="pads"></div><p class="small">Tap a pad — your real DJ drops + SFX over the song. Beat never ducks.</p></div>
 </div>
-<label style="font-size:16px">◀ DECK A &nbsp; CROSSFADER — CHOP IT &nbsp; DECK B ▶</label>
-<input id="cross" type="range" min="0" max="100" value="0">
 <div class="ctl">
 <button id="nextSong">⏭ NEXT SONG</button>
 <button id="recBtn">● RECORD MY MIX — $1.99 TO SAVE</button>
@@ -94,7 +86,7 @@ img.full{width:100%;border-radius:14px}
 <section><h2>🔥 Bump 2 Bang — The 11</h2><img class="full" data-media="assets/bump2bang-cover.jpg" alt="Gas or Trash From Bump 2 Bang cover">
 <img data-media="assets/from-bump-2-bang.png" alt="From Bump 2 Bang" style="width:min(88vw,520px);display:block;margin:10px auto"><div class="rail" id="rail11"></div></section>
 
-<section><h2>🎤 All Artists — 40+</h2><p class="small">Tap LOAD: MP3 songs load both decks. YouTube songs play in the player above. Vote on every one.</p>
+<section><h2>🎤 All Artists — 40+</h2><p class="small">Tap LOAD: MP3 songs load the turntable. YouTube songs play in the player above. Vote on every one.</p>
 <div class="grid" id="inventory"></div></section>
 
 
@@ -116,6 +108,23 @@ img.full{width:100%;border-radius:14px}
 <h2>🔴 GO LIVE — MASTER ONLY</h2>
 <p class="small">Share this site/decks + camera PiP OR voice-only DJ host to Facebook / Instagram / YouTube / TikTok through Restream destinations. FB/IG/YT/TikTok don't take direct browser ingest — Restream bridges it. StreamYard trial is the alternative.</p>
 <canvas id="liveCanvas" width="1280" height="720" style="width:100%;background:#000;border-radius:14px"></canvas>
+<div class="ctl" id="bannerCtl">
+<button data-banner="🔥 GAS OR TRASH LIVE 🔥">BANNER: LIVE</button><button data-banner="⛽ IS IT GAS OR TRASH? VOTE NOW!">BANNER: VOTE</button>
+<button data-banner="🎤 FREE SUBMISSIONS — trunkbangsessions@gmail.com">BANNER: SUBMIT</button><button id="bannerOff">BANNER OFF</button>
+<button id="voteBarBtn">VOTE BAR ON/OFF</button><button id="lowerBtn">LOWER THIRD</button></div>
+<input id="bannerText" placeholder="Type your own banner text…" style="width:100%;padding:13px;border-radius:10px;margin:6px 0">
+<div class="ctl"><button id="bannerShow">📢 POP BANNER</button>
+<label class="small">POPUP IMAGE/VIDEO <input type="file" id="popupFile" accept="image/*,video/*"></label>
+<button id="popupOff">POPUP OFF</button></div>
+<input id="popupUrl" placeholder="…or paste image/video URL to pop on screen" style="width:100%;padding:13px;border-radius:10px;margin:6px 0">
+<div class="ctl"><button id="popupShow">🖼 POP IT ON SCREEN</button></div>
+<h3>🎙 VOCAL EFFECTS — TALK LIVE</h3>
+<div class="ctl" id="vocalCtl">
+<button data-vocal="off">OFF / NATURAL</button><button data-vocal="deep">📢 DEEP ANNOUNCER</button>
+<button data-vocal="demon">👹 DEMON</button><button data-vocal="gangster">🔫 GANGSTER</button>
+<button data-vocal="sexy">💋 SEXY-LOW</button><button data-vocal="echo">🔊 ECHO/REVERB</button>
+<button data-vocal="radio">📻 RADIO DJ</button><button id="podcastBtn">🎧 DJ PODCAST MODE</button></div>
+<p class="small">Vocal FX = live pitch/formant approx + EQ/echo (browser limit, not your exact drop voice). Podcast mode: camera off, mic over song, ducking + pads, cast live.</p>
 <input id="whipUrl" placeholder="Paste Restream WHIP Stream URL (saved on this device only)" style="width:100%;padding:13px;border-radius:10px;margin:8px 0">
 <div class="ctl">
 <button id="camBtn">📷 CAMERA PiP</button><button id="screenBtn">🖥 SHARE SCREEN</button>
@@ -141,7 +150,6 @@ img.full{width:100%;border-radius:14px}
 </section>
 
 <audio id="audioA" data-media="songs/trevoland-demon-talk.mp3" preload="auto" crossorigin="anonymous"></audio>
-<audio id="audioB" data-media="songs/trevoland-demon-talk.mp3" preload="metadata" crossorigin="anonymous"></audio>
 <audio id="intro" data-media="assets/intro-short.mp3" preload="auto"></audio>
 <audio id="dropGas" data-media="assets/drop-gas.mp3" preload="auto"></audio>
 <audio id="dropTrash" data-media="assets/drop-trash.mp3" preload="auto"></audio>
@@ -179,7 +187,7 @@ async function setMedia(el,path){el.src=await mediaURL(path);return el}
 let AC,nodes={},recDest,recorder,chunks=[],unlockedAudio=false;
 function clickSfx(f=180){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.12);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.13)}catch(e){}}
 function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();recDest=AC.createMediaStreamDestination();
- ['A','B'].forEach(d=>{const el=$('#audio'+d),src=AC.createMediaElementSource(el);
+ ['A'].forEach(d=>{const el=$('#audio'+d),src=AC.createMediaElementSource(el);
   const low=AC.createBiquadFilter();low.type='lowshelf';low.frequency.value=200;
   const mid=AC.createBiquadFilter();mid.type='peaking';mid.frequency.value=1000;
   const high=AC.createBiquadFilter();high.type='highshelf';high.frequency.value=4000;
@@ -188,11 +196,9 @@ function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudio
   src.connect(low).connect(mid).connect(high).connect(gain);gain.connect(AC.destination);gain.connect(recDest);
   high.connect(delay);delay.connect(fb).connect(delay);delay.connect(wet).connect(gain);
   nodes[d]={el,low,mid,high,gain,wet};});
- setCross();}
-function setCross(){if(!AC)return;const v=$('#cross').value/100;nodes.A.gain.gain.value=Math.cos(v*Math.PI/2);nodes.B.gain.gain.value=Math.sin(v*Math.PI/2)}
-$('#cross').oninput=e=>{if(AC)setCross();clickSfx(120+e.target.value)};
+}
 document.addEventListener('click',e=>{if(e.target.closest('button,a,input')){clickSfx();e.target.classList&&e.target.animate&&e.target.animate([{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:220})}});
-function syncSpin(){['A','B'].forEach(d=>{const r=document.querySelector(`[data-deck="${d}"]`);r.classList.toggle('spin',!$('#audio'+d).paused);
+function syncSpin(){['A'].forEach(d=>{const r=document.querySelector(`[data-deck="${d}"]`);r.classList.toggle('spin',!$('#audio'+d).paused);
  document.querySelector(`[data-act="play"][data-d="${d}"]`).textContent=$('#audio'+d).paused?'▶ PLAY':'⏸ PAUSE'})}
 $$('[data-act]').forEach(b=>b.onclick=()=>{const d=b.dataset.d,el=$('#audio'+d);
  if(b.dataset.act==='play'){el.paused?el.play():el.pause()}
@@ -208,7 +214,7 @@ $$('.record').forEach(rec=>{let down=false,lastX=0;rec.addEventListener('pointer
  rec.addEventListener('pointerup',()=>down=false)});
 function loadSong(i,play=true){cur=(i+SONGS.length)%SONGS.length;const s=SONGS[cur];currentKey=s.artist+'|'+s.song;
  $('#nowTitle').textContent=s.artist+' — '+s.song;$('#yt').style.display='none';
- mediaURL(s.src).then(u=>{['A','B'].forEach(d=>{const el=$('#audio'+d);el.src=u;el.load()});if(play)$('#audioA').play().catch(()=>{})});
+ mediaURL(s.src).then(u=>{['A'].forEach(d=>{const el=$('#audio'+d);el.src=u;el.load()});if(play)$('#audioA').play().catch(()=>{})});
  setTimeout(syncSpin,400);showCounts()}
 $('#nextSong').onclick=()=>loadSong(cur+1);
 function showCounts(){const v=votes[currentKey]||{gas:0,trash:0};$('#counts').textContent=`⛽ GAS ${v.gas}  ·  🗑 TRASH ${v.trash}`}
@@ -245,6 +251,12 @@ $$('[data-inv]').forEach(b=>b.onclick=()=>{const a=INV[+b.dataset.inv];currentKe
  if(si>=0)loadSong(si);else if(a.yt){const yt=$('#yt');yt.src='https://www.youtube.com/embed/'+a.yt+'?autoplay=1';yt.style.display='block'}
  else alert('Audio link pending for '+a.artist+' — vote still counts here.');
  window.scrollTo({top:$('#hero').offsetHeight,behavior:'smooth'})});
+const PADS=[["LOCKED IN","pad01"],["GAS MAN 🔥","pad02"],["SPEAKERS SHAKING","pad03"],["DEMON NO MERCY","pad04"],["UNDISPUTED CHAMPS","pad05"],["AIN'T BANGING","pad06"],["AIR HORN 📣","pad07"],["SIREN 🚨","pad08"],["EXPLOSION 💥","pad09"],["SUB DROP","pad10"],["TRASH CLANG 🗑","pad11"],["CASH 💰","pad12"],["LASER ⚡","pad13"],["VINYL BRAKE","pad14"],["RISER","pad15"],["GAS SHAKE ⛽","pad16"]];
+$('#pads').innerHTML=PADS.map((p,i)=>`<button class="pad" data-pad="${i}">${p[0]}</button>`).join('');
+$$('[data-pad]').forEach(b=>b.onclick=async()=>{const p=PADS[+b.dataset.pad];b.classList.add('playing');burst('#ffcf00');
+ try{const u=await mediaURL('assets/pads/'+p[1]+'.mp3');const a=new Audio(u);a.volume=1;
+  if(AC){try{const src=AC.createMediaElementSource(a);src.connect(AC.destination);src.connect(recDest)}catch(e){}}
+  a.onended=()=>b.classList.remove('playing');await a.play()}catch(e){b.classList.remove('playing');$('#playStatus').textContent='⚠️ Pad failed: '+e.message}});
 /* smoke + flames */
 const cv=$('#smoke'),ctx=cv.getContext('2d');let parts=[];
 function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}size();addEventListener('resize',size);
@@ -270,7 +282,7 @@ $('#subForm').onsubmit=async e=>{e.preventDefault();clickSfx(300);
  catch(_){location.href='mailto:trunkbangsessions@gmail.com?subject='+encodeURIComponent('GAS OR TRASH SUBMISSION: '+q.artist+' — '+q.song)
   +'&body='+encodeURIComponent(JSON.stringify(q,null,2)+'\nAttach MP3 + 15-sec shout-out here.');
   $('#subStatus').textContent='📧 Email app opened — attach MP3 + shout-out and hit send. Queue saved here.'}};
-let live={cam:null,screen:null,mic:null,pc:null,voiceOnly:false,duck:false,green:false,micOn:true};
+let live={cam:null,screen:null,mic:null,pc:null,voiceOnly:false,duck:false,green:false,micOn:true,banner:'',voteBar:true,lower:true,popup:null,popupVid:null,vocal:'off',micSrc:null,micDest:null};
 $('#masterLiveBtn').onclick=()=>{if(pinOK()){$('#livePanel').style.display='block';$('#liveTeaser').style.display='none';
  $('#whipUrl').value=localStorage.getItem('gotWhip')||'';drawLive()}else alert('Master only 👑')};
 function drawLive(){const c=$('#liveCanvas'),x=c.getContext('2d');const hero=document.querySelector('video.base'),cam=$('#camVid');
@@ -282,10 +294,14 @@ function drawLive(){const c=$('#liveCanvas'),x=c.getContext('2d');const hero=doc
    else x.drawImage(cam,900,460,w,h);x.strokeStyle='#f00';x.lineWidth=6;x.strokeRect(900,460,w,h)}
   x.fillStyle='#fff';x.font='44px Anton, sans-serif';x.fillText($('#nowTitle').textContent,40,680);
   x.fillStyle='#f00';x.font='36px "Luckiest Guy", Anton, sans-serif';x.fillText('GAS OR TRASH LIVE',40,60);
+  if(live.popup){try{x.drawImage(live.popup,340,90,600,420)}catch(e){}}
+  if(live.banner){x.fillStyle='#c00';x.fillRect(0,0,1280,84);x.fillStyle='#fff';x.font='44px Anton, sans-serif';x.textAlign='center';x.fillText(live.banner,640,58);x.textAlign='left'}
+  if(live.voteBar){const v=votes[currentKey]||{gas:0,trash:0};x.fillStyle='#00a83a';x.fillRect(40,600,300,52);x.fillStyle='#c00';x.fillRect(940,600,300,52);x.fillStyle='#fff';x.font='34px Anton, sans-serif';x.fillText('⛽ GAS '+v.gas,60,638);x.fillText('🗑 TRASH '+v.trash,960,638)}
+  if(live.lower){x.fillStyle='rgba(0,0,0,.72)';x.fillRect(0,640,1280,80)}
   requestAnimationFrame(f)})()}
 async function getCam(screen){initAudio();const s=screen?await navigator.mediaDevices.getDisplayMedia({video:true,audio:true})
  :await navigator.mediaDevices.getUserMedia({video:true,audio:true});
- $('#camVid').srcObject=s;live[screen?'screen':'cam']=s;live.mic=s.getAudioTracks()[0];
+ $('#camVid').srcObject=s;live[screen?'screen':'cam']=s;live.mic=s.getAudioTracks()[0];try{vocalChain(s)}catch(e){}
  $('#liveStatus').textContent=(screen?'Screen':'Camera')+' ready. Mic '+(live.mic?'on':'none')+'.'}
 $('#camBtn').onclick=()=>getCam(false).catch(e=>alert('Camera blocked: '+e.message));
 $('#screenBtn').onclick=()=>getCam(true).catch(e=>alert('Screen share blocked: '+e.message));
@@ -294,13 +310,43 @@ $('#voiceOnlyBtn').onclick=e=>{live.voiceOnly=!live.voiceOnly;e.target.classList
  $('#liveStatus').textContent=live.voiceOnly?'Voice-only radio host — no camera PiP':'Camera PiP on'};
 $('#duckBtn').onclick=e=>{live.duck=!live.duck;e.target.classList.toggle('on',live.duck);
  if(nodes.A)nodes.A.gain.gain.value=live.duck?.35:1;$('#liveStatus').textContent='Mic ducking '+(live.duck?'ON — decks drop under your voice':'OFF')};
-$('#greenBtn').onclick=e=>{live.green=!live.green;e.target.classList.toggle('on',live.green)};
+$('#greenBtn').onclick=e=>{live.green=!live.green;e.target.classList.toggle('on',live.green);$('#liveStatus').textContent=live.green?'Background cutout ON (chroma screen-blend approx — best with green screen / dark bg; true AI cutout needs backend)':'Background cutout OFF'};
+$$('[data-banner]').forEach(b=>b.onclick=()=>{live.banner=b.dataset.banner;$('#liveStatus').textContent='Banner popped: '+live.banner});
+$('#bannerOff').onclick=()=>live.banner='';
+$('#bannerShow').onclick=()=>{live.banner=$('#bannerText').value.trim()||'🔥 GAS OR TRASH LIVE 🔥'};
+$('#voteBarBtn').onclick=e=>{live.voteBar=!live.voteBar;e.target.classList.toggle('on',live.voteBar)};
+$('#lowerBtn').onclick=e=>{live.lower=!live.lower;e.target.classList.toggle('on',live.lower)};
+$('#popupOff').onclick=()=>{live.popup=null;if(live.popupVid)live.popupVid.pause()};
+$('#popupFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);
+ if(f.type.startsWith('video')){const v=document.createElement('video');v.src=u;v.loop=true;v.muted=false;v.play();live.popup=v;live.popupVid=v}
+ else{const im=new Image();im.src=u;live.popup=im}$('#liveStatus').textContent='Popup on stream screen 🖼'};
+$('#popupShow').onclick=()=>{const u=$('#popupUrl').value.trim();if(!u)return;
+ if(/\.(mp4|webm)/i.test(u)){const v=document.createElement('video');v.crossOrigin='anonymous';v.src=u;v.loop=true;v.play();live.popup=v;live.popupVid=v}
+ else{const im=new Image();im.crossOrigin='anonymous';im.src=u;live.popup=im}};
+function vocalChain(stream){initAudio();if(live.micSrc)try{live.micSrc.disconnect()}catch(e){}
+ const src=AC.createMediaStreamSource(stream);live.micSrc=src;live.micDest=AC.createMediaStreamDestination();
+ const low=AC.createBiquadFilter();low.type='lowshelf';low.frequency.value=180;
+ const mid=AC.createBiquadFilter();mid.type='peaking';mid.frequency.value=900;
+ const comp=AC.createDynamicsCompressor();const g=AC.createGain();g.gain.value=1.4;
+ const delay=AC.createDelay(1);delay.delayTime.value=.22;const fb=AC.createGain();fb.gain.value=.3;const wet=AC.createGain();wet.gain.value=0;
+ src.connect(low).connect(mid).connect(comp).connect(g);g.connect(AC.destination);g.connect(recDest);g.connect(live.micDest);
+ g.connect(delay);delay.connect(fb).connect(delay);delay.connect(wet).connect(AC.destination);wet.connect(recDest);
+ live.vocalNodes={low,mid,wet,g};applyVocal()}
+function applyVocal(){if(!live.vocalNodes)return;const n=live.vocalNodes,v=live.vocal;
+ n.low.gain.value=(v==='deep'||v==='demon')?14:v==='gangster'?10:v==='sexy'?6:0;
+ n.mid.gain.value=v==='radio'?8:v==='demon'?-4:0;n.wet.gain.value=(v==='echo'||v==='demon')?.5:0;
+ $('#liveStatus').textContent='Vocal effect: '+v.toUpperCase()+' (pitch/formant approx via EQ/echo — talk close to mic)'}
+$$('[data-vocal]').forEach(b=>b.onclick=()=>{live.vocal=b.dataset.vocal;$$('[data-vocal]').forEach(x=>x.classList.toggle('on',x===b));applyVocal()});
+$('#podcastBtn').onclick=async e=>{live.voiceOnly=true;live.duck=true;e.target.classList.add('on');
+ if(!live.mic){try{await getCam(false)}catch(err){alert('Mic blocked: '+err.message);return}}
+ if(nodes.A)nodes.A.gain.gain.value=.35;
+ $('#liveStatus').textContent='🎧 DJ PODCAST MODE — camera off, talk over song (ducking), hit pads, GO LIVE to cast.'};
 $('#goLiveBtn').onclick=async()=>{initAudio();await AC.resume();const url=$('#whipUrl').value.trim();
  if(!url)return alert('Paste Restream WHIP URL first (Restream → New Stream → RTMP/Encoder → WHIP).');
  localStorage.setItem('gotWhip',url);
  const stream=$('#liveCanvas').captureStream(30);
  recDest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
- if(live.mic)stream.addTrack(live.mic);
+ if(live.micDest)live.micDest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));else if(live.mic)stream.addTrack(live.mic);
  const pc=new RTCPeerConnection();live.pc=pc;stream.getTracks().forEach(t=>pc.addTrack(t,stream));
  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
  $('#liveStatus').textContent='Connecting to Restream…';
@@ -328,7 +374,7 @@ $('#bigPlay').onclick=async()=>{
  }catch(err){a.volume=1;st.textContent='⚠️ Audio blocked: '+err.message+' — tap again, volume up, silent switch off.'}
  syncSpin();
 };
-['audioA','audioB','intro'].forEach(id=>{const el=document.getElementById(id);
+['audioA','intro'].forEach(id=>{const el=document.getElementById(id);
  el.addEventListener('error',()=>{$('#playStatus').textContent='⚠️ Audio file failed to load: '+el.src},true)});
 
 $$('[data-media]').forEach(el=>{if(el.tagName==='IMG'||el.tagName==='VIDEO')setMedia(el,el.dataset.media).then(()=>{if(el.tagName==='VIDEO')el.play().catch(()=>{})}).catch(()=>{})});
