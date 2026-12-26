@@ -42,10 +42,10 @@ section{padding:22px 14px;max-width:1180px;margin:auto}h2{font-size:clamp(28px,6
 #yt{width:100%;aspect-ratio:16/9;border:0;display:none;border-radius:14px}
 img.full{width:100%;border-radius:14px}
 </style></head><body>
-<div id="boom"><h1>💥 GAS OR TRASH 💥<br><small style="font-size:.35em">TAP ANYWHERE — SOUND ON</small></h1></div>
+<div id="boom"><h1>💥 GAS OR TRASH 💥<br><small style="font-size:.35em">TAP PLAY BELOW 🔊</small></h1></div>
 
 <header class="hero" id="hero">
-<video class="base" data-b64src="assets/hero-loop.mp4" autoplay muted loop playsinline style="width:100%;display:block" aria-label="Jovaun giant above Gas or Trash, hands slamming GAS and TRASH buttons"></video>
+<video class="base" src="assets/hero-loop.mp4" poster="assets/hero-exact.jpg" autoplay muted loop playsinline style="width:100%;display:block" aria-label="Jovaun giant above Gas or Trash, hands slamming GAS and TRASH buttons"></video>
 <canvas id="smoke"></canvas><div class="glow" id="glowG"></div><div class="glow" id="glowT"></div>
 <button class="votezone" id="vzGas" aria-label="Vote GAS"></button>
 <button class="votezone" id="vzTrash" aria-label="Vote TRASH"></button>
@@ -53,7 +53,8 @@ img.full{width:100%;border-radius:14px}
 
 <section class="now">
 <h2 id="nowTitle">TrevoLand — Demon Talk Freestyle</h2>
-<p class="small">Newest song loaded on BOTH decks. Tap anywhere once for sound — browsers block autoplay, no enter gate.</p>
+<button id="bigPlay" style="display:block;width:min(92vw,560px);margin:14px auto;padding:26px 10px;font-size:clamp(30px,8vw,48px);background:linear-gradient(#00e65a,#007a2e);color:#fff;border:5px solid #fff;border-radius:80px;box-shadow:0 0 40px #00ff55">▶ TAP PLAY 🔊</button>
+<p id="playStatus" class="small" style="font-size:17px;color:#ffcf00">Tap the green button — drop + TrevoLand plays. Turn phone volume up.</p>
 <div class="decks">
 <div class="deck" id="deckA"><h3>DECK A</h3><div class="record" data-deck="A"><div class="label">GAS<br>OR<br>TRASH</div></div>
 <div class="ctl"><button data-act="play" data-d="A">▶ PLAY</button><button data-act="cue" data-d="A">CUE</button><button data-act="screw" data-d="A">CHOP &amp; SCREW</button><button data-act="echo" data-d="A">ECHO</button></div>
@@ -87,7 +88,7 @@ img.full{width:100%;border-radius:14px}
 <div class="ctl"><button id="shareVote">SHARE MY VOTE</button><button id="resetVotes">ADMIN RESET</button></div>
 </section>
 
-<section><h2>🔥 Bump 2 Bang — The 11</h2><img class="full" data-b64src="assets/bump2bang-cover.jpg" alt="Gas or Trash From Bump 2 Bang cover">
+<section><h2>🔥 Bump 2 Bang — The 11</h2><img class="full" src="assets/bump2bang-cover.jpg" alt="Gas or Trash From Bump 2 Bang cover">
 <div class="rail" id="rail11"></div></section>
 
 <section><h2>🎤 All Artists — 40+</h2><p class="small">Tap LOAD: MP3 songs load both decks. YouTube songs play in the player above. Vote on every one.</p>
@@ -131,16 +132,16 @@ img.full{width:100%;border-radius:14px}
 <div>RECORD YOUR MIX<div class="price">$1.99</div><p class="small">Save/download your deck mix.</p></div>
 </div>
 <p class="small">Pay Cash App <a href="https://cash.app/$Trunkbang">$Trunkbang</a>, then claim: <a href="mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20payment%20claim">trunkbangsessions@gmail.com</a> with screenshot + song/package. Buying judgment buys the camera, not the verdict. Only Jovaun resets counts.</p>
-<img class="full" data-b64src="assets/packages-v2.png" alt="Artist packages flyer">
-<img class="full" data-b64src="assets/banner-v2.png" alt="Gas or Trash banner" style="margin-top:14px">
+<img class="full" src="assets/packages-v2.png" alt="Artist packages flyer">
+<img class="full" src="assets/banner-v2.png" alt="Gas or Trash banner" style="margin-top:14px">
 <p class="small">Hosted by Jovaun Rell Jemison · DJ Gang An Nem · Sponsors: DistroKid · All Star Appliance LLC · J-Fadez · TrunkBang</p>
 </section>
 
-<audio id="audioA" data-b64src="songs/trevoland-demon-talk.mp3" preload="auto" crossorigin="anonymous"></audio>
-<audio id="audioB" data-b64src="songs/trevoland-demon-talk.mp3" preload="auto" crossorigin="anonymous"></audio>
-<audio id="intro" data-b64src="assets/intro-short.mp3" preload="auto"></audio>
-<audio id="dropGas" data-b64src="assets/drop-gas.mp3" preload="auto"></audio>
-<audio id="dropTrash" data-b64src="assets/drop-trash.mp3" preload="auto"></audio>
+<audio id="audioA" src="songs/trevoland-demon-talk.mp3" preload="auto" crossorigin="anonymous"></audio>
+<audio id="audioB" src="songs/trevoland-demon-talk.mp3" preload="metadata" crossorigin="anonymous"></audio>
+<audio id="intro" src="assets/intro-short.mp3" preload="auto"></audio>
+<audio id="dropGas" src="assets/drop-gas.mp3" preload="auto"></audio>
+<audio id="dropTrash" src="assets/drop-trash.mp3" preload="auto"></audio>
 
 <script>
 const SONGS=[
@@ -173,32 +174,29 @@ function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudio
   nodes[d]={el,low,mid,high,gain,wet};});
  setCross();}
 function setCross(){if(!AC)return;const v=$('#cross').value/100;nodes.A.gain.gain.value=Math.cos(v*Math.PI/2);nodes.B.gain.gain.value=Math.sin(v*Math.PI/2)}
-$('#cross').oninput=e=>{initAudio();setCross();clickSfx(120+e.target.value)};
-document.addEventListener('pointerdown',async()=>{initAudio();AC.resume();await window.blobsReady;
- if(!unlockedAudio){unlockedAudio=true;const i=$('#intro');i.volume=.9;i.play().catch(()=>{});
-  setTimeout(()=>{nodes.A.el.play().catch(()=>{});syncSpin()},600);}},{once:false});
-document.addEventListener('click',e=>{if(e.target.closest('button,a,input')){initAudio();clickSfx();e.target.classList&&e.target.animate&&e.target.animate([{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:220})}});
+$('#cross').oninput=e=>{if(AC)setCross();clickSfx(120+e.target.value)};
+document.addEventListener('click',e=>{if(e.target.closest('button,a,input')){clickSfx();e.target.classList&&e.target.animate&&e.target.animate([{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:220})}});
 function syncSpin(){['A','B'].forEach(d=>{const r=document.querySelector(`[data-deck="${d}"]`);r.classList.toggle('spin',!$('#audio'+d).paused);
  document.querySelector(`[data-act="play"][data-d="${d}"]`).textContent=$('#audio'+d).paused?'▶ PLAY':'⏸ PAUSE'})}
-$$('[data-act]').forEach(b=>b.onclick=()=>{initAudio();const d=b.dataset.d,el=$('#audio'+d);
+$$('[data-act]').forEach(b=>b.onclick=()=>{const d=b.dataset.d,el=$('#audio'+d);
  if(b.dataset.act==='play'){el.paused?el.play():el.pause()}
  if(b.dataset.act==='cue'){el.currentTime=0;el.play()}
  if(b.dataset.act==='screw'){const on=el.playbackRate>.8;el.playbackRate=on?.72:1;el.preservesPitch=false;b.classList.toggle('on',on);
    document.querySelector(`[data-speed="${d}"]`).value=el.playbackRate*100;$('#sp'+d).textContent=el.playbackRate.toFixed(2)+'x'}
- if(b.dataset.act==='echo'){const on=nodes[d].wet.gain.value===0;nodes[d].wet.gain.value=on?.45:0;b.classList.toggle('on',on)}
+ if(b.dataset.act==='echo'){initAudio();AC.resume();const on=nodes[d].wet.gain.value===0;nodes[d].wet.gain.value=on?.45:0;b.classList.toggle('on',on)}
  setTimeout(syncSpin,80)});
 $$('[data-speed]').forEach(r=>r.oninput=()=>{const d=r.dataset.speed,el=$('#audio'+d);el.playbackRate=r.value/100;el.preservesPitch=false;$('#sp'+d).textContent=(r.value/100).toFixed(2)+'x'});
-$$('[data-eq]').forEach(r=>r.oninput=()=>{initAudio();const[d,band]=r.dataset.eq.split(':');nodes[d][band].gain.value=+r.value});
+$$('[data-eq]').forEach(r=>r.oninput=()=>{initAudio();AC.resume();const[d,band]=r.dataset.eq.split(':');nodes[d][band].gain.value=+r.value});
 $$('.record').forEach(rec=>{let down=false,lastX=0;rec.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;rec.setPointerCapture(e.pointerId)});
  rec.addEventListener('pointermove',e=>{if(!down)return;const el=$('#audio'+rec.dataset.deck);el.currentTime=Math.max(0,el.currentTime+(e.clientX-lastX)*.02);lastX=e.clientX;clickSfx(90)});
  rec.addEventListener('pointerup',()=>down=false)});
 function loadSong(i,play=true){cur=(i+SONGS.length)%SONGS.length;const s=SONGS[cur];currentKey=s.artist+'|'+s.song;
  $('#nowTitle').textContent=s.artist+' — '+s.song;$('#yt').style.display='none';
- ['A','B'].forEach(d=>{const el=$('#audio'+d);el.src=window.blobURLs[s.src]||s.src;el.load()});
- if(play){initAudio();setTimeout(()=>{nodes.A.el.play().catch(()=>{});syncSpin()},150)} showCounts()}
+ ['A','B'].forEach(d=>{const el=$('#audio'+d);el.src=s.src;el.load()});
+ if(play){const p=$('#audioA').play();if(p)p.catch(err=>{$('#playStatus').textContent='⚠️ Tap TAP PLAY: '+err.message});setTimeout(syncSpin,150)} showCounts()}
 $('#nextSong').onclick=()=>loadSong(cur+1);
 function showCounts(){const v=votes[currentKey]||{gas:0,trash:0};$('#counts').textContent=`⛽ GAS ${v.gas}  ·  🗑 TRASH ${v.trash}`}
-function vote(kind){initAudio();votes[currentKey]=votes[currentKey]||{gas:0,trash:0};votes[currentKey][kind]++;
+function vote(kind){votes[currentKey]=votes[currentKey]||{gas:0,trash:0};votes[currentKey][kind]++;
  localStorage.setItem('gotVotes',JSON.stringify(votes));showCounts();
  $('#stamp').textContent='YOUR VOTE: '+(kind==='gas'?'GAS 🔥':'TRASH 🗑');
  const a=$(kind==='gas'?'#dropGas':'#dropTrash');a.currentTime=0;a.play().catch(()=>{});
@@ -219,7 +217,7 @@ $('#recBtn').onclick=()=>{initAudio();AC.resume();
   if(unlocked){dl.style.display='inline-block';$('#recStatus').textContent='Mix saved — download ready ⬇'}
   else{dl.style.display='none';$('#recStatus').textContent='Mix recorded 🔒 Pay $1.99 Cash App $Trunkbang + email claim, then MASTER/PAID UNLOCK to download. (Client-side lock — honest limit.)'}};
  recorder.start();$('#recBtn').textContent='■ STOP RECORDING';$('#recStatus').textContent='Recording your mix… chop it up! 🔴'};
-$('#rail11').innerHTML=ELEVEN.map((a,i)=>`<div class="card">${a[2]?`<img data-b64src="${a[2]}" alt="${a[0]} digi mag cover">`:`<div style="aspect-ratio:.78;display:grid;place-items:center;background:#300;border-radius:9px">GAS OR TRASH<br>verified cover<br>coming</div>`}
+$('#rail11').innerHTML=ELEVEN.map((a,i)=>`<div class="card">${a[2]?`<img src="${a[2]}" alt="${a[0]} digi mag cover">`:`<div style="aspect-ratio:.78;display:grid;place-items:center;background:#300;border-radius:9px">GAS OR TRASH<br>verified cover<br>coming</div>`}
 <h3>#${i+1} ${a[0]}</h3><p class="small">${a[1]}</p><button data-load11="${a[0]}">▶ LOAD / VOTE</button></div>`).join('');
 $$('[data-load11]').forEach(b=>b.onclick=()=>{const i=SONGS.findIndex(s=>s.artist.toLowerCase()===b.dataset.load11.toLowerCase());
  if(i>=0)loadSong(i);else{currentKey=b.dataset.load11+'|mixtape';$('#nowTitle').textContent=b.dataset.load11+' — mixtape cut (audio loading soon)';showCounts()}
@@ -240,28 +238,13 @@ function burst(color){for(let i=0;i<70;i++)parts.push({x:cv.width*(color==='#00f
  parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l--;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,3+Math.random()*9,0,7);ctx.fill()});
  requestAnimationFrame(loop)})();
 
-<script>
-window.blobURLs={};window.blobsReady=(async()=>{
- const paths=[...new Set([...document.querySelectorAll('[data-b64src]')].map(e=>e.dataset.b64src)
-   .concat(SONGS.map(s=>s.src)).concat(ELEVEN.map(a=>a[2]).filter(Boolean)))];
- await Promise.all(paths.map(async p=>{
-  const t=await (await fetch(p+'.b64')).text();
-  const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  const type=p.endsWith('.mp3')?'audio/mpeg':p.endsWith('.mp4')?'video/mp4':p.endsWith('.png')?'image/png':'image/jpeg';
-  window.blobURLs[p]=URL.createObjectURL(new Blob([bytes],{type}));
- }));
- document.querySelectorAll('[data-b64src]').forEach(e=>{e.src=window.blobURLs[e.dataset.b64src]});
- const v=document.querySelector('video.base'); if(v)v.play().catch(()=>{});
-})();
-</script>
 
 /* submissions + master live */
 const queue=JSON.parse(localStorage.getItem('gotQueue')||'[]');
 function renderQueue(){queue.slice().reverse().forEach(q=>{const d=document.createElement('div');d.className='artist';
  d.innerHTML=`<b>${q.artist}</b><p class="small">${q.song} · ⏳ pending verify</p>`;$('#inventory').prepend(d)})}
 renderQueue();
-$('#subForm').onsubmit=async e=>{e.preventDefault();initAudio();clickSfx(300);
+$('#subForm').onsubmit=async e=>{e.preventDefault();clickSfx(300);
  const f=new FormData(e.target),q={artist:f.get('artist'),song:f.get('song'),link:f.get('link'),email:f.get('email'),shoutout:f.get('shoutout'),at:Date.now(),status:'pending-verify'};
  queue.push(q);localStorage.setItem('gotQueue',JSON.stringify(queue));renderQueue();
  $('#subStatus').textContent='Sending to trunkbangsessions@gmail.com + website queue…';
@@ -311,5 +294,24 @@ $('#goLiveBtn').onclick=async()=>{initAudio();await AC.resume();const url=$('#wh
   $('#liveStatus').textContent='🔴 LIVE via Restream — check FB/IG/YT/TikTok destinations there. Songs + mic in mix.';}
  catch(e){$('#liveStatus').textContent='⚠️ WHIP connect failed: '+e.message+' — check Restream link/destinations, or use StreamYard.'}};
 $('#stopLiveBtn').onclick=()=>{if(live.pc)live.pc.close();$('#liveStatus').textContent='Live stopped.'};
+/* BIG PLAY — direct <audio>, no WebAudio, no unlock chain */
+let bigPlaying=false;
+$('#bigPlay').onclick=async()=>{
+ const a=$('#audioA'),intro=$('#intro'),st=$('#playStatus'),btn=$('#bigPlay');
+ if(bigPlaying&&!a.paused){a.pause();intro.pause();bigPlaying=false;btn.textContent='▶ TAP PLAY 🔊';st.textContent='Paused. Tap play to hear it.';syncSpin();return}
+ try{
+  a.volume=.22; intro.currentTime=0;
+  const p1=a.play(); const p2=intro.play();
+  await p1; bigPlaying=true; btn.textContent='⏸ PAUSE';
+  st.textContent='🔥 PLAYING: '+$('#nowTitle').textContent+' — GAS or TRASH? Vote below!';
+  if(p2)p2.catch(()=>{a.volume=1});
+  intro.onended=()=>{a.volume=1};
+  setTimeout(()=>{if(intro.paused)a.volume=1},6000);
+ }catch(err){a.volume=1;st.textContent='⚠️ Audio blocked: '+err.message+' — tap again, volume up, silent switch off.'}
+ syncSpin();
+};
+['audioA','audioB','intro'].forEach(id=>{const el=document.getElementById(id);
+ el.addEventListener('error',()=>{$('#playStatus').textContent='⚠️ Audio file failed to load: '+el.src},true)});
+
 showCounts();syncSpin();
 </script></body></html>
