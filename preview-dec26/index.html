@@ -49,24 +49,49 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}.hero,.record,
 #masterBar button.on{background:#00a83a}#masterBar #barStreamYard{background:#c00;font-size:17px}
 #livePanel{position:fixed;left:8px;right:8px;bottom:74px;z-index:79;max-height:62vh;overflow-y:auto;background:rgba(8,0,0,.97);box-shadow:0 10px 40px #000}
 body.masterOn{padding-bottom:150px}
+
+body{background:radial-gradient(1200px 600px at 50% -100px,#5a0000,#070202 60%)}
+h2,h3{letter-spacing:.02em;-webkit-text-stroke:1px #000}
+section{perspective:1100px}
+.card,.artist,.deck,.pack div{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .35s;box-shadow:0 18px 34px #000c,inset 0 1px 0 #fff3}
+.card:hover,.artist:hover,.pack div:hover{transform:translateY(-8px) rotateX(5deg) rotateY(-5deg) scale(1.03);box-shadow:0 30px 50px #000,0 0 34px #f006}
+.reveal{opacity:0;transform:translateY(44px) rotateX(10deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.reveal.in{opacity:1;transform:none}
+.nowCard{max-width:760px;margin:8px auto 14px;padding:16px 12px;border:4px solid #e00;border-radius:22px;background:linear-gradient(160deg,#3d0000,#0a0a0a 55%,#123d1e);box-shadow:0 24px 50px #000,0 0 44px #f005;transform:rotateX(4deg)}
+.nowCard .kicker{font-family:'Luckiest Guy';color:#ffcf00;text-shadow:2px 2px 0 #000;font-size:clamp(18px,4.5vw,28px)}
+#nowTitle{margin:4px 0;font-size:clamp(34px,8vw,64px)}
+.recordWrap{perspective:800px}.record{transform:rotateX(18deg);box-shadow:0 34px 44px #000,0 0 38px #f00b,inset 0 0 0 10px #000}
+.record.spin{animation:spin3d 1.8s linear infinite}
+@keyframes spin3d{from{transform:rotateX(18deg) rotate(0)}to{transform:rotateX(18deg) rotate(360deg)}}
+#playBtn{font-family:'Luckiest Guy';font-size:clamp(24px,6vw,38px);padding:18px 30px;border-radius:70px;border:5px solid #fff;color:#fff;background:radial-gradient(circle at 50% 25%,#8dffab,#00a83a 60%,#034d1a);box-shadow:0 14px 0 #022d12,0 24px 44px #000,0 0 40px #00ff5566}
+#playBtn:active{transform:translateY(10px);box-shadow:0 4px 0 #022d12,0 12px 24px #000}
+#heroDock{position:fixed;top:8px;left:8px;right:8px;z-index:85;display:flex;align-items:center;gap:8px;padding:6px;background:rgba(8,0,0,.92);border:3px solid #e00;border-radius:18px;box-shadow:0 16px 44px #000,0 0 30px #f005;transform:translateY(-130%);transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+#heroDock.show{transform:none}
+#heroDock .dockImg{width:104px;height:58px;object-fit:cover;border-radius:12px;animation:dockBob 2.2s ease-in-out infinite}
+@keyframes dockBob{0%,100%{transform:scale(1)}50%{transform:scale(1.06) rotate(-1deg)}}
+#heroDock .dockTitle{flex:1;font-family:'Luckiest Guy';font-size:clamp(13px,3.4vw,20px);line-height:1.05;text-shadow:2px 2px 0 #000}
+#heroDock button{font-family:'Luckiest Guy';border:3px solid #fff;border-radius:50px;color:#fff;padding:12px 14px;font-size:clamp(15px,4vw,22px)}
+#dockGas{background:radial-gradient(circle at 50% 25%,#8dffab,#00a83a 65%,#034d1a)}#dockTrash{background:radial-gradient(circle at 50% 25%,#ff9a7d,#d00 65%,#4d0303)}
+.vote button{font-family:'Luckiest Guy';box-shadow:0 12px 0 #0008,0 22px 40px #000}
+.pad{font-family:'Luckiest Guy';letter-spacing:.02em;text-shadow:2px 2px 0 #000}
 </style></head><body>
-<div id="boom"><div><img data-media="assets/logo-varsity.png" alt="GAS OR TRASH" style="width:min(92vw,760px);filter:drop-shadow(0 10px 24px #000)"><h1 style="font-size:clamp(26px,7vw,54px)">TAP PLAY BELOW 🔊</h1></div></div>
+<div id="boom"><div><img data-media="assets/logo-varsity.png" alt="GAS OR TRASH" style="width:min(92vw,760px);filter:drop-shadow(0 10px 24px #000)"><h1 style="font-size:clamp(26px,7vw,54px)">IS IT GAS OR TRASH? 🔥</h1></div></div>
 
 <header class="hero" id="hero">
 <video class="base" data-media="assets/hero-loop.mp4" data-poster="assets/hero-exact.jpg" autoplay muted loop playsinline style="width:100%;display:block" aria-label="Jovaun giant above Gas or Trash, hands slamming GAS and TRASH buttons"></video>
-<div class="latest heroLatest">🔥 LATEST SUBMISSION</div><canvas id="smoke"></canvas><div class="glow" id="glowG"></div><div class="glow" id="glowT"></div>
+<canvas id="smoke"></canvas><div class="glow" id="glowG"></div><div class="glow" id="glowT"></div>
 <button class="votezone" id="vzGas" aria-label="Vote GAS"></button>
 <button class="votezone" id="vzTrash" aria-label="Vote TRASH"></button>
 </header>
+<div id="heroDock"><img class="dockImg" data-media="assets/hero-exact.jpg" alt="Jovaun hands on GAS and TRASH"><div class="dockTitle" id="dockTitle">TrevoLand<br>⛽ GAS or TRASH 🗑</div><button id="dockGas">⛽ GAS</button><button id="dockTrash">🗑 TRASH</button></div>
 
 <section class="now">
 <img data-media="assets/logo-varsity.png" alt="GAS OR TRASH" style="width:min(94vw,720px);margin:4px auto 0;display:block;filter:drop-shadow(0 8px 20px #f00a)">
-<div class="latest" id="latestBadge">🔥 LATEST SUBMISSION — NEWEST FIRST</div><h2 id="nowTitle">TrevoLand — Demon Talk Freestyle</h2>
-<button id="bigPlay" style="display:block;width:min(92vw,560px);margin:14px auto;padding:26px 10px;font-size:clamp(30px,8vw,48px);background:linear-gradient(#00e65a,#007a2e);color:#fff;border:5px solid #fff;border-radius:80px;box-shadow:0 0 40px #00ff55">▶ TAP PLAY 🔊</button>
-<p id="playStatus" class="small" style="font-size:17px;color:#ffcf00">Tap the green button — drop + TrevoLand plays. Turn phone volume up.</p>
+<div class="nowCard"><div class="kicker" id="nowKicker">🔥 FRESHEST ON THE TURNTABLE</div><h2 id="nowTitle">TrevoLand</h2><div id="nowSong" style="font-family:'Luckiest Guy';color:#ffcf00;font-size:clamp(20px,5vw,34px);text-shadow:2px 2px 0 #000">“Demon Talk Freestyle”</div>
+<p id="playStatus" class="small" style="font-size:17px;color:#fff">Loaded on the turntable below — hit PLAY on the deck. 🔊</p></div>
 <div class="decks">
-<div class="deck" id="deckA"><h3>🎧 TURNTABLE</h3><div class="record" data-deck="A"><div class="label">GAS<br>OR<br>TRASH</div></div>
-<div class="ctl"><button data-act="play" data-d="A">▶ PLAY</button><button data-act="cue" data-d="A">CUE</button><button data-act="screw" data-d="A">CHOP &amp; SCREW</button><button data-act="echo" data-d="A">ECHO</button></div>
+<div class="deck" id="deckA"><h3>🎧 TURNTABLE</h3><div class="recordWrap"><div class="record" data-deck="A"><div class="label" id="vinylLabel">GAS<br>OR<br>TRASH</div></div></div>
+<div class="ctl"><button id="prevSong">⏮ PREV</button><button id="playBtn" data-act="play" data-d="A">▶ PLAY</button><button id="nextSong2">NEXT ⏭</button><button data-act="cue" data-d="A">CUE</button><button data-act="screw" data-d="A">CHOP &amp; SCREW</button><button data-act="echo" data-d="A">ECHO</button></div>
 <label>SPEED <span id="spA">1.00x</span></label><input type="range" min="50" max="150" value="100" data-speed="A">
 <label>BASS</label><input type="range" min="-15" max="15" value="0" data-eq="A:low">
 <label>MIDS</label><input type="range" min="-15" max="15" value="0" data-eq="A:mid">
@@ -76,7 +101,6 @@ body.masterOn{padding-bottom:150px}
 <div class="deck" id="padDeck"><h3>🔊 SOUND PAD</h3><div class="pads" id="pads"></div><p class="small">Tap a pad — your real DJ drops + SFX over the song. Beat never ducks.</p></div>
 </div>
 <div class="ctl">
-<button id="nextSong">⏭ NEXT SONG</button>
 <button id="recBtn">● RECORD MY MIX — $1.99 TO SAVE</button>
 <button id="masterBtn">👑 MASTER / PAID UNLOCK</button>
 </div>
@@ -173,7 +197,9 @@ const SONGS=[
  {artist:"Steloh",song:"HYPOCRISY",src:"songs/steloh-hypocrisy.mp3"},
  {artist:"2slimey",song:"Say Sum",src:"songs/2slimey-say-sum.mp3"},
  {artist:"JORDA.",song:"GET IN DERE",src:"songs/jorda-get-in-dere.mp3"},
- {artist:"Blu Sauc3",song:"Okay",src:"songs/blu-okay.mp3"}];
+ {artist:"Blu Sauc3",song:"Okay",src:"songs/blu-okay.mp3"},
+ {artist:"GMD Cash",song:"It Get Lonely",src:"songs/gmd-it-get-lonely.mp3"},
+ {artist:"MKT",song:"HYWI",src:"songs/mkt-hywi.mp3"}];
 const ELEVEN=[
  ["GMD Cash","It Get Lonely","assets/covers/gmd.jpg"],["Blu Sauc3","Okay","assets/covers/blu.jpg"],
  ["ELI5EVER","Mixtape cut","assets/covers/eli.jpg"],["Lay Luscious","Mixtape cut","assets/covers/lay.jpg"],
@@ -215,7 +241,7 @@ document.addEventListener('click',e=>{if(e.target.closest('button,a,input')){cli
 function syncSpin(){['A'].forEach(d=>{const r=document.querySelector(`[data-deck="${d}"]`);r.classList.toggle('spin',!$('#audio'+d).paused);
  document.querySelector(`[data-act="play"][data-d="${d}"]`).textContent=$('#audio'+d).paused?'▶ PLAY':'⏸ PAUSE'})}
 $$('[data-act]').forEach(b=>b.onclick=()=>{const d=b.dataset.d,el=$('#audio'+d);
- if(b.dataset.act==='play'){el.paused?el.play():el.pause()}
+ if(b.dataset.act==='play'){togglePlay()}
  if(b.dataset.act==='cue'){el.currentTime=0;el.play()}
  if(b.dataset.act==='screw'){const on=el.playbackRate>.8;el.playbackRate=on?.72:1;el.preservesPitch=false;b.classList.toggle('on',on);
    document.querySelector(`[data-speed="${d}"]`).value=el.playbackRate*100;$('#sp'+d).textContent=el.playbackRate.toFixed(2)+'x'}
@@ -226,11 +252,26 @@ $$('[data-eq]').forEach(r=>r.oninput=()=>{initAudio();AC.resume();const[d,band]=
 $$('.record').forEach(rec=>{let down=false,lastX=0;rec.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;rec.setPointerCapture(e.pointerId)});
  rec.addEventListener('pointermove',e=>{if(!down)return;const el=$('#audio'+rec.dataset.deck);el.currentTime=Math.max(0,el.currentTime+(e.clientX-lastX)*.02);lastX=e.clientX;clickSfx(90)});
  rec.addEventListener('pointerup',()=>down=false)});
-function loadSong(i,play=true){cur=(i+SONGS.length)%SONGS.length;const s=SONGS[cur];currentKey=s.artist+'|'+s.song;
- $('#nowTitle').textContent=s.artist+' — '+s.song;$('#yt').style.display='none';$('#latestBadge').textContent=cur===0?'🔥 LATEST SUBMISSION — NEWEST FIRST':'🎤 NOW PLAYING';
- mediaURL(s.src).then(u=>{['A'].forEach(d=>{const el=$('#audio'+d);el.src=u;el.load()});if(play)$('#audioA').play().catch(()=>{})});
- setTimeout(syncSpin,400);showCounts()}
-$('#nextSong').onclick=()=>loadSong(cur+1);
+let introPlayed=false;
+function whoosh(){try{initAudio();const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(120,AC.currentTime);o.frequency.exponentialRampToValueAtTime(900,AC.currentTime+.35);g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.12,AC.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.4);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.42)}catch(e){}}
+async function togglePlay(){const el=$('#audioA'),intro=$('#intro');
+ if(!el.paused){el.pause();intro.pause();$('#playStatus').textContent='⏸ Paused — hit PLAY on the turntable';syncSpin();return}
+ try{if(!el.src||el.src===location.href)el.src=await mediaURL(SONGS[cur].src);
+  if(!introPlayed){introPlayed=true;intro.src=await mediaURL('assets/intro-short.mp3');el.volume=.22;intro.currentTime=0;intro.play().catch(()=>el.volume=1);intro.onended=()=>el.volume=1;setTimeout(()=>{if(intro.paused)el.volume=1},6000)}
+  await el.play();$('#playStatus').textContent='🔥 PLAYING: '+SONGS[cur].artist+' — '+SONGS[cur].song+' · GAS or TRASH? Vote!';
+ }catch(e){$('#playStatus').textContent='⚠️ Audio blocked: '+e.message+' — tap PLAY again, volume up'}
+ syncSpin()}
+function setNow(artist,song){$('#nowTitle').textContent=artist;$('#nowSong').textContent='“'+song+'”';
+ $('#dockTitle').innerHTML=artist+'<br>⛽ GAS or TRASH 🗑';$('#vinylLabel').innerHTML=artist.split(' ')[0].toUpperCase()+'<br>★<br>GAS OR TRASH'}
+async function loadSong(i,play=true){cur=(i+SONGS.length)%SONGS.length;const s=SONGS[cur];currentKey=s.artist+'|'+s.song;
+ setNow(s.artist,s.song);$('#nowKicker').textContent=cur===0?'🔥 FRESHEST ON THE TURNTABLE':'🎤 ON THE TURNTABLE';$('#yt').style.display='none';showCounts();whoosh();
+ const el=$('#audioA');el.pause();$('#playStatus').textContent='⏳ Loading '+s.artist+'…';
+ try{el.src=await mediaURL(s.src);el.load();
+  if(play){await el.play();$('#playStatus').textContent='🔥 PLAYING: '+s.artist+' — '+s.song+' · GAS or TRASH? Vote!'}
+  else $('#playStatus').textContent='Loaded: '+s.artist+' — hit PLAY on the turntable 🔊';
+ }catch(e){$('#playStatus').textContent='⚠️ '+s.artist+' load failed: '+e.message}
+ syncSpin()}
+$('#nextSong2').onclick=()=>loadSong(cur+1);$('#prevSong').onclick=()=>loadSong(cur-1);
 function showCounts(){const v=votes[currentKey]||{gas:0,trash:0};$('#counts').textContent=`⛽ GAS ${v.gas}  ·  🗑 TRASH ${v.trash}`}
 function vote(kind){votes[currentKey]=votes[currentKey]||{gas:0,trash:0};votes[currentKey][kind]++;
  localStorage.setItem('gotVotes',JSON.stringify(votes));showCounts();
@@ -256,19 +297,19 @@ $('#recBtn').onclick=()=>{initAudio();AC.resume();
 $('#rail11').innerHTML=ELEVEN.map((a,i)=>`<div class="card">${a[2]?`<img data-media="${a[2]}" alt="${a[0]} digi mag cover">`:`<div style="aspect-ratio:.78;display:grid;place-items:center;background:#300;border-radius:9px">GAS OR TRASH<br>verified cover<br>coming</div>`}
 <h3>#${i+1} ${a[0]}</h3><p class="small">${a[1]}</p><button data-load11="${a[0]}">▶ LOAD / VOTE</button></div>`).join('');
 $$('[data-load11]').forEach(b=>b.onclick=()=>{const i=SONGS.findIndex(s=>s.artist.toLowerCase()===b.dataset.load11.toLowerCase());
- if(i>=0)loadSong(i);else{currentKey=b.dataset.load11+'|mixtape';$('#nowTitle').textContent=b.dataset.load11+' — mixtape cut (audio loading soon)';showCounts()}
- window.scrollTo({top:$('#hero').offsetHeight,behavior:'smooth'})});
+ if(i>=0)loadSong(i);else{currentKey=b.dataset.load11+'|mixtape';setNow(b.dataset.load11,'Mixtape cut');$('#audioA').pause();syncSpin();$('#playStatus').textContent='🎤 '+b.dataset.load11+' — audio coming to the turntable soon. Vote counts!';showCounts()}
+ document.querySelector('.now').scrollIntoView({behavior:'smooth'})});
 $('#inventory').innerHTML=INV.map((a,i)=>`<div class="artist"><b>${a.artist}</b><p class="small">${a.song}${a.verdict?' · '+a.verdict:''}</p><button data-inv="${i}">▶ LOAD / VOTE</button></div>`).join('');
 function carPage(dir){const c=$('#inventory');c.scrollBy({left:dir*c.clientWidth*.92,behavior:'smooth'})}
 $('#carPrev').onclick=()=>carPage(-1);$('#carNext').onclick=()=>carPage(1);
 function carCount(){const c=$('#inventory'),cards=c.children.length;const i=Math.min(cards,Math.round(c.scrollLeft/Math.max(1,cards?c.children[0].offsetWidth+10:1))+1);$('#carCount').textContent=i+' / '+cards}
 $('#inventory').addEventListener('scroll',()=>requestAnimationFrame(carCount),{passive:true});carCount();
 $$('[data-inv]').forEach(b=>b.onclick=()=>{const a=INV[+b.dataset.inv];currentKey=a.artist+'|'+a.song;
- $('#nowTitle').textContent=a.artist+' — '+a.song;showCounts();
+ setNow(a.artist,a.song);showCounts();
  const si=SONGS.findIndex(s=>s.artist.toLowerCase()===a.artist.toLowerCase());
  if(si>=0)loadSong(si);else if(a.yt){const yt=$('#yt');yt.src='https://www.youtube.com/embed/'+a.yt+'?autoplay=1';yt.style.display='block'}
  else alert('Audio link pending for '+a.artist+' — vote still counts here.');
- window.scrollTo({top:$('#hero').offsetHeight,behavior:'smooth'})});
+ document.querySelector('.now').scrollIntoView({behavior:'smooth'})});
 const PADS=[["LOCKED IN","pad01"],["GAS MAN 🔥","pad02"],["SPEAKERS SHAKING","pad03"],["DEMON NO MERCY","pad04"],["UNDISPUTED CHAMPS","pad05"],["AIN'T BANGING","pad06"],["AIR HORN 📣","pad07"],["SIREN 🚨","pad08"],["EXPLOSION 💥","pad09"],["SUB DROP","pad10"],["TRASH CLANG 🗑","pad11"],["CASH 💰","pad12"],["LASER ⚡","pad13"],["VINYL BRAKE","pad14"],["RISER","pad15"],["GAS SHAKE ⛽","pad16"]];
 $('#pads').innerHTML=PADS.map((p,i)=>`<button class="pad" data-pad="${i}">${p[0]}</button>`).join('');
 $$('[data-pad]').forEach(b=>b.onclick=async()=>{const p=PADS[+b.dataset.pad];b.classList.add('playing');burst('#ffcf00');
@@ -392,28 +433,20 @@ $('#barCam').onclick=async e=>{if(!live.cam){try{await getCam(false)}catch(err){
 $('#barPodcast').onclick=()=>setPodcast(!live.podcast);
 const VOCALS=['off','deep','demon','gangster','sexy','echo','radio'];
 $('#barVocal').onclick=()=>{if(!live.mic){$('#liveStatus').textContent='Tap 🎙 MIC first, then FX';return}live.vocal=VOCALS[(VOCALS.indexOf(live.vocal)+1)%VOCALS.length];$$('[data-vocal]').forEach(x=>x.classList.toggle('on',x.dataset.vocal===live.vocal&&live.vocal!=='off'));applyVocal()};
-/* BIG PLAY — direct <audio>, no WebAudio, no unlock chain */
-let bigPlaying=false;
-$('#bigPlay').onclick=async()=>{
- const a=$('#audioA'),intro=$('#intro'),st=$('#playStatus'),btn=$('#bigPlay');
- st.textContent='⏳ Loading song…';
- try{await setMedia(a,SONGS[cur].src);await setMedia(intro,'assets/intro-short.mp3')}catch(e){st.textContent='⚠️ Load failed: '+e.message;return}
- if(bigPlaying&&!a.paused){a.pause();intro.pause();bigPlaying=false;btn.textContent='▶ TAP PLAY 🔊';st.textContent='Paused. Tap play to hear it.';syncSpin();return}
- try{
-  a.volume=.22; intro.currentTime=0;
-  const p1=a.play(); const p2=intro.play();
-  await p1; bigPlaying=true; btn.textContent='⏸ PAUSE';
-  st.textContent='🔥 PLAYING: '+$('#nowTitle').textContent+' — GAS or TRASH? Vote below!';
-  if(p2)p2.catch(()=>{a.volume=1});
-  intro.onended=()=>{a.volume=1};
-  setTimeout(()=>{if(intro.paused)a.volume=1},6000);
- }catch(err){a.volume=1;st.textContent='⚠️ Audio blocked: '+err.message+' — tap again, volume up, silent switch off.'}
- syncSpin();
-};
 ['audioA','intro'].forEach(id=>{const el=document.getElementById(id);
  el.addEventListener('error',()=>{$('#playStatus').textContent='⚠️ Audio file failed to load: '+el.src},true)});
 
 const lazyIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const el=en.target;lazyIO.unobserve(el);setMedia(el,el.dataset.media).then(()=>{if(el.tagName==='VIDEO')el.play().catch(()=>{})}).catch(()=>{})}}),{rootMargin:'400px'});
 $$('[data-media]').forEach(el=>{if(el.tagName==='IMG'){el.loading='lazy';el.decoding='async'}if(el.tagName==='IMG'||el.tagName==='VIDEO')lazyIO.observe(el)});
+$('#dockGas').onclick=()=>vote('gas');$('#dockTrash').onclick=()=>vote('trash');
+addEventListener('scroll',()=>{const y=scrollY,h=$('#hero').offsetHeight;$('#heroDock').classList.toggle('show',y>h*.72);
+ const v=document.querySelector('video.base');if(v&&y<h)v.style.transform='translateY('+(y*.18)+'px) scale(1.06)'},{passive:true});
+$$('section,.card,.artist').forEach(el=>el.classList.add('reveal'));
+const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')}),{threshold:.08});
+$$('.reveal').forEach(el=>rio.observe(el));
+$$('.card,.artist').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(700px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateY(-6px) scale(1.03)'});
+ el.addEventListener('pointerleave',()=>el.style.transform='')});
+$('#audioA').addEventListener('play',syncSpin);$('#audioA').addEventListener('pause',syncSpin);
+$('#audioA').addEventListener('ended',()=>loadSong(cur+1));
 showCounts();syncSpin();
 </script></body></html>
