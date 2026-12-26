@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAS OR TRASH — Vote. Mix. Decide.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070202;color:#fff;font-family:Arial Black,Arial,sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}button:active{transform:scale(.94)}
+#boom{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:radial-gradient(circle,#fff 0,#ffb300 18%,#ff2a00 42%,#300 70%,#000 100%);animation:boom 1.6s forwards;pointer-events:none;text-align:center}
+#boom h1{font-size:clamp(38px,11vw,110px);text-shadow:0 6px 0 #000}@keyframes boom{0%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(1.6);visibility:hidden}}
+.hero{position:relative;overflow:hidden;background:#000}
+.hero>img.base{width:100%;display:block}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.face{clip-path:ellipse(13% 34% at 50% 28%);animation:face 3.2s ease-in-out infinite;transform-origin:50% 28%}
+@keyframes face{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.06) rotate(-1.2deg) translateY(4px)}60%{transform:scale(1.03) rotate(1.2deg)}}
+.handL{clip-path:ellipse(15% 30% at 23% 62%);animation:slamL 2.8s ease-in-out infinite;transform-origin:23% 62%}
+.handR{clip-path:ellipse(15% 30% at 79% 62%);animation:slamR 2.8s 1.4s ease-in-out infinite;transform-origin:79% 62%}
+@keyframes slamL{0%,55%,100%{transform:translateY(0) scale(1)}68%{transform:translateY(-26px) scale(1.08)}78%{transform:translateY(14px) scale(1.12)}}
+@keyframes slamR{0%,55%,100%{transform:translateY(0) scale(1)}68%{transform:translateY(-26px) scale(1.08)}78%{transform:translateY(14px) scale(1.12)}}
+#smoke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.votezone{position:absolute;bottom:12%;width:28%;height:34%;background:transparent;border:0;border-radius:50%}
+#vzGas{left:7%}#vzTrash{right:7%}
+.glow{position:absolute;bottom:16%;width:20%;aspect-ratio:1;border-radius:50%;pointer-events:none;filter:blur(18px);animation:pulse 1.2s infinite alternate}
+#glowG{left:12%;background:#00ff55aa}#glowT{right:12%;background:#ff2200aa}@keyframes pulse{to{transform:scale(1.35);opacity:.55}}
+.shake{animation:shake .45s}@keyframes shake{25%{transform:translate(6px,-4px)}50%{transform:translate(-6px,4px)}75%{transform:translate(4px,2px)}}
+section{padding:22px 14px;max-width:1180px;margin:auto}h2{font-size:clamp(28px,6vw,54px);margin:8px 0;text-transform:uppercase}
+.now{text-align:center;background:linear-gradient(#2a0000,#000);border-top:4px solid #e00;border-bottom:4px solid #e00}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.decks{grid-template-columns:1fr 1fr;gap:8px}}
+.deck{background:#151515;border:3px solid #444;border-radius:18px;padding:12px;text-align:center}
+.record{width:min(38vw,240px);aspect-ratio:1;margin:auto;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#222 4px 6px);border:6px solid #000;box-shadow:0 0 28px #f00a;display:grid;place-items:center;touch-action:none;user-select:none}
+.record .label{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#e00 9% 65%,#600);display:grid;place-items:center;font-size:12px;padding:8px}
+.spin{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.ctl button,.big{background:#e00;color:#fff;border:2px solid #fff;border-radius:10px;padding:10px 13px}
+.ctl button.on{background:#00a83a}label{font-size:11px;display:block;margin-top:8px}input[type=range]{width:92%;accent-color:#e00}
+#cross{width:100%;height:34px}.vote{display:flex;gap:12px;justify-content:center;margin:16px}
+.vote button{font-size:clamp(24px,6vw,44px);padding:18px 34px;border-radius:60px;border:4px solid #fff;color:#fff}
+#btnGas{background:radial-gradient(circle at 50% 30%,#7dff9a,#00a83a 60%,#034d1a)}#btnTrash{background:radial-gradient(circle at 50% 30%,#ff9a7d,#d00 60%,#4d0303)}
+#stamp{font-size:24px;color:#ffcf00;min-height:32px}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:10px 2px}.card{min-width:190px;background:#181818;border:2px solid #e00;border-radius:14px;padding:10px;text-align:center}
+.card img{width:100%;aspect-ratio:.78;object-fit:cover;border-radius:9px}.card button{background:#e00;color:#fff;border:0;border-radius:8px;padding:9px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.artist{background:#161616;border:1px solid #555;border-radius:12px;padding:12px}
+.artist button{background:#fff;border:0;border-radius:8px;padding:8px;width:100%;font-weight:900}
+.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.pack div{background:#1a0505;border:2px solid #e00;border-radius:14px;padding:16px}
+.price{font-size:38px;color:#00e65a}a{color:#ffcf00}.small{font-family:Arial;font-size:14px;line-height:1.5}
+#yt{width:100%;aspect-ratio:16/9;border:0;display:none;border-radius:14px}
+img.full{width:100%;border-radius:14px}
+</style></head><body>
+<div id="boom"><h1>💥 GAS OR TRASH 💥<br><small style="font-size:.35em">TAP ANYWHERE — SOUND ON</small></h1></div>
+
+<header class="hero" id="hero">
+<video class="base" data-b64src="assets/hero-loop.mp4" autoplay muted loop playsinline style="width:100%;display:block" aria-label="Jovaun giant above Gas or Trash, hands slamming GAS and TRASH buttons"></video>
+<canvas id="smoke"></canvas><div class="glow" id="glowG"></div><div class="glow" id="glowT"></div>
+<button class="votezone" id="vzGas" aria-label="Vote GAS"></button>
+<button class="votezone" id="vzTrash" aria-label="Vote TRASH"></button>
+</header>
+
+<section class="now">
+<h2 id="nowTitle">TrevoLand — Demon Talk Freestyle</h2>
+<p class="small">Newest song loaded on BOTH decks. Tap anywhere once for sound — browsers block autoplay, no enter gate.</p>
+<div class="decks">
+<div class="deck" id="deckA"><h3>DECK A</h3><div class="record" data-deck="A"><div class="label">GAS<br>OR<br>TRASH</div></div>
+<div class="ctl"><button data-act="play" data-d="A">▶ PLAY</button><button data-act="cue" data-d="A">CUE</button><button data-act="screw" data-d="A">CHOP &amp; SCREW</button><button data-act="echo" data-d="A">ECHO</button></div>
+<label>SPEED <span id="spA">1.00x</span></label><input type="range" min="50" max="150" value="100" data-speed="A">
+<label>BASS</label><input type="range" min="-15" max="15" value="0" data-eq="A:low">
+<label>MIDS</label><input type="range" min="-15" max="15" value="0" data-eq="A:mid">
+<label>HIGHS</label><input type="range" min="-15" max="15" value="0" data-eq="A:high">
+<p class="small">Drag record to scratch</p></div>
+
+<div class="deck" id="deckB"><h3>DECK B</h3><div class="record" data-deck="B"><div class="label">DJ GANG<br>AN NEM</div></div>
+<div class="ctl"><button data-act="play" data-d="B">▶ PLAY</button><button data-act="cue" data-d="B">CUE</button><button data-act="screw" data-d="B">CHOP &amp; SCREW</button><button data-act="echo" data-d="B">ECHO</button></div>
+<label>SPEED <span id="spB">1.00x</span></label><input type="range" min="50" max="150" value="100" data-speed="B">
+<label>BASS</label><input type="range" min="-15" max="15" value="0" data-eq="B:low">
+<label>MIDS</label><input type="range" min="-15" max="15" value="0" data-eq="B:mid">
+<label>HIGHS</label><input type="range" min="-15" max="15" value="0" data-eq="B:high">
+<p class="small">Drag record to scratch</p></div>
+</div>
+<label style="font-size:16px">◀ DECK A &nbsp; CROSSFADER — CHOP IT &nbsp; DECK B ▶</label>
+<input id="cross" type="range" min="0" max="100" value="0">
+<div class="ctl">
+<button id="nextSong">⏭ NEXT SONG</button>
+<button id="recBtn">● RECORD MY MIX — $1.99 TO SAVE</button>
+<button id="masterBtn">👑 MASTER / PAID UNLOCK</button>
+</div>
+<p id="recStatus" class="small">Free to mix. Recording works here; download unlocks with $1.99 Cash App claim or Jovaun master PIN.</p>
+<a id="dlMix" style="display:none" download="gas-or-trash-mix.webm"><button class="big">⬇ DOWNLOAD MY MIX</button></a>
+<iframe id="yt" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+
+<div class="vote"><button id="btnGas">⛽ GAS</button><button id="btnTrash">🗑 TRASH</button></div>
+<div id="counts" style="font-size:22px"></div><div id="stamp"></div>
+<div class="ctl"><button id="shareVote">SHARE MY VOTE</button><button id="resetVotes">ADMIN RESET</button></div>
+</section>
+
+<section><h2>🔥 Bump 2 Bang — The 11</h2><img class="full" data-b64src="assets/bump2bang-cover.jpg" alt="Gas or Trash From Bump 2 Bang cover">
+<div class="rail" id="rail11"></div></section>
+
+<section><h2>🎤 All Artists — 40+</h2><p class="small">Tap LOAD: MP3 songs load both decks. YouTube songs play in the player above. Vote on every one.</p>
+<div class="grid" id="inventory"></div></section>
+
+<section><h2>💰 Artist Packages &amp; Show Upgrades</h2>
+<div class="pack">
+<div>FREE DEMO SUBMISSION<div class="price">FREE</div><p class="small">MP3 + 15-sec shout-out to trunkbangsessions@gmail.com</p></div>
+<div>SKIP THE LINE<div class="price">$15</div><p class="small">Jump straight to next live review slot</p></div>
+<div>DIGI MAG PROMO PACK<div class="price">$35</div><p class="small">Custom Digi Mag cover + 30s vertical promo reel</p></div>
+<div>CHOP &amp; SCREW REMIX<div class="price">$50</div><p class="small">Custom DJ Gang An Nem chopped &amp; screwed track</p></div>
+<div>SPONSOR BAR SLOT<div class="price">$75/mo</div><p class="small">Brand logo on every cover + live shout-outs</p></div>
+<div>MEGA VOTE<div class="price">$1.99</div><p class="small">50 votes, stackable. Manual verification — never auto-credited.</p></div>
+<div>RECORD YOUR MIX<div class="price">$1.99</div><p class="small">Save/download your deck mix.</p></div>
+</div>
+<p class="small">Pay Cash App <a href="https://cash.app/$Trunkbang">$Trunkbang</a>, then claim: <a href="mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20payment%20claim">trunkbangsessions@gmail.com</a> with screenshot + song/package. Buying judgment buys the camera, not the verdict. Only Jovaun resets counts.</p>
+<img class="full" data-b64src="assets/packages-v2.png" alt="Artist packages flyer">
+<img class="full" data-b64src="assets/banner-v2.png" alt="Gas or Trash banner" style="margin-top:14px">
+<p class="small">Hosted by Jovaun Rell Jemison · DJ Gang An Nem · Sponsors: DistroKid · All Star Appliance LLC · J-Fadez · TrunkBang</p>
+</section>
+
+<audio id="audioA" data-b64src="songs/trevoland-demon-talk.mp3" preload="auto" crossorigin="anonymous"></audio>
+<audio id="audioB" data-b64src="songs/trevoland-demon-talk.mp3" preload="auto" crossorigin="anonymous"></audio>
+<audio id="intro" data-b64src="assets/intro-short.mp3" preload="auto"></audio>
+<audio id="dropGas" data-b64src="assets/drop-gas.mp3" preload="auto"></audio>
+<audio id="dropTrash" data-b64src="assets/drop-trash.mp3" preload="auto"></audio>
+
+<script>
+const SONGS=[
+ {artist:"TrevoLand",song:"Demon Talk Freestyle",src:"songs/trevoland-demon-talk.mp3"},
+ {artist:"Steloh",song:"HYPOCRISY",src:"songs/steloh-hypocrisy.mp3"},
+ {artist:"2slimey",song:"Say Sum",src:"songs/2slimey-say-sum.mp3"},
+ {artist:"JORDA.",song:"GET IN DERE",src:"songs/jorda-get-in-dere.mp3"},
+ {artist:"Blu Sauc3",song:"Okay",src:"songs/blu-okay.mp3"}];
+const ELEVEN=[
+ ["GMD Cash","It Get Lonely","assets/covers/gmd.jpg"],["Blu Sauc3","Okay","assets/covers/blu.jpg"],
+ ["ELI5EVER","Mixtape cut","assets/covers/eli.jpg"],["Lay Luscious","Mixtape cut","assets/covers/lay.jpg"],
+ ["J-Nyce","Let Go",""],["MKT","HYWI","assets/covers/mkt.jpg"],["LordSoulja","The Phone","assets/covers/lord.jpg"],
+ ["YRM Asavv","Rules","assets/covers/yrm.jpg"],["Milleni","Mixtape cut","assets/covers/milleni.jpg"],
+ ["S.L. Perion","Better's Better","assets/covers/perion.jpg"],["J Cutta","Mixtape cut","assets/covers/jcutta.jpg"]];
+const INV=[{"artist": "GR8MAN GWAPO", "song": "Too Easy", "verdict": "", "yt": "GL3o07OZvFY"}, {"artist": "ZXCH!", "song": "Cloud 9", "verdict": "", "yt": "9gPzjynsFGE"}, {"artist": "QUISE MUNEY", "song": "Microwave", "verdict": "", "yt": "IItWqGzz4XQ"}, {"artist": "BABY THE MAN", "song": "Reasonable Force", "verdict": "", "yt": "mBR05ryAe0o"}, {"artist": "OHIO MARK", "song": "The Art Of Being Dead Wrong", "verdict": "", "yt": "pnAfkKTHUWs"}, {"artist": "OCTOBER JONEZ", "song": "Gimmy That", "verdict": "", "yt": "dhmmNqno7RY"}, {"artist": "YRM ASAVV", "song": "Rules", "verdict": "", "yt": "3b_pEW5dp98"}, {"artist": "KEVIN SCARS", "song": "If You Only Knew", "verdict": "", "yt": "FotZYSwUAWI"}, {"artist": "BHB T", "song": "Playmaker Freestyle", "verdict": "", "yt": "e41AiOYmmig"}, {"artist": "GATOR DA DON", "song": "411 Uncut Freestyle", "verdict": "", "yt": "DwHREDCq9Fw"}, {"artist": "LARRY MOSSBURG", "song": "Everyday", "verdict": "", "yt": "ljLdsN2PhhQ"}, {"artist": "F.R.T. - RYE KING", "song": "Rye King (500)", "verdict": "", "yt": "ZrIwcVSq7RE"}, {"artist": "YUNG RIDA", "song": "No Body", "verdict": "", "yt": "6N5nplcrEBI"}, {"artist": "YADDA BABY", "song": "24 Yot Bars Pt 3", "verdict": "", "yt": "KNvorzQnQso"}, {"artist": "COOGI B", "song": "Pape Then Power", "verdict": "", "yt": "gZ6CxB_neBg"}, {"artist": "MESIAH", "song": "Ohio's New Wave", "verdict": "GAS", "yt": "ku7LeW0V_iQ"}, {"artist": "Y.B.I", "song": "Hustler", "verdict": "", "yt": "KZpeTQCufz4"}, {"artist": "DRAY10", "song": "The City", "verdict": "", "yt": "19TILIqzmCU"}, {"artist": "VAUNVERCETTI", "song": "Myself", "verdict": "", "yt": "XTRX4_AqFLw"}, {"artist": "ORENAMADE TANA", "song": "Pack A Punch", "verdict": "GAS", "yt": "Nt1pwoHbLpU"}, {"artist": "CITY 270", "song": "No Drama", "verdict": "TRASH", "yt": "6T9WsCPYe-o"}, {"artist": "MAC MERO", "song": "Hell N Back", "verdict": "GAS", "yt": "G4Xlo62tW1U"}, {"artist": "YELLOWFLAGG SQUEEK", "song": "Ghetto Prayers", "verdict": "GAS", "yt": "X8V3-PmXui0"}, {"artist": "O'SHEA THE WICKED", "song": "Never Ask the Sun (Back Again)", "verdict": "", "yt": "8RqhiA49-MY"}, {"artist": "UNCLE KOSA", "song": "If I Spent It I Meant It", "verdict": "GAS", "yt": "O9GzZQZ_MpM"}, {"artist": "LIL VEZE", "song": "Letter To Elo", "verdict": "GAS", "yt": "stNikk_1Fhk"}, {"artist": "EMONTE ADAMS ft. BIZZOE", "song": "Forever Chasing Blues", "verdict": "", "yt": "s-tbsjgNEjw"}, {"artist": "P THE EMCEE", "song": "Mask Off Freestyle", "verdict": "", "yt": "vSGVxHdYk2k"}, {"artist": "ALEX SCHOR", "song": "Insert Cash", "verdict": "", "yt": ""}, {"artist": "QUANDO RONDO", "song": "Head Gone", "verdict": "", "yt": ""}, {"artist": "BLAMIAN", "song": "Mario", "verdict": "", "yt": ""}, {"artist": "FOOGIANO", "song": "Halfway Out", "verdict": "", "yt": ""}, {"artist": "SLEAZYWORLD GO", "song": "Sleazy Flow", "verdict": "", "yt": ""}, {"artist": "KING VON", "song": "Took Her to the O", "verdict": "", "yt": ""}, {"artist": "YFN LUCCI", "song": "part III.", "verdict": "", "yt": ""}, {"artist": "TRAVIS SCOTT", "song": "Burn This Shit Down", "verdict": "", "yt": ""}, {"artist": "FREDO BANG", "song": "They Hate My", "verdict": "", "yt": ""}, {"artist": "GMD CASH", "song": "It Get Lonely", "verdict": "", "yt": ""}, {"artist": "REALCRIES", "song": "Loose Noose", "verdict": "", "yt": ""}, {"artist": "FUNERAL", "song": "Cinderella (ft. Big Bp)", "verdict": "", "yt": ""}, {"artist": "BURRELL KOBE", "song": "Lean With It", "verdict": "", "yt": ""}, {"artist": "J-NYCE", "song": "Let Go", "verdict": "", "yt": ""}, {"artist": "JAMES DIEM", "song": "FLOAT", "verdict": "", "yt": ""}, {"artist": "LORDSOULJA", "song": "The Phone", "verdict": "", "yt": ""}, {"artist": "B-EZ", "song": "Who Are You", "verdict": "", "yt": ""}, {"artist": "KYLE LEWIS", "song": "READ BETWEEN", "verdict": "", "yt": ""}, {"artist": "GMD CASH", "song": "It Get Lonely (LEGO remix)", "verdict": "", "yt": ""}, {"artist": "GINN LEE", "song": "Cray Cray", "verdict": "", "yt": "YKZYXquRLc4"}, {"artist": "BIG KEIONA", "song": "Like Ari", "verdict": "", "yt": ""}];
+let cur=0,currentKey=SONGS[0].artist+"|"+SONGS[0].song,unlocked=localStorage.getItem('gotUnlock')==='1';
+let votes=JSON.parse(localStorage.getItem('gotVotes')||'{}');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let AC,nodes={},recDest,recorder,chunks=[],unlockedAudio=false;
+function clickSfx(f=180){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.12);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.13)}catch(e){}}
+function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();recDest=AC.createMediaStreamDestination();
+ ['A','B'].forEach(d=>{const el=$('#audio'+d),src=AC.createMediaElementSource(el);
+  const low=AC.createBiquadFilter();low.type='lowshelf';low.frequency.value=200;
+  const mid=AC.createBiquadFilter();mid.type='peaking';mid.frequency.value=1000;
+  const high=AC.createBiquadFilter();high.type='highshelf';high.frequency.value=4000;
+  const gain=AC.createGain(),delay=AC.createDelay(1);delay.delayTime.value=.28;
+  const fb=AC.createGain();fb.gain.value=.35;const wet=AC.createGain();wet.gain.value=0;
+  src.connect(low).connect(mid).connect(high).connect(gain);gain.connect(AC.destination);gain.connect(recDest);
+  high.connect(delay);delay.connect(fb).connect(delay);delay.connect(wet).connect(gain);
+  nodes[d]={el,low,mid,high,gain,wet};});
+ setCross();}
+function setCross(){if(!AC)return;const v=$('#cross').value/100;nodes.A.gain.gain.value=Math.cos(v*Math.PI/2);nodes.B.gain.gain.value=Math.sin(v*Math.PI/2)}
+$('#cross').oninput=e=>{initAudio();setCross();clickSfx(120+e.target.value)};
+document.addEventListener('pointerdown',async()=>{initAudio();AC.resume();await window.blobsReady;
+ if(!unlockedAudio){unlockedAudio=true;const i=$('#intro');i.volume=.9;i.play().catch(()=>{});
+  setTimeout(()=>{nodes.A.el.play().catch(()=>{});syncSpin()},600);}},{once:false});
+document.addEventListener('click',e=>{if(e.target.closest('button,a,input')){initAudio();clickSfx();e.target.classList&&e.target.animate&&e.target.animate([{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:220})}});
+function syncSpin(){['A','B'].forEach(d=>{const r=document.querySelector(`[data-deck="${d}"]`);r.classList.toggle('spin',!$('#audio'+d).paused);
+ document.querySelector(`[data-act="play"][data-d="${d}"]`).textContent=$('#audio'+d).paused?'▶ PLAY':'⏸ PAUSE'})}
+$$('[data-act]').forEach(b=>b.onclick=()=>{initAudio();const d=b.dataset.d,el=$('#audio'+d);
+ if(b.dataset.act==='play'){el.paused?el.play():el.pause()}
+ if(b.dataset.act==='cue'){el.currentTime=0;el.play()}
+ if(b.dataset.act==='screw'){const on=el.playbackRate>.8;el.playbackRate=on?.72:1;el.preservesPitch=false;b.classList.toggle('on',on);
+   document.querySelector(`[data-speed="${d}"]`).value=el.playbackRate*100;$('#sp'+d).textContent=el.playbackRate.toFixed(2)+'x'}
+ if(b.dataset.act==='echo'){const on=nodes[d].wet.gain.value===0;nodes[d].wet.gain.value=on?.45:0;b.classList.toggle('on',on)}
+ setTimeout(syncSpin,80)});
+$$('[data-speed]').forEach(r=>r.oninput=()=>{const d=r.dataset.speed,el=$('#audio'+d);el.playbackRate=r.value/100;el.preservesPitch=false;$('#sp'+d).textContent=(r.value/100).toFixed(2)+'x'});
+$$('[data-eq]').forEach(r=>r.oninput=()=>{initAudio();const[d,band]=r.dataset.eq.split(':');nodes[d][band].gain.value=+r.value});
+$$('.record').forEach(rec=>{let down=false,lastX=0;rec.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;rec.setPointerCapture(e.pointerId)});
+ rec.addEventListener('pointermove',e=>{if(!down)return;const el=$('#audio'+rec.dataset.deck);el.currentTime=Math.max(0,el.currentTime+(e.clientX-lastX)*.02);lastX=e.clientX;clickSfx(90)});
+ rec.addEventListener('pointerup',()=>down=false)});
+function loadSong(i,play=true){cur=(i+SONGS.length)%SONGS.length;const s=SONGS[cur];currentKey=s.artist+'|'+s.song;
+ $('#nowTitle').textContent=s.artist+' — '+s.song;$('#yt').style.display='none';
+ ['A','B'].forEach(d=>{const el=$('#audio'+d);el.src=window.blobURLs[s.src]||s.src;el.load()});
+ if(play){initAudio();setTimeout(()=>{nodes.A.el.play().catch(()=>{});syncSpin()},150)} showCounts()}
+$('#nextSong').onclick=()=>loadSong(cur+1);
+function showCounts(){const v=votes[currentKey]||{gas:0,trash:0};$('#counts').textContent=`⛽ GAS ${v.gas}  ·  🗑 TRASH ${v.trash}`}
+function vote(kind){initAudio();votes[currentKey]=votes[currentKey]||{gas:0,trash:0};votes[currentKey][kind]++;
+ localStorage.setItem('gotVotes',JSON.stringify(votes));showCounts();
+ $('#stamp').textContent='YOUR VOTE: '+(kind==='gas'?'GAS 🔥':'TRASH 🗑');
+ const a=$(kind==='gas'?'#dropGas':'#dropTrash');a.currentTime=0;a.play().catch(()=>{});
+ $('#hero').classList.remove('shake');void $('#hero').offsetWidth;$('#hero').classList.add('shake');burst(kind==='gas'?'#00ff55':'#ff3300')}
+$('#btnGas').onclick=()=>vote('gas');$('#btnTrash').onclick=()=>vote('trash');
+$('#vzGas').onclick=()=>vote('gas');$('#vzTrash').onclick=()=>vote('trash');
+$('#shareVote').onclick=async()=>{const t=$('#stamp').textContent+' on '+$('#nowTitle').textContent+' — GAS OR TRASH, you decide! https://is.gd/48WuDC';
+ if(navigator.share)await navigator.share({text:t}).catch(()=>{});else{await navigator.clipboard.writeText(t);alert('Vote copied — paste it anywhere!')}};
+function pinOK(){let p=localStorage.getItem('gotPin');if(!p){p=prompt('Set MASTER PIN (Jovaun only):');if(p)localStorage.setItem('gotPin',p);return!!p}
+ return prompt('Master PIN:')===p}
+$('#resetVotes').onclick=()=>{if(pinOK()){votes={};localStorage.removeItem('gotVotes');showCounts();alert('Counts reset by master.')}};
+$('#masterBtn').onclick=()=>{if(pinOK()){unlocked=true;localStorage.setItem('gotUnlock','1');$('#recStatus').textContent='👑 Master/paid unlock ON — recording download free for you.';alert('Unlocked 👑')}
+ else alert('Wrong PIN. Paid $1.99? Email claim to trunkbangsessions@gmail.com for your unlock.')};
+$('#recBtn').onclick=()=>{initAudio();AC.resume();
+ if(recorder&&recorder.state==='recording'){recorder.stop();$('#recBtn').textContent='● RECORD MY MIX — $1.99 TO SAVE';return}
+ chunks=[];recorder=new MediaRecorder(recDest.stream);recorder.ondataavailable=e=>chunks.push(e.data);
+ recorder.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));const dl=$('#dlMix');dl.href=url;
+  if(unlocked){dl.style.display='inline-block';$('#recStatus').textContent='Mix saved — download ready ⬇'}
+  else{dl.style.display='none';$('#recStatus').textContent='Mix recorded 🔒 Pay $1.99 Cash App $Trunkbang + email claim, then MASTER/PAID UNLOCK to download. (Client-side lock — honest limit.)'}};
+ recorder.start();$('#recBtn').textContent='■ STOP RECORDING';$('#recStatus').textContent='Recording your mix… chop it up! 🔴'};
+$('#rail11').innerHTML=ELEVEN.map((a,i)=>`<div class="card">${a[2]?`<img data-b64src="${a[2]}" alt="${a[0]} digi mag cover">`:`<div style="aspect-ratio:.78;display:grid;place-items:center;background:#300;border-radius:9px">GAS OR TRASH<br>verified cover<br>coming</div>`}
+<h3>#${i+1} ${a[0]}</h3><p class="small">${a[1]}</p><button data-load11="${a[0]}">▶ LOAD / VOTE</button></div>`).join('');
+$$('[data-load11]').forEach(b=>b.onclick=()=>{const i=SONGS.findIndex(s=>s.artist.toLowerCase()===b.dataset.load11.toLowerCase());
+ if(i>=0)loadSong(i);else{currentKey=b.dataset.load11+'|mixtape';$('#nowTitle').textContent=b.dataset.load11+' — mixtape cut (audio loading soon)';showCounts()}
+ window.scrollTo({top:$('#hero').offsetHeight,behavior:'smooth'})});
+$('#inventory').innerHTML=INV.map((a,i)=>`<div class="artist"><b>${a.artist}</b><p class="small">${a.song}${a.verdict?' · '+a.verdict:''}</p><button data-inv="${i}">▶ LOAD / VOTE</button></div>`).join('');
+$$('[data-inv]').forEach(b=>b.onclick=()=>{const a=INV[+b.dataset.inv];currentKey=a.artist+'|'+a.song;
+ $('#nowTitle').textContent=a.artist+' — '+a.song;showCounts();
+ const si=SONGS.findIndex(s=>s.artist.toLowerCase()===a.artist.toLowerCase());
+ if(si>=0)loadSong(si);else if(a.yt){const yt=$('#yt');yt.src='https://www.youtube.com/embed/'+a.yt+'?autoplay=1';yt.style.display='block'}
+ else alert('Audio link pending for '+a.artist+' — vote still counts here.');
+ window.scrollTo({top:$('#hero').offsetHeight,behavior:'smooth'})});
+/* smoke + flames */
+const cv=$('#smoke'),ctx=cv.getContext('2d');let parts=[];
+function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}size();addEventListener('resize',size);
+function burst(color){for(let i=0;i<70;i++)parts.push({x:cv.width*(color==='#00ff55'?.23:.79),y:cv.height*.68,vx:(Math.random()-.5)*7,vy:-Math.random()*7-2,l:60,c:color})}
+(function loop(){ctx.clearRect(0,0,cv.width,cv.height);
+ if(Math.random()<.7)parts.push({x:Math.random()*cv.width,y:cv.height,vx:(Math.random()-.5)*.7,vy:-Math.random()*2-.6,l:90,c:Math.random()<.6?'rgba(255,70,0,.5)':'rgba(180,180,180,.28)'});
+ parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l--;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,3+Math.random()*9,0,7);ctx.fill()});
+ requestAnimationFrame(loop)})();
+
+<script>
+window.blobURLs={};window.blobsReady=(async()=>{
+ const paths=[...new Set([...document.querySelectorAll('[data-b64src]')].map(e=>e.dataset.b64src)
+   .concat(SONGS.map(s=>s.src)).concat(ELEVEN.map(a=>a[2]).filter(Boolean)))];
+ await Promise.all(paths.map(async p=>{
+  const t=await (await fetch(p+'.b64')).text();
+  const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const type=p.endsWith('.mp3')?'audio/mpeg':p.endsWith('.mp4')?'video/mp4':p.endsWith('.png')?'image/png':'image/jpeg';
+  window.blobURLs[p]=URL.createObjectURL(new Blob([bytes],{type}));
+ }));
+ document.querySelectorAll('[data-b64src]').forEach(e=>{e.src=window.blobURLs[e.dataset.b64src]});
+ const v=document.querySelector('video.base'); if(v)v.play().catch(()=>{});
+})();
+</script>
+showCounts();syncSpin();
+</script></body></html>
