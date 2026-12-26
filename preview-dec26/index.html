@@ -209,7 +209,7 @@ $$('.record').forEach(rec=>{let down=false,lastX=0;rec.addEventListener('pointer
 function loadSong(i,play=true){cur=(i+SONGS.length)%SONGS.length;const s=SONGS[cur];currentKey=s.artist+'|'+s.song;
  $('#nowTitle').textContent=s.artist+' — '+s.song;$('#yt').style.display='none';
  mediaURL(s.src).then(u=>{['A','B'].forEach(d=>{const el=$('#audio'+d);el.src=u;el.load()});if(play)$('#audioA').play().catch(()=>{})});
- setTimeout(syncSpin,400) showCounts()}
+ setTimeout(syncSpin,400);showCounts()}
 $('#nextSong').onclick=()=>loadSong(cur+1);
 function showCounts(){const v=votes[currentKey]||{gas:0,trash:0};$('#counts').textContent=`⛽ GAS ${v.gas}  ·  🗑 TRASH ${v.trash}`}
 function vote(kind){votes[currentKey]=votes[currentKey]||{gas:0,trash:0};votes[currentKey][kind]++;
@@ -281,7 +281,7 @@ function drawLive(){const c=$('#liveCanvas'),x=c.getContext('2d');const hero=doc
    if(live.green){x.save();x.globalCompositeOperation='screen';x.drawImage(cam,900,460,w,h);x.restore()}
    else x.drawImage(cam,900,460,w,h);x.strokeStyle='#f00';x.lineWidth=6;x.strokeRect(900,460,w,h)}
   x.fillStyle='#fff';x.font='44px Anton, sans-serif';x.fillText($('#nowTitle').textContent,40,680);
-  x.fillStyle='#f00';x.font='36px 'Luckiest Guy', Anton, sans-serif';x.fillText('GAS OR TRASH LIVE',40,60);
+  x.fillStyle='#f00';x.font='36px "Luckiest Guy", Anton, sans-serif';x.fillText('GAS OR TRASH LIVE',40,60);
   requestAnimationFrame(f)})()}
 async function getCam(screen){initAudio();const s=screen?await navigator.mediaDevices.getDisplayMedia({video:true,audio:true})
  :await navigator.mediaDevices.getUserMedia({video:true,audio:true});
