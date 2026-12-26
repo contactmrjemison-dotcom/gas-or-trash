@@ -74,24 +74,44 @@ section{perspective:1100px}
 #dockGas{background:radial-gradient(circle at 50% 25%,#8dffab,#00a83a 65%,#034d1a)}#dockTrash{background:radial-gradient(circle at 50% 25%,#ff9a7d,#d00 65%,#4d0303)}
 .vote button{font-family:'Luckiest Guy';box-shadow:0 12px 0 #0008,0 22px 40px #000}
 .pad{font-family:'Luckiest Guy';letter-spacing:.02em;text-shadow:2px 2px 0 #000}
+
+/* V4 */
+#heroDock .dockCounts{display:flex;gap:6px;align-items:center}
+#heroDock .dockCounts b{font-family:'Luckiest Guy';font-size:clamp(22px,6vw,38px);line-height:1;text-shadow:3px 3px 0 #000}
+#dockGasN{color:#39ff6a}#dockTrashN{color:#ff4b33}
+#counts{font-family:'Luckiest Guy';font-size:clamp(30px,8vw,56px)!important;text-shadow:3px 3px 0 #000}
+.nowFlex{display:flex;gap:14px;align-items:center;justify-content:center;text-align:left}
+#nowCover{width:min(34vw,170px);aspect-ratio:.78;object-fit:cover;border:4px solid #fff;border-radius:16px;box-shadow:0 20px 40px #000,0 0 34px #f006;transform:rotateY(-14deg) rotateX(4deg)}
+.remixBadge{display:inline-block;background:linear-gradient(#ff2a00,#8a0000);border:3px solid #fff;border-radius:40px;padding:6px 16px;font-family:'Luckiest Guy';font-size:clamp(15px,4vw,22px);box-shadow:0 0 24px #f008}
+.adSlot{margin:14px auto;max-width:980px;border:4px dashed #ffcf00;border-radius:20px;padding:18px 12px;text-align:center;background:linear-gradient(145deg,#2a1a00,#0a0a0a);box-shadow:0 20px 44px #000}
+.adSlot h3{color:#ffcf00}.adSlot button{background:#ffcf00;color:#000;border:3px solid #fff;border-radius:60px;padding:14px 26px;font-family:'Luckiest Guy';font-size:clamp(18px,5vw,28px)}
+#fxStage{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+.flyEmoji{position:absolute;font-size:clamp(34px,9vw,72px);animation:flyAcross 2.4s cubic-bezier(.2,.8,.3,1) forwards;text-shadow:0 8px 20px #000}
+@keyframes flyAcross{0%{transform:translate(-15vw,20vh) rotate(-20deg) scale(.6);opacity:0}15%{opacity:1}55%{transform:translate(45vw,-8vh) rotate(18deg) scale(1.25)}100%{transform:translate(112vw,14vh) rotate(-14deg) scale(.8);opacity:0}}
+.bigStamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-family:'Luckiest Guy';font-size:clamp(54px,16vw,150px);text-shadow:6px 6px 0 #000;animation:stampIn 1.6s forwards;white-space:nowrap}
+@keyframes stampIn{0%{transform:translate(-50%,-50%) scale(3) rotate(-10deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1) rotate(-4deg);opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1.1)}}
+#gl3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.85}
+.ctl button.on{outline:3px solid #ffcf00}
 </style></head><body>
 <div id="boom"><div><img data-media="assets/logo-varsity.png" alt="GAS OR TRASH" style="width:min(92vw,760px);filter:drop-shadow(0 10px 24px #000)"><h1 style="font-size:clamp(26px,7vw,54px)">IS IT GAS OR TRASH? 🔥</h1></div></div>
 
 <header class="hero" id="hero">
 <video class="base" data-media="assets/hero-loop.mp4" data-poster="assets/hero-exact.jpg" autoplay muted loop playsinline style="width:100%;display:block" aria-label="Jovaun giant above Gas or Trash, hands slamming GAS and TRASH buttons"></video>
-<canvas id="smoke"></canvas><div class="glow" id="glowG"></div><div class="glow" id="glowT"></div>
+<canvas id="smoke"></canvas><canvas id="gl3d"></canvas><div class="glow" id="glowG"></div><div class="glow" id="glowT"></div>
 <button class="votezone" id="vzGas" aria-label="Vote GAS"></button>
 <button class="votezone" id="vzTrash" aria-label="Vote TRASH"></button>
 </header>
-<div id="heroDock"><img class="dockImg" data-media="assets/hero-exact.jpg" alt="Jovaun hands on GAS and TRASH"><div class="dockTitle" id="dockTitle">TrevoLand<br>⛽ GAS or TRASH 🗑</div><button id="dockGas">⛽ GAS</button><button id="dockTrash">🗑 TRASH</button></div>
+<div id="heroDock"><img class="dockImg" data-media="assets/hero-exact.jpg" alt="Jovaun hands on GAS and TRASH"><div class="dockTitle" id="dockTitle">TrevoLand<br>⛽ GAS or TRASH 🗑</div><div class="dockCounts"><b id="dockGasN">0</b><button id="dockGas">⛽ GAS</button><button id="dockTrash">🗑 TRASH</button><b id="dockTrashN">0</b></div></div>
 
+<div class="adSlot" id="commercialSlot"><h3>📺 COMMERCIAL SLOT — YOUR AD HERE</h3><p class="small">Press play: sponsor commercial plays here under the banner. Sellable slot — book: trunkbangsessions@gmail.com · Sponsor Bar $75/mo</p><button id="adPlay">▶ PLAY COMMERCIAL</button><p id="adStatus" class="small"></p></div>
 <section class="now">
 <img data-media="assets/logo-varsity.png" alt="GAS OR TRASH" style="width:min(94vw,720px);margin:4px auto 0;display:block;filter:drop-shadow(0 8px 20px #f00a)">
-<div class="nowCard"><div class="kicker" id="nowKicker">🔥 FRESHEST ON THE TURNTABLE</div><h2 id="nowTitle">TrevoLand</h2><div id="nowSong" style="font-family:'Luckiest Guy';color:#ffcf00;font-size:clamp(20px,5vw,34px);text-shadow:2px 2px 0 #000">“Demon Talk Freestyle”</div>
+<div class="nowCard"><div class="nowFlex"><img id="nowCover" data-media="assets/hero-exact.jpg" alt="Artist magazine cover"><div><div class="kicker" id="nowKicker">🔥 FRESHEST ON THE TURNTABLE</div><h2 id="nowTitle">TrevoLand</h2><span class="remixBadge">🎧 DJ GANG AN NEM REMIX</span></div></div><div id="nowSong" style="font-family:'Luckiest Guy';color:#ffcf00;font-size:clamp(20px,5vw,34px);text-shadow:2px 2px 0 #000">“Demon Talk Freestyle”</div>
 <p id="playStatus" class="small" style="font-size:17px;color:#fff">Loaded on the turntable below — hit PLAY on the deck. 🔊</p></div>
 <div class="decks">
 <div class="deck" id="deckA"><h3>🎧 TURNTABLE</h3><div class="recordWrap"><div class="record" data-deck="A"><div class="label" id="vinylLabel">GAS<br>OR<br>TRASH</div></div></div>
-<div class="ctl"><button id="prevSong">⏮ PREV</button><button id="playBtn" data-act="play" data-d="A">▶ PLAY</button><button id="nextSong2">NEXT ⏭</button><button data-act="cue" data-d="A">CUE</button><button data-act="screw" data-d="A">CHOP &amp; SCREW</button><button data-act="echo" data-d="A">ECHO</button></div>
+<div class="ctl"><button id="prevSong">⏮ PREV</button><button id="playBtn" data-act="play" data-d="A">▶ PLAY</button><button id="nextSong2">NEXT ⏭</button><button data-act="cue" data-d="A">CUE</button><button data-act="screw" data-d="A">CHOP &amp; SCREW</button><button data-act="echo" data-d="A" id="echoBtn">ECHO ON BEAT</button><button id="loopBtn">🔁 LOOP 1/4</button><button id="tapBpm">👆 TAP BPM</button><span id="bpmOut" class="small">BPM 120</span></div>
+<div class="ctl"><label class="big" style="cursor:pointer">⬆ UPLOAD SONG FROM PHONE<input type="file" id="uploadSong" accept="audio/*" style="display:none"></label></div><p id="uploadStatus" class="small"></p>
 <label>SPEED <span id="spA">1.00x</span></label><input type="range" min="50" max="150" value="100" data-speed="A">
 <label>BASS</label><input type="range" min="-15" max="15" value="0" data-eq="A:low">
 <label>MIDS</label><input type="range" min="-15" max="15" value="0" data-eq="A:mid">
@@ -169,6 +189,7 @@ section{perspective:1100px}
 <button id="goLiveBtn" style="background:#f00;font-size:22px">🔴 GO LIVE</button><button id="stopLiveBtn">⏹ STOP</button>
 </div><p id="liveStatus" class="small">Songs from decks are in the live audio mix. Set FB/IG/YT/TikTok destinations inside Restream first.</p>
 <video id="camVid" autoplay muted playsinline style="display:none"></video></section>
+<div class="adSlot"><h3>⭐ SPONSOR SLOT — YOUR BRAND HERE</h3><p class="small">Second sellable slot mid-page + sponsor intro option: “Presented by YOUR BRAND” opening. Book $75/mo sponsor bar: trunkbangsessions@gmail.com</p><button onclick="location.href='mailto:trunkbangsessions@gmail.com?subject=Sponsor%20Slot%20Gas%20or%20Trash'">⭐ BOOK SPONSOR SLOT</button></div>
 <section><h2>💰 Artist Packages &amp; Show Upgrades</h2>
 <div class="pack">
 <div>FREE DEMO SUBMISSION<div class="price">FREE</div><p class="small">MP3 + 15-sec shout-out to trunkbangsessions@gmail.com</p></div>
@@ -185,7 +206,7 @@ section{perspective:1100px}
 <img data-media="assets/dj-gang-an-nem.png" alt="DJ Gang An Nem" style="width:min(80vw,460px);display:block;margin:18px auto 4px"><p class="small">Hosted by Jovaun Rell Jemison · DJ Gang An Nem · Sponsors: DistroKid · All Star Appliance LLC · J-Fadez · TrunkBang</p>
 </section>
 
-<div id="masterBar"><button id="barExpand">👑 MASTER ▲</button><button id="barMic">🎙 MIC</button><button id="barCam">📷 CAM</button><button id="barPodcast">🎧 PODCAST</button><button id="barVocal">🎙 FX: OFF</button><button id="barStreamYard">🟢 STREAMYARD LIVE</button></div>
+<div id="fxStage"></div><div id="masterBar"><button id="barExpand">👑 MASTER ▲</button><button id="barMic">🎙 MIC</button><button id="barCam">📷 CAM</button><button id="barPodcast">🎧 PODCAST</button><button id="barVocal">🎙 FX: OFF</button><button id="barStreamYard">🟢 STREAMYARD LIVE</button></div>
 <audio id="audioA"  data-media="songs/trevoland-demon-talk.mp3" preload="metadata" crossorigin="anonymous"></audio>
 <audio id="intro" data-media="assets/intro-short.mp3" preload="auto"></audio>
 <audio id="dropGas" data-media="assets/drop-gas.mp3" preload="none"></audio>
@@ -193,20 +214,20 @@ section{perspective:1100px}
 
 <script>
 const SONGS=[
- {artist:"TrevoLand",song:"Demon Talk Freestyle",src:"songs/trevoland-demon-talk.mp3"},
- {artist:"Steloh",song:"HYPOCRISY",src:"songs/steloh-hypocrisy.mp3"},
- {artist:"2slimey",song:"Say Sum",src:"songs/2slimey-say-sum.mp3"},
- {artist:"JORDA.",song:"GET IN DERE",src:"songs/jorda-get-in-dere.mp3"},
- {artist:"Blu Sauc3",song:"Okay",src:"songs/blu-okay.mp3"},
- {artist:"GMD Cash",song:"It Get Lonely",src:"songs/gmd-it-get-lonely.mp3"},
- {artist:"MKT",song:"HYWI",src:"songs/mkt-hywi.mp3"}];
+ {artist:"TrevoLand",cover:"assets/hero-exact.jpg",song:"Demon Talk Freestyle",src:"songs/trevoland-demon-talk.mp3"},
+ {artist:"Steloh",cover:"assets/hero-exact.jpg",song:"HYPOCRISY",src:"songs/steloh-hypocrisy.mp3"},
+ {artist:"2slimey",cover:"assets/hero-exact.jpg",song:"Say Sum",src:"songs/2slimey-say-sum.mp3"},
+ {artist:"JORDA.",cover:"assets/hero-exact.jpg",song:"GET IN DERE",src:"songs/jorda-get-in-dere.mp3"},
+ {artist:"Blu Sauc3",cover:"assets/covers/blu.jpg",song:"Okay",src:"songs/blu-okay.mp3"},
+ {artist:"GMD Cash",cover:"assets/covers/gmd.jpg",song:"It Get Lonely",src:"songs/gmd-it-get-lonely.mp3"},
+ {artist:"MKT",cover:"assets/covers/mkt.jpg",song:"HYWI",src:"songs/mkt-hywi.mp3"}];
 const ELEVEN=[
  ["GMD Cash","It Get Lonely","assets/covers/gmd.jpg"],["Blu Sauc3","Okay","assets/covers/blu.jpg"],
  ["ELI5EVER","Mixtape cut","assets/covers/eli.jpg"],["Lay Luscious","Mixtape cut","assets/covers/lay.jpg"],
  ["J-Nyce","Let Go",""],["MKT","HYWI","assets/covers/mkt.jpg"],["LordSoulja","The Phone","assets/covers/lord.jpg"],
  ["YRM Asavv","Rules","assets/covers/yrm.jpg"],["Milleni","Mixtape cut","assets/covers/milleni.jpg"],
  ["S.L. Perion","Better's Better","assets/covers/perion.jpg"],["J Cutta","Mixtape cut","assets/covers/jcutta.jpg"]];
-const INV=[{"artist": "GR8MAN GWAPO", "song": "Too Easy", "verdict": "", "yt": "GL3o07OZvFY"}, {"artist": "ZXCH!", "song": "Cloud 9", "verdict": "", "yt": "9gPzjynsFGE"}, {"artist": "QUISE MUNEY", "song": "Microwave", "verdict": "", "yt": "IItWqGzz4XQ"}, {"artist": "BABY THE MAN", "song": "Reasonable Force", "verdict": "", "yt": "mBR05ryAe0o"}, {"artist": "OHIO MARK", "song": "The Art Of Being Dead Wrong", "verdict": "", "yt": "pnAfkKTHUWs"}, {"artist": "OCTOBER JONEZ", "song": "Gimmy That", "verdict": "", "yt": "dhmmNqno7RY"}, {"artist": "YRM ASAVV", "song": "Rules", "verdict": "", "yt": "3b_pEW5dp98"}, {"artist": "KEVIN SCARS", "song": "If You Only Knew", "verdict": "", "yt": "FotZYSwUAWI"}, {"artist": "BHB T", "song": "Playmaker Freestyle", "verdict": "", "yt": "e41AiOYmmig"}, {"artist": "GATOR DA DON", "song": "411 Uncut Freestyle", "verdict": "", "yt": "DwHREDCq9Fw"}, {"artist": "LARRY MOSSBURG", "song": "Everyday", "verdict": "", "yt": "ljLdsN2PhhQ"}, {"artist": "F.R.T. - RYE KING", "song": "Rye King (500)", "verdict": "", "yt": "ZrIwcVSq7RE"}, {"artist": "YUNG RIDA", "song": "No Body", "verdict": "", "yt": "6N5nplcrEBI"}, {"artist": "YADDA BABY", "song": "24 Yot Bars Pt 3", "verdict": "", "yt": "KNvorzQnQso"}, {"artist": "COOGI B", "song": "Pape Then Power", "verdict": "", "yt": "gZ6CxB_neBg"}, {"artist": "MESIAH", "song": "Ohio's New Wave", "verdict": "GAS", "yt": "ku7LeW0V_iQ"}, {"artist": "Y.B.I", "song": "Hustler", "verdict": "", "yt": "KZpeTQCufz4"}, {"artist": "DRAY10", "song": "The City", "verdict": "", "yt": "19TILIqzmCU"}, {"artist": "VAUNVERCETTI", "song": "Myself", "verdict": "", "yt": "XTRX4_AqFLw"}, {"artist": "ORENAMADE TANA", "song": "Pack A Punch", "verdict": "GAS", "yt": "Nt1pwoHbLpU"}, {"artist": "CITY 270", "song": "No Drama", "verdict": "TRASH", "yt": "6T9WsCPYe-o"}, {"artist": "MAC MERO", "song": "Hell N Back", "verdict": "GAS", "yt": "G4Xlo62tW1U"}, {"artist": "YELLOWFLAGG SQUEEK", "song": "Ghetto Prayers", "verdict": "GAS", "yt": "X8V3-PmXui0"}, {"artist": "O'SHEA THE WICKED", "song": "Never Ask the Sun (Back Again)", "verdict": "", "yt": "8RqhiA49-MY"}, {"artist": "UNCLE KOSA", "song": "If I Spent It I Meant It", "verdict": "GAS", "yt": "O9GzZQZ_MpM"}, {"artist": "LIL VEZE", "song": "Letter To Elo", "verdict": "GAS", "yt": "stNikk_1Fhk"}, {"artist": "EMONTE ADAMS ft. BIZZOE", "song": "Forever Chasing Blues", "verdict": "", "yt": "s-tbsjgNEjw"}, {"artist": "P THE EMCEE", "song": "Mask Off Freestyle", "verdict": "", "yt": "vSGVxHdYk2k"}, {"artist": "ALEX SCHOR", "song": "Insert Cash", "verdict": "", "yt": ""}, {"artist": "QUANDO RONDO", "song": "Head Gone", "verdict": "", "yt": ""}, {"artist": "BLAMIAN", "song": "Mario", "verdict": "", "yt": ""}, {"artist": "FOOGIANO", "song": "Halfway Out", "verdict": "", "yt": ""}, {"artist": "SLEAZYWORLD GO", "song": "Sleazy Flow", "verdict": "", "yt": ""}, {"artist": "KING VON", "song": "Took Her to the O", "verdict": "", "yt": ""}, {"artist": "YFN LUCCI", "song": "part III.", "verdict": "", "yt": ""}, {"artist": "TRAVIS SCOTT", "song": "Burn This Shit Down", "verdict": "", "yt": ""}, {"artist": "FREDO BANG", "song": "They Hate My", "verdict": "", "yt": ""}, {"artist": "GMD CASH", "song": "It Get Lonely", "verdict": "", "yt": ""}, {"artist": "REALCRIES", "song": "Loose Noose", "verdict": "", "yt": ""}, {"artist": "FUNERAL", "song": "Cinderella (ft. Big Bp)", "verdict": "", "yt": ""}, {"artist": "BURRELL KOBE", "song": "Lean With It", "verdict": "", "yt": ""}, {"artist": "J-NYCE", "song": "Let Go", "verdict": "", "yt": ""}, {"artist": "JAMES DIEM", "song": "FLOAT", "verdict": "", "yt": ""}, {"artist": "LORDSOULJA", "song": "The Phone", "verdict": "", "yt": ""}, {"artist": "B-EZ", "song": "Who Are You", "verdict": "", "yt": ""}, {"artist": "KYLE LEWIS", "song": "READ BETWEEN", "verdict": "", "yt": ""}, {"artist": "GMD CASH", "song": "It Get Lonely (LEGO remix)", "verdict": "", "yt": ""}, {"artist": "GINN LEE", "song": "Cray Cray", "verdict": "", "yt": "YKZYXquRLc4"}, {"artist": "BIG KEIONA", "song": "Like Ari", "verdict": "", "yt": ""}];
+const INV=[{"artist":"LEIA ALEXIS","song":"Audio pending — upload MP3 / send link","verdict":"","yt":""},{"artist": "GR8MAN GWAPO", "song": "Too Easy", "verdict": "", "yt": "GL3o07OZvFY"}, {"artist": "ZXCH!", "song": "Cloud 9", "verdict": "", "yt": "9gPzjynsFGE"}, {"artist": "QUISE MUNEY", "song": "Microwave", "verdict": "", "yt": "IItWqGzz4XQ"}, {"artist": "BABY THE MAN", "song": "Reasonable Force", "verdict": "", "yt": "mBR05ryAe0o"}, {"artist": "OHIO MARK", "song": "The Art Of Being Dead Wrong", "verdict": "", "yt": "pnAfkKTHUWs"}, {"artist": "OCTOBER JONEZ", "song": "Gimmy That", "verdict": "", "yt": "dhmmNqno7RY"}, {"artist": "YRM ASAVV", "song": "Rules", "verdict": "", "yt": "3b_pEW5dp98"}, {"artist": "KEVIN SCARS", "song": "If You Only Knew", "verdict": "", "yt": "FotZYSwUAWI"}, {"artist": "BHB T", "song": "Playmaker Freestyle", "verdict": "", "yt": "e41AiOYmmig"}, {"artist": "GATOR DA DON", "song": "411 Uncut Freestyle", "verdict": "", "yt": "DwHREDCq9Fw"}, {"artist": "LARRY MOSSBURG", "song": "Everyday", "verdict": "", "yt": "ljLdsN2PhhQ"}, {"artist": "F.R.T. - RYE KING", "song": "Rye King (500)", "verdict": "", "yt": "ZrIwcVSq7RE"}, {"artist": "YUNG RIDA", "song": "No Body", "verdict": "", "yt": "6N5nplcrEBI"}, {"artist": "YADDA BABY", "song": "24 Yot Bars Pt 3", "verdict": "", "yt": "KNvorzQnQso"}, {"artist": "COOGI B", "song": "Pape Then Power", "verdict": "", "yt": "gZ6CxB_neBg"}, {"artist": "MESIAH", "song": "Ohio's New Wave", "verdict": "GAS", "yt": "ku7LeW0V_iQ"}, {"artist": "Y.B.I", "song": "Hustler", "verdict": "", "yt": "KZpeTQCufz4"}, {"artist": "DRAY10", "song": "The City", "verdict": "", "yt": "19TILIqzmCU"}, {"artist": "VAUNVERCETTI", "song": "Myself", "verdict": "", "yt": "XTRX4_AqFLw"}, {"artist": "ORENAMADE TANA", "song": "Pack A Punch", "verdict": "GAS", "yt": "Nt1pwoHbLpU"}, {"artist": "CITY 270", "song": "No Drama", "verdict": "TRASH", "yt": "6T9WsCPYe-o"}, {"artist": "MAC MERO", "song": "Hell N Back", "verdict": "GAS", "yt": "G4Xlo62tW1U"}, {"artist": "YELLOWFLAGG SQUEEK", "song": "Ghetto Prayers", "verdict": "GAS", "yt": "X8V3-PmXui0"}, {"artist": "O'SHEA THE WICKED", "song": "Never Ask the Sun (Back Again)", "verdict": "", "yt": "8RqhiA49-MY"}, {"artist": "UNCLE KOSA", "song": "If I Spent It I Meant It", "verdict": "GAS", "yt": "O9GzZQZ_MpM"}, {"artist": "LIL VEZE", "song": "Letter To Elo", "verdict": "GAS", "yt": "stNikk_1Fhk"}, {"artist": "EMONTE ADAMS ft. BIZZOE", "song": "Forever Chasing Blues", "verdict": "", "yt": "s-tbsjgNEjw"}, {"artist": "P THE EMCEE", "song": "Mask Off Freestyle", "verdict": "", "yt": "vSGVxHdYk2k"}, {"artist": "ALEX SCHOR", "song": "Insert Cash", "verdict": "", "yt": ""}, {"artist": "QUANDO RONDO", "song": "Head Gone", "verdict": "", "yt": ""}, {"artist": "BLAMIAN", "song": "Mario", "verdict": "", "yt": ""}, {"artist": "FOOGIANO", "song": "Halfway Out", "verdict": "", "yt": ""}, {"artist": "SLEAZYWORLD GO", "song": "Sleazy Flow", "verdict": "", "yt": ""}, {"artist": "KING VON", "song": "Took Her to the O", "verdict": "", "yt": ""}, {"artist": "YFN LUCCI", "song": "part III.", "verdict": "", "yt": ""}, {"artist": "TRAVIS SCOTT", "song": "Burn This Shit Down", "verdict": "", "yt": ""}, {"artist": "FREDO BANG", "song": "They Hate My", "verdict": "", "yt": ""}, {"artist": "GMD CASH", "song": "It Get Lonely", "verdict": "", "yt": ""}, {"artist": "REALCRIES", "song": "Loose Noose", "verdict": "", "yt": ""}, {"artist": "FUNERAL", "song": "Cinderella (ft. Big Bp)", "verdict": "", "yt": ""}, {"artist": "BURRELL KOBE", "song": "Lean With It", "verdict": "", "yt": ""}, {"artist": "J-NYCE", "song": "Let Go", "verdict": "", "yt": ""}, {"artist": "JAMES DIEM", "song": "FLOAT", "verdict": "", "yt": ""}, {"artist": "LORDSOULJA", "song": "The Phone", "verdict": "", "yt": ""}, {"artist": "B-EZ", "song": "Who Are You", "verdict": "", "yt": ""}, {"artist": "KYLE LEWIS", "song": "READ BETWEEN", "verdict": "", "yt": ""}, {"artist": "GMD CASH", "song": "It Get Lonely (LEGO remix)", "verdict": "", "yt": ""}, {"artist": "GINN LEE", "song": "Cray Cray", "verdict": "", "yt": "YKZYXquRLc4"}, {"artist": "BIG KEIONA", "song": "Like Ari", "verdict": "", "yt": ""}];
 let cur=0,currentKey=SONGS[0].artist+"|"+SONGS[0].song,unlocked=localStorage.getItem('gotUnlock')==='1';
 let votes=JSON.parse(localStorage.getItem('gotVotes')||'{}');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -235,7 +256,7 @@ function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudio
   const fb=AC.createGain();fb.gain.value=.35;const wet=AC.createGain();wet.gain.value=0;
   src.connect(low).connect(mid).connect(high).connect(gain);gain.connect(AC.destination);gain.connect(recDest);
   high.connect(delay);delay.connect(fb).connect(delay);delay.connect(wet).connect(gain);
-  nodes[d]={el,low,mid,high,gain,wet};});
+  nodes[d]={el,low,mid,high,gain,wet,delay};});
 }
 document.addEventListener('click',e=>{if(e.target.closest('button,a,input')){clickSfx();e.target.classList&&e.target.animate&&e.target.animate([{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:220})}});
 function syncSpin(){['A'].forEach(d=>{const r=document.querySelector(`[data-deck="${d}"]`);r.classList.toggle('spin',!$('#audio'+d).paused);
@@ -245,7 +266,7 @@ $$('[data-act]').forEach(b=>b.onclick=()=>{const d=b.dataset.d,el=$('#audio'+d);
  if(b.dataset.act==='cue'){el.currentTime=0;el.play()}
  if(b.dataset.act==='screw'){const on=el.playbackRate>.8;el.playbackRate=on?.72:1;el.preservesPitch=false;b.classList.toggle('on',on);
    document.querySelector(`[data-speed="${d}"]`).value=el.playbackRate*100;$('#sp'+d).textContent=el.playbackRate.toFixed(2)+'x'}
- if(b.dataset.act==='echo'){initAudio();AC.resume();const on=nodes[d].wet.gain.value===0;nodes[d].wet.gain.value=on?.45:0;b.classList.toggle('on',on)}
+ if(b.dataset.act==='echo'){initAudio();AC.resume();const on=nodes[d].wet.gain.value===0;nodes[d].wet.gain.value=on?.45:0;if(on&&window.echoSync)echoSync();b.classList.toggle('on',on)}
  setTimeout(syncSpin,80)});
 $$('[data-speed]').forEach(r=>r.oninput=()=>{const d=r.dataset.speed,el=$('#audio'+d);el.playbackRate=r.value/100;el.preservesPitch=false;$('#sp'+d).textContent=(r.value/100).toFixed(2)+'x'});
 $$('[data-eq]').forEach(r=>r.oninput=()=>{initAudio();AC.resume();const[d,band]=r.dataset.eq.split(':');nodes[d][band].gain.value=+r.value});
@@ -261,10 +282,10 @@ async function togglePlay(){const el=$('#audioA'),intro=$('#intro');
   await el.play();$('#playStatus').textContent='🔥 PLAYING: '+SONGS[cur].artist+' — '+SONGS[cur].song+' · GAS or TRASH? Vote!';
  }catch(e){$('#playStatus').textContent='⚠️ Audio blocked: '+e.message+' — tap PLAY again, volume up'}
  syncSpin()}
-function setNow(artist,song){$('#nowTitle').textContent=artist;$('#nowSong').textContent='“'+song+'”';
+function setNow(artist,song,cover){const nc=$('#nowCover');if(nc){const c=cover||(SONGS.find(x=>x.artist.toLowerCase()===artist.toLowerCase())||{}).cover||(ELEVEN.find(x=>x[0].toLowerCase()===artist.toLowerCase())||[])[2]||'assets/hero-exact.jpg';setMedia(nc,c).catch(()=>{})}$('#nowTitle').textContent=artist;$('#nowSong').textContent='“'+song+'”';
  $('#dockTitle').innerHTML=artist+'<br>⛽ GAS or TRASH 🗑';$('#vinylLabel').innerHTML=artist.split(' ')[0].toUpperCase()+'<br>★<br>GAS OR TRASH'}
 async function loadSong(i,play=true){cur=(i+SONGS.length)%SONGS.length;const s=SONGS[cur];currentKey=s.artist+'|'+s.song;
- setNow(s.artist,s.song);$('#nowKicker').textContent=cur===0?'🔥 FRESHEST ON THE TURNTABLE':'🎤 ON THE TURNTABLE';$('#yt').style.display='none';showCounts();whoosh();
+ setNow(s.artist,s.song,s.cover);$('#nowKicker').textContent=cur===0?'🔥 FRESHEST ON THE TURNTABLE':'🎤 ON THE TURNTABLE';$('#yt').style.display='none';showCounts();whoosh();
  const el=$('#audioA');el.pause();$('#playStatus').textContent='⏳ Loading '+s.artist+'…';
  try{el.src=await mediaURL(s.src);el.load();
   if(play){await el.play();$('#playStatus').textContent='🔥 PLAYING: '+s.artist+' — '+s.song+' · GAS or TRASH? Vote!'}
@@ -272,12 +293,12 @@ async function loadSong(i,play=true){cur=(i+SONGS.length)%SONGS.length;const s=S
  }catch(e){$('#playStatus').textContent='⚠️ '+s.artist+' load failed: '+e.message}
  syncSpin()}
 $('#nextSong2').onclick=()=>loadSong(cur+1);$('#prevSong').onclick=()=>loadSong(cur-1);
-function showCounts(){const v=votes[currentKey]||{gas:0,trash:0};$('#counts').textContent=`⛽ GAS ${v.gas}  ·  🗑 TRASH ${v.trash}`}
+function showCounts(){const v=votes[currentKey]||{gas:0,trash:0};$('#counts').innerHTML=`<span style="color:#39ff6a">⛽ GAS ${v.gas}</span> · <span style="color:#ff4b33">🗑 TRASH ${v.trash}</span>`;const g=$('#dockGasN'),t=$('#dockTrashN');if(g)g.textContent=v.gas;if(t)t.textContent=v.trash}
 function vote(kind){votes[currentKey]=votes[currentKey]||{gas:0,trash:0};votes[currentKey][kind]++;
  localStorage.setItem('gotVotes',JSON.stringify(votes));showCounts();
  $('#stamp').textContent='YOUR VOTE: '+(kind==='gas'?'GAS 🔥':'TRASH 🗑');
  const a=$(kind==='gas'?'#dropGas':'#dropTrash');setMedia(a,kind==='gas'?'assets/drop-gas.mp3':'assets/drop-trash.mp3').then(()=>{a.currentTime=0;a.play().catch(()=>{})});
- $('#hero').classList.remove('shake');void $('#hero').offsetWidth;$('#hero').classList.add('shake');burst(kind==='gas'?'#00ff55':'#ff3300')}
+ voteFx(kind);$('#hero').classList.remove('shake');void $('#hero').offsetWidth;$('#hero').classList.add('shake');burst(kind==='gas'?'#00ff55':'#ff3300')}
 $('#btnGas').onclick=()=>vote('gas');$('#btnTrash').onclick=()=>vote('trash');
 $('#vzGas').onclick=()=>vote('gas');$('#vzTrash').onclick=()=>vote('trash');
 $('#shareVote').onclick=async()=>{const t=$('#stamp').textContent+' on '+$('#nowTitle').textContent+' — GAS OR TRASH, you decide! https://is.gd/48WuDC';
@@ -448,5 +469,46 @@ $$('.card,.artist').forEach(el=>{el.addEventListener('pointermove',e=>{const r=e
  el.addEventListener('pointerleave',()=>el.style.transform='')});
 $('#audioA').addEventListener('play',syncSpin);$('#audioA').addEventListener('pause',syncSpin);
 $('#audioA').addEventListener('ended',()=>loadSong(cur+1));
+
+/* ===== V4 ===== */
+const GAS_FX=[["🔥⛽🔥","CERTIFIED GAS!"],["🚀💨🔥","TO THE MOON!"],["😤🔥👑","HEAT HEAT HEAT!"],["⛽💥😎","GAS MAN LIGHT IT UP!"],["🔥🔥🔥","STRAIGHT FIRE!"]];
+const TRASH_FX=[["🗑💨🤢","TRASHHH!"],["🦨🗑😂","STANK!"],["🪰🗑💩","FLIES ON IT!"],["🚮😬🗑","TAKE IT OUT!"],["🤮🗑🔥","BURN IT!"]];
+function voteFx(kind){const stage=$('#fxStage');const arr=kind==='gas'?GAS_FX:TRASH_FX;const pick=arr[Math.floor(Math.random()*arr.length)];
+ const st=document.createElement('div');st.className='bigStamp';st.style.color=kind==='gas'?'#39ff6a':'#ff4b33';st.textContent=pick[1];stage.appendChild(st);setTimeout(()=>st.remove(),1700);
+ [...pick[0]].forEach((e,i)=>{const d=document.createElement('div');d.className='flyEmoji';d.textContent=e;d.style.top=(12+Math.random()*55)+'%';d.style.animationDelay=(i*.14)+'s';stage.appendChild(d);setTimeout(()=>d.remove(),3200)});}
+/* commercial slot */
+$('#adPlay').onclick=async()=>{const a=new Audio();try{a.src=await mediaURL('assets/intro-short.mp3');await a.play();$('#adStatus').textContent='📺 Commercial playing — this slot is for sale: trunkbangsessions@gmail.com'}catch(e){$('#adStatus').textContent='Commercial slot ready — sponsor video drops in here.'}};
+/* upload from phone -> deck */
+$('#uploadSong').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);
+ const name=f.name.replace(/\.[^.]+$/,'');SONGS.unshift({artist:'📱 UPLOAD',song:name,src:url,cover:'assets/hero-exact.jpg',uploaded:true});
+ cur=0;currentKey='UPLOAD|'+name;setNow('📱 YOUR UPLOAD',name);showCounts();
+ const el=$('#audioA');el.pause();el.src=url;el.load();el.play().then(()=>{$('#uploadStatus').textContent='🔥 On the deck + playing: '+name;$('#playStatus').textContent='🔥 PLAYING UPLOAD: '+name}).catch(err=>{$('#uploadStatus').textContent='Loaded — hit PLAY: '+err.message});
+ syncSpin();document.querySelector('.now').scrollIntoView({behavior:'smooth'})};
+/* echo on beat + tap BPM */
+let bpm=120,taps=[];
+function echoSync(){if(nodes.A&&nodes.A.delay)nodes.A.delay.delayTime.value=60/bpm/2}
+$('#tapBpm').onclick=()=>{const n=performance.now();taps=taps.filter(t=>n-t<2500);taps.push(n);
+ if(taps.length>1){bpm=Math.round(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)));bpm=Math.max(60,Math.min(200,bpm))}
+ $('#bpmOut').textContent='BPM '+bpm+' · echo 1/2 beat';echoSync()};
+/* loop 1/4 -> 1/8 -> 1/2 -> off/reset */
+let loopMode=0,loopStart=0,loopLen=0,loopTimer=null;
+const LOOP_STEPS=[0,.25,.125,.5];
+$('#loopBtn').onclick=()=>{const el=$('#audioA');loopMode=(loopMode+1)%LOOP_STEPS.length;
+ if(!LOOP_STEPS[loopMode]){clearInterval(loopTimer);loopTimer=null;$('#loopBtn').textContent='🔁 LOOP 1/4';$('#loopBtn').classList.remove('on');$('#playStatus').textContent='Loop OFF — reset, song rolls on';return}
+ const beats=LOOP_STEPS[loopMode]*4;loopLen=beats*60/bpm;loopStart=el.currentTime;
+ $('#loopBtn').textContent='🔁 LOOP '+(LOOP_STEPS[loopMode]===.25?'1/4':LOOP_STEPS[loopMode]===.125?'1/8':'1/2')+' ON';$('#loopBtn').classList.add('on');
+ clearInterval(loopTimer);loopTimer=setInterval(()=>{if(!el.paused&&el.currentTime>=loopStart+loopLen)el.currentTime=loopStart},25);
+ $('#playStatus').textContent='🔁 Looping '+loopLen.toFixed(2)+'s at '+bpm+' BPM — tap LOOP to change/stop'};
+/* WebGL-ish 3D particles (canvas, phone-smooth, no heavy lib) */
+(function(){const c=$('#gl3d');if(!c)return;const x=c.getContext('2d');let W,H,pts=[];
+ function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}rs();addEventListener('resize',rs);
+ for(let i=0;i<90;i++)pts.push({a:Math.random()*6.28,r:60+Math.random()*420,z:Math.random(),s:.002+Math.random()*.008});
+ (function f(t){x.clearRect(0,0,W,H);pts.forEach(p=>{p.a+=p.s;const scale=.35+p.z;const px=W/2+Math.cos(p.a)*p.r*scale,py=H*.55+Math.sin(p.a)*p.r*.32*scale;
+  x.fillStyle=p.z>.6?'rgba(255,90,0,.85)':'rgba(255,200,60,.55)';x.beginPath();x.arc(px,py,1.5+p.z*3.5,0,7);x.fill()});
+  requestAnimationFrame(f)})(0)})();
+/* audit: mark pending artists clearly */
+$$('[data-inv]').forEach(b=>{const a=INV[+b.dataset.inv];const si=SONGS.findIndex(s=>s.artist.toLowerCase()===a.artist.toLowerCase());
+ if(si<0&&!a.yt)b.textContent='⏳ AUDIO PENDING — VOTE';else if(a.yt)b.textContent='▶ PLAY VIDEO / VOTE';else b.textContent='▶ PLAY / VOTE'});
+
 showCounts();syncSpin();
 </script></body></html>
