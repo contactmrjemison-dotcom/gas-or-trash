@@ -93,6 +93,33 @@ img.full{width:100%;border-radius:14px}
 <section><h2>🎤 All Artists — 40+</h2><p class="small">Tap LOAD: MP3 songs load both decks. YouTube songs play in the player above. Vote on every one.</p>
 <div class="grid" id="inventory"></div></section>
 
+
+<section id="submit"><h2>🎤 Submit Your Song — FREE</h2>
+<p class="small">Goes to <b>trunkbangsessions@gmail.com</b> AND the website queue. Newest verified submissions load first on the decks. Include MP3 or link + 15-second shout-out. Manual verify before public — no spam bots.</p>
+<form id="subForm" style="display:grid;gap:8px;max-width:640px">
+<input required name="artist" placeholder="Artist name *" style="padding:13px;border-radius:10px">
+<input required name="song" placeholder="Song title *" style="padding:13px;border-radius:10px">
+<input name="link" placeholder="Spotify / YouTube / MP3 link" style="padding:13px;border-radius:10px">
+<input required type="email" name="email" placeholder="Your email *" style="padding:13px;border-radius:10px">
+<textarea name="shoutout" placeholder="15-second shout-out text / link" style="padding:13px;border-radius:10px"></textarea>
+<label class="small">MP3 file (attach in email if form blocks it) <input type="file" id="subFile" accept="audio/*"></label>
+<button class="big" type="submit">🔥 SUBMIT TO GAS OR TRASH</button>
+<p id="subStatus" class="small"></p></form></section>
+
+<section id="liveTeaser"><h2>📺 Host Live Studio</h2><p class="small">Master-only right now 👑 Artist live unlock coming soon — pricing TBD, OFF.</p>
+<button id="masterLiveBtn" class="big">👑 MASTER LOGIN</button></section>
+<section id="livePanel" style="display:none;border:4px solid #e00;border-radius:18px">
+<h2>🔴 GO LIVE — MASTER ONLY</h2>
+<p class="small">Share this site/decks + camera PiP OR voice-only DJ host to Facebook / Instagram / YouTube / TikTok through Restream destinations. FB/IG/YT/TikTok don't take direct browser ingest — Restream bridges it. StreamYard trial is the alternative.</p>
+<canvas id="liveCanvas" width="1280" height="720" style="width:100%;background:#000;border-radius:14px"></canvas>
+<input id="whipUrl" placeholder="Paste Restream WHIP Stream URL (saved on this device only)" style="width:100%;padding:13px;border-radius:10px;margin:8px 0">
+<div class="ctl">
+<button id="camBtn">📷 CAMERA PiP</button><button id="screenBtn">🖥 SHARE SCREEN</button>
+<button id="micBtn">🎙 MIC ON/OFF</button><button id="voiceOnlyBtn">🎧 VOICE-ONLY HOST</button>
+<button id="duckBtn">🔉 MIC DUCKING</button><button id="greenBtn">🟩 GREEN SCREEN</button>
+<button id="goLiveBtn" style="background:#f00;font-size:22px">🔴 GO LIVE</button><button id="stopLiveBtn">⏹ STOP</button>
+</div><p id="liveStatus" class="small">Songs from decks are in the live audio mix. Set FB/IG/YT/TikTok destinations inside Restream first.</p>
+<video id="camVid" autoplay muted playsinline style="display:none"></video></section>
 <section><h2>💰 Artist Packages &amp; Show Upgrades</h2>
 <div class="pack">
 <div>FREE DEMO SUBMISSION<div class="price">FREE</div><p class="small">MP3 + 15-sec shout-out to trunkbangsessions@gmail.com</p></div>
@@ -228,5 +255,61 @@ window.blobURLs={};window.blobsReady=(async()=>{
  const v=document.querySelector('video.base'); if(v)v.play().catch(()=>{});
 })();
 </script>
+
+/* submissions + master live */
+const queue=JSON.parse(localStorage.getItem('gotQueue')||'[]');
+function renderQueue(){queue.slice().reverse().forEach(q=>{const d=document.createElement('div');d.className='artist';
+ d.innerHTML=`<b>${q.artist}</b><p class="small">${q.song} · ⏳ pending verify</p>`;$('#inventory').prepend(d)})}
+renderQueue();
+$('#subForm').onsubmit=async e=>{e.preventDefault();initAudio();clickSfx(300);
+ const f=new FormData(e.target),q={artist:f.get('artist'),song:f.get('song'),link:f.get('link'),email:f.get('email'),shoutout:f.get('shoutout'),at:Date.now(),status:'pending-verify'};
+ queue.push(q);localStorage.setItem('gotQueue',JSON.stringify(queue));renderQueue();
+ $('#subStatus').textContent='Sending to trunkbangsessions@gmail.com + website queue…';
+ try{const r=await fetch('https://formsubmit.co/ajax/trunkbangsessions@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({subject:'GAS OR TRASH SUBMISSION: '+q.artist+' — '+q.song,...q})});
+  if(!r.ok)throw 0;$('#subStatus').textContent='✅ Submitted! Email sent + in website queue pending verify. Attach MP3 by reply if you picked a file.';}
+ catch(_){location.href='mailto:trunkbangsessions@gmail.com?subject='+encodeURIComponent('GAS OR TRASH SUBMISSION: '+q.artist+' — '+q.song)
+  +'&body='+encodeURIComponent(JSON.stringify(q,null,2)+'\nAttach MP3 + 15-sec shout-out here.');
+  $('#subStatus').textContent='📧 Email app opened — attach MP3 + shout-out and hit send. Queue saved here.'}};
+let live={cam:null,screen:null,mic:null,pc:null,voiceOnly:false,duck:false,green:false,micOn:true};
+$('#masterLiveBtn').onclick=()=>{if(pinOK()){$('#livePanel').style.display='block';$('#liveTeaser').style.display='none';
+ $('#whipUrl').value=localStorage.getItem('gotWhip')||'';drawLive()}else alert('Master only 👑')};
+function drawLive(){const c=$('#liveCanvas'),x=c.getContext('2d');const hero=document.querySelector('video.base'),cam=$('#camVid');
+ (function f(){x.fillStyle='#000';x.fillRect(0,0,1280,720);
+  if(live.screen&&cam.videoWidth)x.drawImage(cam,0,0,1280,720);
+  else if(hero.videoWidth)x.drawImage(hero,0,0,1280,720);
+  if(live.cam&&cam.videoWidth&&!live.voiceOnly){const w=360,h=240;
+   if(live.green){x.save();x.globalCompositeOperation='screen';x.drawImage(cam,900,460,w,h);x.restore()}
+   else x.drawImage(cam,900,460,w,h);x.strokeStyle='#f00';x.lineWidth=6;x.strokeRect(900,460,w,h)}
+  x.fillStyle='#fff';x.font='900 44px Arial';x.fillText($('#nowTitle').textContent,40,680);
+  x.fillStyle='#f00';x.font='900 36px Arial';x.fillText('GAS OR TRASH LIVE',40,60);
+  requestAnimationFrame(f)})()}
+async function getCam(screen){initAudio();const s=screen?await navigator.mediaDevices.getDisplayMedia({video:true,audio:true})
+ :await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+ $('#camVid').srcObject=s;live[screen?'screen':'cam']=s;live.mic=s.getAudioTracks()[0];
+ $('#liveStatus').textContent=(screen?'Screen':'Camera')+' ready. Mic '+(live.mic?'on':'none')+'.'}
+$('#camBtn').onclick=()=>getCam(false).catch(e=>alert('Camera blocked: '+e.message));
+$('#screenBtn').onclick=()=>getCam(true).catch(e=>alert('Screen share blocked: '+e.message));
+$('#micBtn').onclick=()=>{if(live.mic){live.mic.enabled=!live.mic.enabled;$('#liveStatus').textContent='Mic '+(live.mic.enabled?'ON 🎙':'OFF')}};
+$('#voiceOnlyBtn').onclick=e=>{live.voiceOnly=!live.voiceOnly;e.target.classList.toggle('on',live.voiceOnly);
+ $('#liveStatus').textContent=live.voiceOnly?'Voice-only radio host — no camera PiP':'Camera PiP on'};
+$('#duckBtn').onclick=e=>{live.duck=!live.duck;e.target.classList.toggle('on',live.duck);
+ if(nodes.A)nodes.A.gain.gain.value=live.duck?.35:1;$('#liveStatus').textContent='Mic ducking '+(live.duck?'ON — decks drop under your voice':'OFF')};
+$('#greenBtn').onclick=e=>{live.green=!live.green;e.target.classList.toggle('on',live.green)};
+$('#goLiveBtn').onclick=async()=>{initAudio();await AC.resume();const url=$('#whipUrl').value.trim();
+ if(!url)return alert('Paste Restream WHIP URL first (Restream → New Stream → RTMP/Encoder → WHIP).');
+ localStorage.setItem('gotWhip',url);
+ const stream=$('#liveCanvas').captureStream(30);
+ recDest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+ if(live.mic)stream.addTrack(live.mic);
+ const pc=new RTCPeerConnection();live.pc=pc;stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+ const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+ $('#liveStatus').textContent='Connecting to Restream…';
+ try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/sdp'},body:offer.sdp});
+  if(!r.ok)throw new Error('Restream '+r.status);
+  await pc.setRemoteDescription({type:'answer',sdp:await r.text()});
+  $('#liveStatus').textContent='🔴 LIVE via Restream — check FB/IG/YT/TikTok destinations there. Songs + mic in mix.';}
+ catch(e){$('#liveStatus').textContent='⚠️ WHIP connect failed: '+e.message+' — check Restream link/destinations, or use StreamYard.'}};
+$('#stopLiveBtn').onclick=()=>{if(live.pc)live.pc.close();$('#liveStatus').textContent='Live stopped.'};
 showCounts();syncSpin();
 </script></body></html>
