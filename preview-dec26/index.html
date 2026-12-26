@@ -43,6 +43,12 @@ section{padding:18px 10px;max-width:1180px;margin:auto;width:100%}h2,h3{font-fam
 .price{font-family:'Luckiest Guy','Anton',sans-serif;font-size:42px;text-shadow:2px 2px 0 #000;color:#00e65a}a{color:#ffcf00}.small{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;line-height:1.35;letter-spacing:.03em}
 #yt{width:100%;aspect-ratio:16/9;border:0;display:none;border-radius:14px}
 img.full{width:100%;border-radius:14px}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}.hero,.record,.pad{will-change:transform;transform:translateZ(0)}
+#masterBar{position:fixed;left:8px;right:8px;bottom:8px;z-index:80;display:none;gap:6px;flex-wrap:wrap;justify-content:center;background:rgba(10,0,0,.94);border:3px solid #e00;border-radius:16px;padding:8px;box-shadow:0 8px 34px #000}
+#masterBar button{background:#222;color:#fff;border:2px solid #fff;border-radius:10px;padding:10px 11px;font-size:15px}
+#masterBar button.on{background:#00a83a}#masterBar #barStreamYard{background:#c00;font-size:17px}
+#livePanel{position:fixed;left:8px;right:8px;bottom:74px;z-index:79;max-height:62vh;overflow-y:auto;background:rgba(8,0,0,.97);box-shadow:0 10px 40px #000}
+body.masterOn{padding-bottom:150px}
 </style></head><body>
 <div id="boom"><div><img data-media="assets/logo-varsity.png" alt="GAS OR TRASH" style="width:min(92vw,760px);filter:drop-shadow(0 10px 24px #000)"><h1 style="font-size:clamp(26px,7vw,54px)">TAP PLAY BELOW 🔊</h1></div></div>
 
@@ -126,7 +132,12 @@ img.full{width:100%;border-radius:14px}
 <button data-vocal="sexy">💋 SEXY-LOW</button><button data-vocal="echo">🔊 ECHO/REVERB</button>
 <button data-vocal="radio">📻 RADIO DJ</button><button id="podcastBtn">🎧 DJ PODCAST MODE</button></div>
 <p class="small">Vocal FX = live pitch/formant approx + EQ/echo (browser limit, not your exact drop voice). Podcast mode: camera off, mic over song, ducking + pads, cast live.</p>
-<input id="whipUrl" placeholder="Paste Restream WHIP Stream URL (saved on this device only)" style="width:100%;padding:13px;border-radius:10px;margin:8px 0">
+<h3>🟢 EASIEST: STREAMYARD</h3>
+<p class="small">1) Tap OPEN STREAMYARD (STUDIO BASEMENT) → 2) In StreamYard tap Share Screen → pick this GAS OR TRASH tab + tick Share tab audio → 3) GO LIVE there. Camera/mic on or off in StreamYard. No headphones? Magic Audio below kills speaker bleed.</p>
+<div class="ctl"><button id="streamYardBtn" style="background:#00a83a;font-size:20px">🟢 OPEN STREAMYARD — STUDIO BASEMENT</button>
+<button id="copySiteBtn">📋 COPY SITE LINK</button></div>
+<p class="small">✨ MAGIC AUDIO ON: echo-cancel + noise-suppress + auto-gain mic, music ducks under your voice, monitor OFF (no feedback/crackle). Talk normal — voice stays clear over the song.</p>
+<input id="whipUrl"  placeholder="Paste Restream WHIP Stream URL (saved on this device only)" style="width:100%;padding:13px;border-radius:10px;margin:8px 0">
 <div class="ctl">
 <button id="camBtn">📷 CAMERA PiP</button><button id="screenBtn">🖥 SHARE SCREEN</button>
 <button id="micBtn">🎙 MIC ON/OFF</button><button id="voiceOnlyBtn">🎧 VOICE-ONLY HOST</button>
@@ -150,7 +161,8 @@ img.full{width:100%;border-radius:14px}
 <img data-media="assets/dj-gang-an-nem.png" alt="DJ Gang An Nem" style="width:min(80vw,460px);display:block;margin:18px auto 4px"><p class="small">Hosted by Jovaun Rell Jemison · DJ Gang An Nem · Sponsors: DistroKid · All Star Appliance LLC · J-Fadez · TrunkBang</p>
 </section>
 
-<audio id="audioA" data-media="songs/trevoland-demon-talk.mp3" preload="metadata" crossorigin="anonymous"></audio>
+<div id="masterBar"><button id="barExpand">👑 MASTER ▲</button><button id="barMic">🎙 MIC</button><button id="barCam">📷 CAM</button><button id="barPodcast">🎧 PODCAST</button><button id="barVocal">🎙 FX: OFF</button><button id="barStreamYard">🟢 STREAMYARD LIVE</button></div>
+<audio id="audioA"  data-media="songs/trevoland-demon-talk.mp3" preload="metadata" crossorigin="anonymous"></audio>
 <audio id="intro" data-media="assets/intro-short.mp3" preload="auto"></audio>
 <audio id="dropGas" data-media="assets/drop-gas.mp3" preload="none"></audio>
 <audio id="dropTrash" data-media="assets/drop-trash.mp3" preload="none"></audio>
@@ -188,7 +200,7 @@ async function setMedia(el,path){el.src=await mediaURL(path);return el}
 
 let AC,nodes={},recDest,recorder,chunks=[],unlockedAudio=false;
 function clickSfx(f=180){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.12);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.13)}catch(e){}}
-function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();recDest=AC.createMediaStreamDestination();
+function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive',sampleRate:48000});recDest=AC.createMediaStreamDestination();
  ['A'].forEach(d=>{const el=$('#audio'+d),src=AC.createMediaElementSource(el);
   const low=AC.createBiquadFilter();low.type='lowshelf';low.frequency.value=200;
   const mid=AC.createBiquadFilter();mid.type='peaking';mid.frequency.value=1000;
@@ -289,7 +301,7 @@ $('#subForm').onsubmit=async e=>{e.preventDefault();clickSfx(300);
   +'&body='+encodeURIComponent(JSON.stringify(q,null,2)+'\nAttach MP3 + 15-sec shout-out here.');
   $('#subStatus').textContent='📧 Email app opened — attach MP3 + shout-out and hit send. Queue saved here.'}};
 let live={cam:null,screen:null,mic:null,pc:null,voiceOnly:false,duck:false,green:false,micOn:true,banner:'',voteBar:true,lower:true,popup:null,popupVid:null,vocal:'off',micSrc:null,micDest:null};
-$('#masterLiveBtn').onclick=()=>{if(pinOK()){$('#livePanel').style.display='block';$('#liveTeaser').style.display='none';
+$('#masterLiveBtn').onclick=()=>{if(pinOK()){$('#livePanel').style.display='block';$('#liveTeaser').style.display='none';$('#masterBar').style.display='flex';document.body.classList.add('masterOn');
  $('#whipUrl').value=localStorage.getItem('gotWhip')||'';drawLive()}else alert('Master only 👑')};
 function drawLive(){const c=$('#liveCanvas'),x=c.getContext('2d');const hero=document.querySelector('video.base'),cam=$('#camVid');
  (function f(){x.fillStyle='#000';x.fillRect(0,0,1280,720);
@@ -306,7 +318,7 @@ function drawLive(){const c=$('#liveCanvas'),x=c.getContext('2d');const hero=doc
   if(live.lower){x.fillStyle='rgba(0,0,0,.72)';x.fillRect(0,640,1280,80)}
   requestAnimationFrame(f)})()}
 async function getCam(screen){initAudio();const s=screen?await navigator.mediaDevices.getDisplayMedia({video:true,audio:true})
- :await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+ :await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:{echoCancellation:{exact:true},noiseSuppression:{exact:true},autoGainControl:{exact:true},channelCount:1,sampleRate:48000}}).catch(()=>navigator.mediaDevices.getUserMedia({video:true,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}));
  $('#camVid').srcObject=s;live[screen?'screen':'cam']=s;live.mic=s.getAudioTracks()[0];try{vocalChain(s)}catch(e){}
  $('#liveStatus').textContent=(screen?'Screen':'Camera')+' ready. Mic '+(live.mic?'on':'none')+'.'}
 $('#camBtn').onclick=()=>getCam(false).catch(e=>alert('Camera blocked: '+e.message));
@@ -315,7 +327,7 @@ $('#micBtn').onclick=()=>{if(live.mic){live.mic.enabled=!live.mic.enabled;$('#li
 $('#voiceOnlyBtn').onclick=e=>{live.voiceOnly=!live.voiceOnly;e.target.classList.toggle('on',live.voiceOnly);
  $('#liveStatus').textContent=live.voiceOnly?'Voice-only radio host — no camera PiP':'Camera PiP on'};
 $('#duckBtn').onclick=e=>{live.duck=!live.duck;e.target.classList.toggle('on',live.duck);
- if(nodes.A)nodes.A.gain.gain.value=live.duck?.35:1;$('#liveStatus').textContent='Mic ducking '+(live.duck?'ON — decks drop under your voice':'OFF')};
+ if(nodes.A)nodes.A.gain.gain.setTargetAtTime(live.duck?.32:1,AC.currentTime,.08);$('#liveStatus').textContent='Mic ducking '+(live.duck?'ON — decks drop under your voice':'OFF')};
 $('#greenBtn').onclick=e=>{live.green=!live.green;e.target.classList.toggle('on',live.green);$('#liveStatus').textContent=live.green?'Background cutout ON (chroma screen-blend approx — best with green screen / dark bg; true AI cutout needs backend)':'Background cutout OFF'};
 $$('[data-banner]').forEach(b=>b.onclick=()=>{live.banner=b.dataset.banner;$('#liveStatus').textContent='Banner popped: '+live.banner});
 $('#bannerOff').onclick=()=>live.banner='';
@@ -333,20 +345,26 @@ function vocalChain(stream){initAudio();if(live.micSrc)try{live.micSrc.disconnec
  const src=AC.createMediaStreamSource(stream);live.micSrc=src;live.micDest=AC.createMediaStreamDestination();
  const low=AC.createBiquadFilter();low.type='lowshelf';low.frequency.value=180;
  const mid=AC.createBiquadFilter();mid.type='peaking';mid.frequency.value=900;
- const comp=AC.createDynamicsCompressor();const g=AC.createGain();g.gain.value=1.4;
+ const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=85;const pres=AC.createBiquadFilter();pres.type='peaking';pres.frequency.value=3200;pres.Q.value=.8;pres.gain.value=4;const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.18;comp.knee.value=18;const g=AC.createGain();g.gain.value=1.25;
  const delay=AC.createDelay(1);delay.delayTime.value=.22;const fb=AC.createGain();fb.gain.value=.3;const wet=AC.createGain();wet.gain.value=0;
- src.connect(low).connect(mid).connect(comp).connect(g);g.connect(AC.destination);g.connect(recDest);g.connect(live.micDest);
- g.connect(delay);delay.connect(fb).connect(delay);delay.connect(wet).connect(AC.destination);wet.connect(recDest);
+ src.connect(hp).connect(low).connect(mid).connect(pres).connect(comp).connect(g);g.connect(recDest);g.connect(live.micDest);/* monitor OFF: no speaker bleed/feedback */
+ g.connect(delay);delay.connect(fb).connect(delay);delay.connect(wet);wet.connect(recDest);wet.connect(live.micDest);
  live.vocalNodes={low,mid,wet,g};applyVocal()}
 function applyVocal(){if(!live.vocalNodes)return;const n=live.vocalNodes,v=live.vocal;
- n.low.gain.value=(v==='deep'||v==='demon')?14:v==='gangster'?10:v==='sexy'?6:0;
- n.mid.gain.value=v==='radio'?8:v==='demon'?-4:0;n.wet.gain.value=(v==='echo'||v==='demon')?.5:0;
+ const t=AC.currentTime;n.low.gain.setTargetAtTime((v==='deep'||v==='demon')?14:v==='gangster'?10:v==='sexy'?6:0,t,.03);
+ n.mid.gain.setTargetAtTime(v==='radio'?8:v==='demon'?-4:0,t,.03);n.wet.gain.setTargetAtTime((v==='echo'||v==='demon')?.45:0,t,.03);
+ const bv=$('#barVocal');if(bv){bv.textContent='🎙 FX: '+v.toUpperCase();bv.classList.toggle('on',v!=='off')}
  $('#liveStatus').textContent='Vocal effect: '+v.toUpperCase()+' (pitch/formant approx via EQ/echo — talk close to mic)'}
-$$('[data-vocal]').forEach(b=>b.onclick=()=>{live.vocal=b.dataset.vocal;$$('[data-vocal]').forEach(x=>x.classList.toggle('on',x===b));applyVocal()});
-$('#podcastBtn').onclick=async e=>{live.voiceOnly=true;live.duck=true;e.target.classList.add('on');
- if(!live.mic){try{await getCam(false)}catch(err){alert('Mic blocked: '+err.message);return}}
- if(nodes.A)nodes.A.gain.gain.value=.35;
- $('#liveStatus').textContent='🎧 DJ PODCAST MODE — camera off, talk over song (ducking), hit pads, GO LIVE to cast.'};
+function setVocal(v){live.vocal=(live.vocal===v&&v!=='off')?'off':v;$$('[data-vocal]').forEach(x=>x.classList.toggle('on',x.dataset.vocal===live.vocal&&live.vocal!=='off'));applyVocal();
+ $('#liveStatus').textContent=live.vocal==='off'?'🎙 Vocal effect OFF — natural clear voice':'🎙 Vocal effect ON: '+live.vocal.toUpperCase()+' (tap again to turn OFF)'}
+$$('[data-vocal]').forEach(b=>b.onclick=()=>setVocal(b.dataset.vocal));
+async function setPodcast(on){live.podcast=on;live.voiceOnly=on;live.duck=on;
+ $('#podcastBtn').classList.toggle('on',on);$('#podcastBtn').textContent=on?'🎧 PODCAST: ON':'🎧 DJ PODCAST MODE';
+ const bp=$('#barPodcast');bp.classList.toggle('on',on);bp.textContent=on?'🎧 PODCAST ON':'🎧 PODCAST';
+ if(on&&!live.mic){try{await getCam(false)}catch(err){alert('Mic blocked: '+err.message);live.podcast=false;return}}
+ if(nodes.A)nodes.A.gain.gain.setTargetAtTime(on?.32:1,AC.currentTime,.08);
+ $('#liveStatus').textContent=on?'🎧 DJ PODCAST ON — camera off, magic-audio mic over song, music ducked':'🎧 Podcast OFF — camera/music back to normal'}
+$('#podcastBtn').onclick=()=>setPodcast(!live.podcast);
 $('#goLiveBtn').onclick=async()=>{initAudio();await AC.resume();const url=$('#whipUrl').value.trim();
  if(!url)return alert('Paste Restream WHIP URL first (Restream → New Stream → RTMP/Encoder → WHIP).');
  localStorage.setItem('gotWhip',url);
@@ -362,6 +380,18 @@ $('#goLiveBtn').onclick=async()=>{initAudio();await AC.resume();const url=$('#wh
   $('#liveStatus').textContent='🔴 LIVE via Restream — check FB/IG/YT/TikTok destinations there. Songs + mic in mix.';}
  catch(e){$('#liveStatus').textContent='⚠️ WHIP connect failed: '+e.message+' — check Restream link/destinations, or use StreamYard.'}};
 $('#stopLiveBtn').onclick=()=>{if(live.pc)live.pc.close();$('#liveStatus').textContent='Live stopped.'};
+/* sticky master bar + StreamYard easy live */
+const SY='https://streamyard.com/z6wgibk9in';
+function openSY(){window.open(SY,'_blank');$('#liveStatus').textContent='🟢 StreamYard opening — Share Screen → this tab + Share tab audio → GO LIVE'}
+$('#streamYardBtn').onclick=openSY;$('#barStreamYard').onclick=openSY;
+$('#copySiteBtn').onclick=async()=>{await navigator.clipboard.writeText(location.href.split('?')[0]);$('#liveStatus').textContent='📋 Site link copied'};
+$('#barExpand').onclick=e=>{const p=$('#livePanel'),open=p.style.display!=='none';p.style.display=open?'none':'block';e.target.textContent=open?'👑 MASTER ▼':'👑 MASTER ▲'};
+$('#barMic').onclick=async e=>{if(!live.mic){try{await getCam(false)}catch(err){alert('Mic blocked: '+err.message);return}}live.mic.enabled=!live.mic.enabled;e.target.classList.toggle('on',live.mic.enabled);e.target.textContent=live.mic.enabled?'🎙 MIC ON':'🎙 MIC OFF'};
+$('#barCam').onclick=async e=>{if(!live.cam){try{await getCam(false)}catch(err){alert('Camera blocked: '+err.message);return}live.voiceOnly=false;e.target.classList.add('on');e.target.textContent='📷 CAM ON';return}
+ live.voiceOnly=!live.voiceOnly;e.target.classList.toggle('on',!live.voiceOnly);e.target.textContent=live.voiceOnly?'📷 CAM OFF':'📷 CAM ON'};
+$('#barPodcast').onclick=()=>setPodcast(!live.podcast);
+const VOCALS=['off','deep','demon','gangster','sexy','echo','radio'];
+$('#barVocal').onclick=()=>{if(!live.mic){$('#liveStatus').textContent='Tap 🎙 MIC first, then FX';return}live.vocal=VOCALS[(VOCALS.indexOf(live.vocal)+1)%VOCALS.length];$$('[data-vocal]').forEach(x=>x.classList.toggle('on',x.dataset.vocal===live.vocal&&live.vocal!=='off'));applyVocal()};
 /* BIG PLAY — direct <audio>, no WebAudio, no unlock chain */
 let bigPlaying=false;
 $('#bigPlay').onclick=async()=>{
