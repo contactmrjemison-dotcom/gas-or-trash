@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAS OR TRASH — LIVE STUDIO | DJ Gang An Nem</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060607;color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{display:flex;align-items:center;gap:18px;padding:8px 18px;background:radial-gradient(900px 200px at 30% 0,#5a0d08,#0d0d0f 70%);border-bottom:4px solid #e10600;position:sticky;top:0;z-index:30}
+header img{height:84px;max-width:52vw;object-fit:contain;filter:drop-shadow(0 0 14px #e1060088)}
+h1{font-family:"Arial Black",Arial;font-style:italic;margin:0;font-size:clamp(22px,3.6vw,44px);letter-spacing:1px;text-shadow:3px 3px 0 #7a0000,0 0 22px #e10600}
+h1 span{color:#ff2a1f}.sub{color:#ffcf9e;font-weight:800;letter-spacing:2px;font-size:12px}
+.sp{flex:1}button{cursor:pointer;border:1px solid #555;background:#242428;color:#fff;border-radius:10px;padding:11px 15px;font-weight:900}
+button:hover{border-color:#ff2a1f}button.on{background:#e10600;border-color:#ffcf00}
+#liveBtn{background:linear-gradient(180deg,#ff2a1f,#a30000);font-size:20px;padding:15px 26px;border:2px solid #ffcf00;border-radius:14px;box-shadow:0 0 24px #e1060099}
+#wrap{max-width:1560px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px}
+@media(max-width:1050px){#wrap{grid-template-columns:1fr}}
+#stage{background:#000;border:3px solid #e10600;border-radius:16px;overflow:hidden;box-shadow:0 0 40px #e1060055}
+canvas#program{width:100%;display:block;aspect-ratio:16/9;background:#111}
+#status{padding:11px 14px;background:#17171a;font-weight:800;color:#ffcf9e}
+.panel{background:linear-gradient(165deg,#1d1d21,#101013);border:1px solid #3a3a40;border-radius:16px;padding:14px;margin-bottom:14px}
+.panel h2{font-family:"Arial Black";font-style:italic;margin:0 0 10px;font-size:19px;color:#ff5147}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+label{font-size:12px;font-weight:800;color:#bbb}input[type=text],select{background:#0c0c0e;color:#fff;border:1px solid #555;border-radius:8px;padding:10px;width:100%}
+input[type=range]{width:130px}.small{font-size:12px;color:#aaa;line-height:1.45}
+#verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#gasBtn,#trashBtn{font-family:"Arial Black";font-style:italic;font-size:clamp(34px,5vw,62px);padding:26px 6px;border-radius:18px;border:4px solid #fff}
+#gasBtn{background:linear-gradient(180deg,#19c37d,#046c3a);box-shadow:0 0 34px #19c37d88}
+#trashBtn{background:linear-gradient(180deg,#ff2a1f,#7a0000);box-shadow:0 0 34px #e1060088}
+#gasBtn:active,#trashBtn:active{transform:scale(.96)}
+.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.pads button{min-height:58px;font-size:12px}.pads button b{display:block;color:#ffcf00}
+iframe{width:100%;height:760px;border:2px solid #e10600;border-radius:14px;background:#070708}
+video.hidden{display:none}.kbd{background:#333;border-radius:5px;padding:1px 7px}
+</style></head><body>
+<header><img id="logo" alt="GAS OR TRASH"><div><h1>LIVE <span>STUDIO</span></h1><div class="sub">TRUNKBANG SESSIONS • HOSTED BY JOVAUN RELL JEMISON • DJ GANG AN NEM</div></div><div class="sp"></div>
+<button id="fsBtn">⛶ FULLSCREEN</button><button id="liveBtn">🔴 GO LIVE</button></header>
+
+<div id="wrap"><main>
+<div id="stage"><canvas id="program" width="1280" height="720"></canvas><div id="status">Press START CAMERA — Edge will ask Allow once (browser rule, nobody can auto-allow it). Pick a background, hit GAS or TRASH.</div></div>
+
+<div id="verdict"><button id="gasBtn">🔥 GAS</button><button id="trashBtn">🗑 TRASH</button></div>
+
+<div class="panel"><h2>🎬 SCENES + BACKGROUNDS</h2>
+<div class="row" id="scenes"></div>
+<div class="row" id="bgs"></div>
+<div class="row"><label>Upload background image/video <input type="file" id="bgFile" accept="image/*,video/*"></label>
+<button id="shareBtn">🖥 SHARE SCREEN</button><button id="shareOff">Stop share</button></div>
+<div class="row"><label>Artist <input type="text" id="artist" value="TONIGHT'S ARTIST"></label><label>Song <input type="text" id="song" value="SUBMIT FREE — YOU DECIDE"></label></div>
+<div class="row"><label>Ticker <input type="text" id="ticker" value="GAS OR TRASH LIVE • SUBMIT FREE • MEGA VOTE $1.99 = 50 VOTES • CASH APP $TRUNKBANG • TRUNKBANGSESSIONS@GMAIL.COM"></label></div>
+</div>
+
+<div class="panel"><h2>🔊 SOUNDPAD — REAL DROPS, DEEP, NO CRACKLE</h2><div class="pads" id="pads"></div>
+<div class="row"><button id="stopPads">⏹ STOP SOUNDS (Space)</button><label>Pad volume <input type="range" id="padVol" min="0" max="100" value="85"></label>
+<button id="djToggle">🎚 OPEN FULL DJ V4 DECKS</button><a href="../soundpad/" target="_blank"><button>DJ V4 new tab</button></a></div>
+<div id="djBox" style="display:none"><iframe id="djFrame" title="DJ V4"></iframe></div></div>
+</main>
+
+<aside>
+<div class="panel"><h2>📷 CAMERA + GREEN SCREEN</h2>
+<div class="row"><button id="camBtn">▶ START CAMERA</button><button id="camOff">Camera off</button><button id="flipBtn">Flip</button></div>
+<label>Camera</label><select id="camSel"></select><label>Microphone</label><select id="micSel"></select>
+<div class="row"><button id="keyBtn" class="on">GREEN SCREEN: ON</button><button id="mirrorBtn">Mirror</button></div>
+<div class="row"><label>Key strength <input type="range" id="keyAmt" min="20" max="140" value="72"></label></div>
+<div class="row"><label>Your size <input type="range" id="camSize" min="45" max="130" value="92"></label><label>Left/Right <input type="range" id="camX" min="-350" max="350" value="0"></label><label>Up/Down <input type="range" id="camY" min="-220" max="220" value="30"></label></div>
+<div class="row"><label>Mic volume <input type="range" id="micVol" min="0" max="150" value="100"></label><button id="echoBtn">ECHO</button><button id="deepBtn">DEEP EQ</button></div>
+<p class="small">Sit center, green behind you, light on YOU not the screen. No green screen? Turn it OFF and you show full-frame.</p></div>
+
+<div class="panel"><h2>🗳 VOTE BAR</h2>
+<div class="row"><button id="gasPlus">GAS +1</button><button id="trashPlus">TRASH +1</button><button id="megaGas">MEGA GAS +50</button><button id="megaTrash">MEGA TRASH +50</button><button id="voteReset">Reset</button></div>
+<p class="small">Counts show big on screen. Mega Vote = $1.99 / 50, add it after you verify Cash App $Trunkbang. This counter lives on this device — it never fakes a shared total.</p></div>
+
+<div class="panel"><h2>🔴 GO LIVE — SIMPLE</h2>
+<label>Restream WHIP link (paste once, saves on THIS computer only — never paste stream keys in chat)</label>
+<input type="text" id="whip" placeholder="Restream → New Stream → RTMP | Encoder → WHIP tab → copy Stream URL">
+<div class="row"><button id="goLive2">🔴 GO LIVE (Restream)</button><button id="stopLive">Stop stream</button></div>
+<div class="row"><button id="streamyardBtn">Open StreamYard STUDIO BASEMENT</button><button id="copySteps">Copy share steps</button></div>
+<div class="row"><button id="recBtn">⏺ RECORD SHOW</button><a id="recDl" style="display:none"><button>⬇ Download recording</button></a></div>
+<p class="small">Honest route: a browser can't push straight to Facebook/YouTube. Restream WHIP sends this exact studio picture+sound to Restream, Restream puts it on Facebook/YouTube/TikTok. Or open StreamYard and share THIS tab (tick “share tab audio”).</p></div>
+
+<div class="panel"><h2>⌨ KEYS</h2><p class="small"><span class="kbd">G</span> GAS animation &nbsp;<span class="kbd">T</span> TRASH animation &nbsp;<span class="kbd">Space</span> stop sounds &nbsp;<span class="kbd">1-4</span> backgrounds &nbsp;<span class="kbd">F</span> fullscreen</p></div>
+</aside></div>
+<video id="cam" class="hidden" autoplay playsinline muted></video>
+<video id="bgVid" class="hidden" autoplay muted loop playsinline crossorigin="anonymous"></video>
+<video id="shareVid" class="hidden" autoplay playsinline muted></video>
+<script>
+const $=id=>document.getElementById(id),cv=$('program'),ctx=cv.getContext('2d'),W=1280,H=720;
+const status=t=>$('status').textContent=t;
+let logoImg=new Image(),scene='live',bgName='club',votes=JSON.parse(localStorage.getItem('gotVotes')||'{"gas":0,"trash":0}');
+let anim=null,particles=[],liveStart=null,mirror=false,keyOn=true;
+fetch('../soundpad/logo.png.b64').then(r=>r.text()).then(b=>{logoImg.src='data:image/png;base64,'+b.trim();$('logo').src=logoImg.src}).catch(()=>{});
+/* AUDIO — clean chain, limiter, no crackle */
+let AC,master,streamDest,micGain,micSrc,echoNode,deepNode;
+function audio(){if(AC)return AC;AC=new(window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
+ const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=8;
+ const lim=AC.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.attack.value=.001;
+ master=AC.createGain();master.gain.value=.9;streamDest=AC.createMediaStreamDestination();
+ master.connect(comp);comp.connect(lim);lim.connect(AC.destination);lim.connect(streamDest);return AC}
+const padCache={};
+async function playPad(file){audio();AC.resume();try{
+ if(!padCache[file]){const b=await(await fetch('../soundpad/audio/'+file+'.b64')).text();
+  const bin=atob(b.trim()),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+  padCache[file]=await AC.decodeAudioData(buf.buffer)}
+ const s=AC.createBufferSource();s.buffer=padCache[file];const g=AC.createGain();g.gain.value=$('padVol').value/100*.9;
+ s.connect(g);g.connect(master);s.start();padSrcs.push(s)}catch(e){status('Sound failed to load: '+file)}}
+let padSrcs=[];const stopPads=()=>{padSrcs.forEach(s=>{try{s.stop()}catch(e){}});padSrcs=[]};
+$('stopPads').onclick=stopPads;
+const PADS=[['GAS!','01-deep-GAS-hell-yeah.mp3'],['TRASH!','02-deep-TRASH.mp3'],['CERTIFIED GAS','06-deep-certified-GAS.mp3'],['BLOW IT OUT','03-deep-blow-that-shit-out.mp3'],
+['AIR HORN','212-REAL-airhorn-super-low.mp3'],['EXPLOSION','200-REAL-explosion-big-deep.mp3'],['CROWD CHEER','223-REAL-crowd-cheer-deep.mp3'],['CROWD BOO','224-REAL-crowd-boo-deep.mp3'],
+['SCRATCH','216-REAL-scratch-dj-deep.mp3'],['SIREN','207-REAL-siren-whelen-slow-deep.mp3'],['DRUMROLL','231-REAL-drumroll-deep.mp3'],['SUB BOOM','232-REAL-sub-boom-deep.mp3'],
+['SEXY GAS','07-sexy-GAS-baby.mp3'],['SEXY TRASH','08-sexy-TRASH.mp3'],['LOCKED IN','09-sexy-locked-in.mp3'],['VOTE NOW','05-deep-gas-or-trash-vote.mp3']];
+PADS.forEach(([label,file])=>{const b=document.createElement('button');b.innerHTML='<b>▶</b>'+label;b.onclick=()=>playPad(file);$('pads').appendChild(b)});
+/* BACKGROUNDS — real party loops */
+const BGS=[['subway','🚇 SUBWAY PARTY','bg/01-subway-party-loop.mp4.b64'],['club','🔥 CLUB FIRE','bg/02-club-fire-loop.mp4.b64'],['street','🎉 BLOCK PARTY','bg/03-street-block-party-loop.mp4.b64'],['roof','🌃 ROOFTOP','bg/04-rooftop-party-loop.mp4.b64'],['none','⬛ BLACK / FIRE','']];
+const bgCache={};
+async function setBg(name){bgName=name;[...$('bgs').children].forEach(b=>b.classList.toggle('on',b.dataset.n===name));
+ const def=BGS.find(b=>b[0]===name);if(!def||!def[2]){$('bgVid').pause();return}
+ status('Loading '+def[1]+' background…');
+ try{if(!bgCache[name]){const b=await(await fetch(def[2])).text();const bin=atob(b.trim()),buf=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);bgCache[name]=URL.createObjectURL(new Blob([buf],{type:'video/mp4'}))}
+  $('bgVid').src=bgCache[name];await $('bgVid').play();status(def[1]+' background live. You sit center — party moves around you.')}catch(e){status('Background failed: '+e.message)}}
+BGS.forEach(([n,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.n=n;b.onclick=()=>setBg(n);$('bgs').appendChild(b)});
+$('bgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);
+ if(f.type.startsWith('video')){$('bgVid').src=url;$('bgVid').play()}else{const i=new Image();i.onload=()=>bgImg=i;i.src=url;$('bgVid').pause()}bgName='upload';status('Your background loaded.')};
+let bgImg=null;
+const SCENES=[['soon','⏳ STARTING SOON'],['live','🔴 LIVE SHOW'],['break','☕ BREAK'],['end','🏁 ENDING']];
+SCENES.forEach(([n,label])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{scene=n;[...$('scenes').children].forEach(x=>x.classList.toggle('on',x===b))};if(n==='live')b.classList.add('on');$('scenes').appendChild(b)});
+/* CAMERA fallback ladder */
+let camStream=null,facing='user';
+async function devices(){try{const ds=await navigator.mediaDevices.enumerateDevices();
+ const fill=(sel,kind)=>{const cur=sel.value;sel.innerHTML='';ds.filter(d=>d.kind===kind).forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||(kind+' '+(i+1));sel.appendChild(o)});if(cur)sel.value=cur};
+ fill($('camSel'),'videoinput');fill($('micSel'),'audioinput')}catch(e){}}
+async function startCam(){audio();status('Starting camera… tap ALLOW in Edge if it asks.');
+ const tries=[{video:$('camSel').value?{deviceId:{exact:$('camSel').value},width:{ideal:1280},height:{ideal:720}}:{width:{ideal:1280},height:{ideal:720}},audio:$('micSel').value?{deviceId:{exact:$('micSel').value},echoCancellation:true,noiseSuppression:true,autoGainControl:true}:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}},
+  {video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:true},{video:true,audio:true},{video:true}];
+ for(const c of tries){try{camStream=await navigator.mediaDevices.getUserMedia(c);break}catch(e){camStream=null;status('Camera try failed ('+e.name+') — trying next way…')}}
+ if(!camStream){status('⛔ Camera blocked/busy. Edge: click the lock/camera icon left of the address bar → Camera+Microphone Allow → reload → START CAMERA. Close Zoom/StreamYard tabs using the camera.');return}
+ $('cam').srcObject=camStream;await $('cam').play();devices();
+ const at=camStream.getAudioTracks()[0];
+ if(at){if(micSrc)try{micSrc.disconnect()}catch(e){}
+  micSrc=AC.createMediaStreamSource(new MediaStream([at]));micGain=AC.createGain();micGain.gain.value=$('micVol').value/100;
+  deepNode=AC.createBiquadFilter();deepNode.type='lowshelf';deepNode.frequency.value=220;deepNode.gain.value=0;
+  echoNode=AC.createDelay(1);echoNode.delayTime.value=.28;const fb=AC.createGain();fb.gain.value=0;echoNode._fb=fb;
+  micSrc.connect(deepNode);deepNode.connect(micGain);micGain.connect(master);
+  micGain.connect(echoNode);echoNode.connect(fb);fb.connect(echoNode);const eg=AC.createGain();eg.gain.value=.35;echoNode.connect(eg);eg.connect(master)}
+ status('✅ Camera live. Green screen '+(keyOn?'ON — you are cut out over the party.':'OFF — full frame.'))}
+$('camBtn').onclick=startCam;
+$('camOff').onclick=()=>{camStream?.getTracks().forEach(t=>t.stop());camStream=null;$('cam').srcObject=null;status('Camera off.')};
+$('flipBtn').onclick=()=>{facing=facing==='user'?'environment':'user';startCam()};
+$('keyBtn').onclick=e=>{keyOn=!keyOn;e.target.textContent='GREEN SCREEN: '+(keyOn?'ON':'OFF');e.target.classList.toggle('on',keyOn)};
+$('mirrorBtn').onclick=e=>{mirror=!mirror;e.target.classList.toggle('on',mirror)};
+$('micVol').oninput=e=>{if(micGain)micGain.gain.value=e.target.value/100};
+$('echoBtn').onclick=e=>{const on=e.target.classList.toggle('on');if(echoNode)echoNode._fb.gain.value=on?.45:0};
+$('deepBtn').onclick=e=>{const on=e.target.classList.toggle('on');if(deepNode)deepNode.gain.value=on?9:0};
+let shareStream=null;
+$('shareBtn').onclick=async()=>{try{shareStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+ $('shareVid').srcObject=shareStream;await $('shareVid').play();status('Screen share in the studio — it shows as a big window beside you.')}catch(e){status('Screen share cancelled/blocked.')}};
+$('shareOff').onclick=()=>{shareStream?.getTracks().forEach(t=>t.stop());shareStream=null};
+/* VERDICT ANIMATIONS */
+function burst(kind){anim={kind,t0:performance.now(),variant:Math.floor(Math.random()*3)};particles=[];
+ for(let i=0;i<130;i++)particles.push({x:Math.random()*W,y:kind==='gas'?H+20:-20,vx:(Math.random()-.5)*5,vy:kind==='gas'?-(3+Math.random()*7):(2+Math.random()*5),s:8+Math.random()*30,r:Math.random()*6.3});
+ if(kind==='gas'){votes.gas++;playPad(Math.random()<.5?'06-deep-certified-GAS.mp3':'212-REAL-airhorn-super-low.mp3');setTimeout(()=>playPad('223-REAL-crowd-cheer-deep.mp3'),350)}
+ else{votes.trash++;playPad(Math.random()<.5?'02-deep-TRASH.mp3':'224-REAL-crowd-boo-deep.mp3');setTimeout(()=>playPad('200-REAL-explosion-big-deep.mp3'),300)}
+ localStorage.setItem('gotVotes',JSON.stringify(votes))}
+$('gasBtn').onclick=()=>burst('gas');$('trashBtn').onclick=()=>burst('trash');
+const saveVotes=()=>localStorage.setItem('gotVotes',JSON.stringify(votes));
+$('gasPlus').onclick=()=>{votes.gas++;saveVotes()};$('trashPlus').onclick=()=>{votes.trash++;saveVotes()};
+$('megaGas').onclick=()=>{votes.gas+=50;saveVotes();burst('gas');votes.gas--};$('megaTrash').onclick=()=>{votes.trash+=50;saveVotes();burst('trash');votes.trash--};
+$('voteReset').onclick=()=>{votes={gas:0,trash:0};saveVotes()};
+$('djToggle').onclick=()=>{const b=$('djBox');const open=b.style.display==='none';b.style.display=open?'block':'none';
+ if(open&&!$('djFrame').src)$('djFrame').src='../soundpad/';$('djToggle').textContent=open?'🎚 HIDE DJ V4 DECKS':'🎚 OPEN FULL DJ V4 DECKS'};
+/* DRAW */
+const keyCv=document.createElement('canvas'),kctx=keyCv.getContext('2d',{willReadFrequently:true});
+function drawCover(v,x,y,w,h){const vw=v.videoWidth||v.width,vh=v.videoHeight||v.height;if(!vw)return;
+ const s=Math.max(w/vw,h/vh),dw=vw*s,dh=vh*s;ctx.drawImage(v,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+function varsity(text,x,y,size,fill,rot=0,align='center'){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.textAlign=align;
+ ctx.font='italic 900 '+size+'px "Arial Black",Arial';ctx.lineJoin='round';
+ ctx.shadowColor='#e10600';ctx.shadowBlur=size*.28;ctx.strokeStyle='#000';ctx.lineWidth=size*.16;ctx.strokeText(text,0,0);
+ ctx.strokeStyle='#fff';ctx.lineWidth=size*.07;ctx.strokeText(text,0,0);
+ const g=ctx.createLinearGradient(0,-size,0,size*.3);g.addColorStop(0,'#fff');g.addColorStop(.45,fill);g.addColorStop(1,'#5a0000');
+ ctx.fillStyle=g;ctx.fillText(text,0,0);ctx.restore()}
+function drawCam(){const v=$('cam');if(!camStream||!v.videoWidth)return;
+ const size=$('camSize').value/100,cw=W*.72*size,ch=cw*9/16,cx=W/2-cw/2+ +$('camX').value,cy=H-ch+ +$('camY').value;
+ ctx.save();if(mirror){ctx.translate(W,0);ctx.scale(-1,1)}
+ if(!keyOn){ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,18);ctx.clip();drawCover(v,cx,cy,cw,ch);ctx.restore();return}
+ const kw=640,kh=360;keyCv.width=kw;keyCv.height=kh;kctx.drawImage(v,0,0,kw,kh);
+ const img=kctx.getImageData(0,0,kw,kh),d=img.data,amt=+$('keyAmt').value;
+ for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],dom=g-Math.max(r,b);
+  if(g>70&&dom>amt*.45){d[i+3]=dom>amt?0:255*(1-(dom-amt*.45)/(amt*.55));d[i+1]=Math.min(g,(r+b)/2+30)}}
+ kctx.putImageData(img,0,0);ctx.shadowColor='#000';ctx.shadowBlur=26;ctx.drawImage(keyCv,cx,cy,cw,ch);ctx.restore()}
+function drawAnim(now){if(!anim)return;const t=(now-anim.t0)/1000;if(t>3.4){anim=null;particles=[];return}
+ const gas=anim.kind==='gas';
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.05;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+  if(gas){ctx.font=p.s+'px Arial';ctx.fillText(anim.variant===0?'🔥':anim.variant===1?'💸':'⛽',0,0)}
+  else{ctx.font=p.s+'px Arial';ctx.fillText(anim.variant===0?'🗑':anim.variant===1?'🪰':'🧻',0,0)}ctx.restore()});
+ const pop=Math.min(1,t*3.2),scale=.4+pop*.75+Math.sin(Math.min(t,1)*Math.PI)*.18,alpha=t>2.7?1-(t-2.7)/.7:1;
+ ctx.save();ctx.globalAlpha=alpha;
+ varsity(gas?'CERTIFIED GAS!':'TRASH!',W/2,H*.46,118*scale,gas?'#19c37d':'#ff2a1f',Math.sin(t*7)*.035);
+ varsity(gas?'🔥 LIGHT IT UP 🔥':'🗑 THROW IT AWAY 🗑',W/2,H*.46+105*scale,44*scale,gas?'#ffcf00':'#cccccc',0);
+ ctx.restore()}
+let tickX=W;
+function draw(now){requestAnimationFrame(draw);
+ const g=ctx.createRadialGradient(W/2,H*.35,80,W/2,H/2,850);g.addColorStop(0,'#3d0a06');g.addColorStop(1,'#050506');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ if(bgName==='upload'&&bgImg)drawCover(bgImg,0,0,W,H);
+ else if($('bgVid').videoWidth&&bgName!=='none')drawCover($('bgVid'),0,0,W,H);
+ ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(0,0,W,H);
+ if(shareStream&&$('shareVid').videoWidth){ctx.save();ctx.beginPath();ctx.roundRect(36,150,760,428,16);ctx.clip();
+  drawCover($('shareVid'),36,150,760,428);ctx.restore();ctx.strokeStyle='#e10600';ctx.lineWidth=5;ctx.strokeRect(36,150,760,428)}
+ drawCam();
+ if(logoImg.complete&&logoImg.naturalWidth){const lw=560,lh=lw*logoImg.naturalHeight/logoImg.naturalWidth;
+  ctx.save();ctx.shadowColor='#e10600';ctx.shadowBlur=26;ctx.drawImage(logoImg,W/2-lw/2,8,lw,lh);ctx.restore()}
+ if(scene!=='live'){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,W,H);
+  varsity(scene==='soon'?'STARTING SOON':scene==='break'?'WE ON BREAK':'THANKS FOR WATCHING',W/2,H*.52,86,'#ff2a1f');
+  varsity('GAS OR TRASH • TRUNKBANG SESSIONS',W/2,H*.52+76,36,'#ffcf00')}
+ drawAnim(now);
+ /* lower third */
+ ctx.fillStyle='rgba(8,8,10,.88)';ctx.fillRect(0,H-118,W,118);ctx.fillStyle='#e10600';ctx.fillRect(0,H-118,W,5);
+ varsity(($('artist').value||'').toUpperCase(),34,H-62,44,'#ffffff',0,'left');
+ ctx.font='900 27px Arial';ctx.fillStyle='#ffcf00';ctx.textAlign='left';ctx.fillText(($('song').value||'').toUpperCase(),36,H-24);
+ /* vote bar */
+ const total=Math.max(1,votes.gas+votes.trash),gw=430*(votes.gas/total);
+ ctx.fillStyle='#123d27';ctx.fillRect(W-466,H-104,430,34);ctx.fillStyle='#19c37d';ctx.fillRect(W-466,H-104,gw,34);
+ ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(W-466,H-104,430,34);
+ ctx.font='italic 900 25px "Arial Black",Arial';ctx.fillStyle='#fff';ctx.textAlign='left';
+ ctx.fillText('🔥 GAS '+votes.gas,W-456,H-78);ctx.textAlign='right';ctx.fillText('TRASH '+votes.trash+' 🗑',W-46,H-78);
+ /* ticker */
+ ctx.font='900 22px Arial';ctx.fillStyle='#fff';ctx.textAlign='left';const tick=$('ticker').value+'   •   ';
+ tickX-=2.2;if(tickX<-ctx.measureText(tick).width)tickX=W;ctx.fillText(tick,tickX,H-132);
+ if(liveStart){ctx.fillStyle='#e10600';ctx.beginPath();ctx.roundRect(W-196,22,172,48,10);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='900 26px Arial';ctx.textAlign='center';
+  const s=Math.floor((Date.now()-liveStart)/1000);ctx.fillText('● LIVE '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),W-110,55)}}
+requestAnimationFrame(draw);setBg('club');devices();
+/* GO LIVE — Restream WHIP */
+$('whip').value=localStorage.getItem('gotWhip')||'';
+let pc=null;
+async function goLive(){audio();if(!camStream)await startCam();
+ const url=$('whip').value.trim();
+ if(!url){status('Paste your Restream WHIP link first (Restream → New Stream → RTMP | Encoder → WHIP tab), or use StreamYard + share this tab.');$('whip').focus();return}
+ localStorage.setItem('gotWhip',url);status('Connecting to Restream…');
+ try{pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  const vs=cv.captureStream(30);vs.getVideoTracks().forEach(t=>pc.addTrack(t,vs));
+  streamDest.stream.getAudioTracks().forEach(t=>pc.addTrack(t,streamDest.stream));
+  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+  await new Promise(r=>{if(pc.iceGatheringState==='complete')r();else pc.onicegatheringstatechange=()=>pc.iceGatheringState==='complete'&&r();
+   setTimeout(r,3500)});
+  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/sdp'},body:pc.localDescription.sdp});
+  if(!res.ok)throw new Error('Restream said '+res.status+' — check the WHIP link is fresh.');
+  await pc.setRemoteDescription({type:'answer',sdp:await res.text()});
+  liveStart=Date.now();status('🔴 LIVE to Restream! This studio picture+sound is streaming. Check Restream/Facebook to confirm it landed.');
+ }catch(e){status('⛔ Go-live failed: '+e.message+' — fallback: StreamYard button + share this tab with tab audio.');pc=null}}
+$('liveBtn').onclick=goLive;$('goLive2').onclick=goLive;
+$('stopLive').onclick=()=>{pc?.close();pc=null;liveStart=null;status('Stream stopped.')};
+$('streamyardBtn').onclick=()=>window.open('https://streamyard.com/z6wgibk9in','_blank');
+$('copySteps').onclick=()=>navigator.clipboard?.writeText('StreamYard: Add screen share → pick the GAS OR TRASH LIVE STUDIO tab → tick Share tab audio → put it on stage. GAS=G key, TRASH=T key.').then(()=>status('Share steps copied.'));
+let rec=null,chunks=[];
+$('recBtn').onclick=e=>{audio();if(rec&&rec.state==='recording'){rec.stop();e.target.textContent='⏺ RECORD SHOW';return}
+ const vs=cv.captureStream(30);const mix=new MediaStream([...vs.getVideoTracks(),...streamDest.stream.getAudioTracks()]);
+ chunks=[];rec=new MediaRecorder(mix,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm',videoBitsPerSecond:8000000});
+ rec.ondataavailable=ev=>chunks.push(ev.data);rec.onstop=()=>{const a=$('recDl');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+  a.download='gas-or-trash-live-'+new Date().toISOString().slice(0,19)+'.webm';a.style.display='inline';status('Recording ready — download it below.')};
+ rec.start(1000);e.target.textContent='⏹ STOP RECORDING';status('⏺ Recording this studio…')};
+$('fsBtn').onclick=()=>$('stage').requestFullscreen?.();
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ const k=e.key.toLowerCase();if(k==='g')burst('gas');else if(k==='t')burst('trash');
+ else if(k===' '){e.preventDefault();stopPads()}else if(k==='f')$('stage').requestFullscreen?.();
+ else if(['1','2','3','4'].includes(k))setBg(BGS[+k-1][0])});
+</script></body></html>
