@@ -1,209 +1,249 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GAS OR TRASH — Live Sound Pad</title>
-<style>body{margin:0;background:#0a0a0a;color:#fff;font-family:Arial Black,Arial,sans-serif}header{position:sticky;top:0;background:#111;border-bottom:4px solid #e10600;padding:10px;text-align:center;z-index:9}header img{max-width:min(520px,90vw)}h2{margin:22px 12px 8px;color:#ffcf00;font-size:clamp(20px,4vw,34px)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:0 12px}.pad{min-height:104px;border:3px solid #333;border-radius:16px;background:linear-gradient(160deg,#262626,#141414);color:#fff;font-family:inherit;font-size:17px;cursor:pointer;padding:10px}.pad:active,.pad.playing{background:linear-gradient(160deg,#e10600,#7a0000);transform:scale(.97)}.key{display:block;color:#ffcf00;font-size:13px;margin-top:8px}button.ctl{background:#e10600;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-family:inherit;font-size:16px;cursor:pointer}input{width:180px;vertical-align:middle}p{color:#ccc;font-family:Arial}</style></head>
-<body><header><img id="logo" alt="GAS OR TRASH"><div><button class="ctl" onclick="stopAll()">⏹ STOP ALL</button> <label>VOL <input type="range" id="vol" min="0" max="100" value="100"></label></div><p>DJ DECK + REMIX below, pads play over the song. Works standalone — no Muse needed.</p></header><style>
-#deck{margin:14px;padding:16px;border:4px solid #e10600;border-radius:20px;background:linear-gradient(160deg,#1c1c1c,#0d0d0d);box-shadow:0 0 34px #e1060055}
-#deck h2{margin:0 0 10px}
-#drop{border:3px dashed #ffcf00;border-radius:16px;padding:26px;text-align:center;font-size:20px;cursor:pointer;background:#151515}
-#drop.over{background:#3a0000;border-color:#fff}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-.row label{font-family:Arial;font-weight:bold;color:#ddd}
-.big{background:#e10600;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-family:inherit;font-size:17px;cursor:pointer}
-.tgl{background:#262626;color:#fff;border:3px solid #444;border-radius:12px;padding:12px 16px;font-family:inherit;font-size:15px;cursor:pointer}
-.tgl.on{background:#e10600;border-color:#ffcf00}
-#seek{flex:1;min-width:180px}
-#songName{color:#ffcf00;font-size:18px;word-break:break-all}
-#bpmOut{font-size:34px;color:#ffcf00}
-select{background:#222;color:#fff;font-size:16px;padding:10px;border-radius:10px}
-small{color:#aaa;font-family:Arial}
-</style>
-<section id="deck">
-<h2>🎛️ DJ DECK — DROP A SONG, REMIX IT LIVE</h2>
-<div id="drop">⬇️ DRAG &amp; DROP SONG HERE<br><small>or tap to pick MP3 / WAV / M4A from phone or computer</small></div>
-<input type="file" id="filePick" accept="audio/*" hidden>
-<div class="row"><span id="songName">No song loaded</span></div>
-<div class="row">
-<button class="big" id="playBtn">▶ PLAY</button>
-<button class="tgl" id="restartBtn">⏮ RESTART</button>
-<button class="tgl" id="loopBtn">🔁 LOOP</button>
-<input type="range" id="seek" min="0" max="1000" value="0">
-<span id="timeOut">0:00 / 0:00</span>
+<title>FROM BUMP TO BANG — GAS OR TRASH DJ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070708;color:#f2f2f2;font-family:Arial,Helvetica,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:10px 18px;background:linear-gradient(180deg,#1b1b1e,#0d0d0f);border-bottom:3px solid #e10600;position:sticky;top:0;z-index:20}
+header img{height:58px;max-width:44vw;object-fit:contain}
+h1{font-family:"Arial Black",Arial;font-size:clamp(20px,3.4vw,38px);margin:0;letter-spacing:1px}h1 span{color:#e10600}
+.sub{color:#bbb;font-size:13px}.sp{flex:1}
+button{cursor:pointer;border:1px solid #444;background:#242428;color:#fff;border-radius:8px;padding:10px 14px;font-weight:700}
+button:hover{border-color:#e10600}button.on{background:#e10600;border-color:#ffcf00}
+#wrap{max-width:1540px;margin:auto;padding:14px}
+#wavebar{background:#101013;border:1px solid #333;border-radius:14px;padding:10px;margin-bottom:12px}
+#wavebar .lbl{display:flex;justify-content:space-between;color:#aaa;font-size:12px;font-weight:700}
+canvas.wave{width:100%;height:74px;display:block;background:#08080a;border-radius:8px}
+#decks{display:grid;grid-template-columns:1fr 210px 1fr;gap:12px}
+.deck{background:linear-gradient(165deg,#202025,#101013);border:2px solid #333;border-radius:18px;padding:14px;min-width:0}
+.deck.A{border-top:6px solid #1e90ff}.deck.B{border-top:6px solid #ff7a00}
+.deck h2{margin:0;font-family:"Arial Black";font-size:22px}.A h2{color:#4db2ff}.B h2{color:#ffa04d}
+.song{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ddd;margin:6px 0;font-weight:700}
+.bpmRow{display:flex;align-items:center;gap:12px}
+.bpmCircle{width:104px;height:104px;border-radius:50%;background:#f4f4f4;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 6px #2c2c30}
+.bpmCircle b{font-size:30px;line-height:1}.bpmCircle small{font-weight:800}.bpmCircle .t{font-size:13px;color:#444;font-weight:700}
+.jog{width:150px;height:150px;border-radius:50%;margin:auto;position:relative;flex:none;cursor:grab;touch-action:none;
+background:radial-gradient(circle,#3a3a40 0 26%,#17171a 27% 58%,#2b2b30 59% 72%,#0c0c0e 73%);border:4px solid #444}
+.jog:before{content:"";position:absolute;left:50%;top:6px;width:8px;height:34px;margin-left:-4px;background:#fff;border-radius:4px}
+.jog:after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:#888}
+.A .jog{box-shadow:0 0 26px #1e90ff66}.B .jog{box-shadow:0 0 26px #ff7a0066}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.play{font-size:20px;padding:14px 24px;border-radius:12px}.A .play{background:#1466b8}.B .play{background:#c65a00}
+.cues{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}
+.cues button{padding:13px 2px;color:#111;border:0}.cues button:nth-child(1){background:#ff3b30;color:#fff}
+.cues button:nth-child(2){background:#ff9500}.cues button:nth-child(3){background:#2478ff;color:#fff}
+.cues button:nth-child(4){background:#ffcc00}.cues button:nth-child(5){background:#22c55e}
+label{font-size:12px;font-weight:800;color:#bbb}input[type=range]{accent-color:#e10600}
+.sliders{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px}.sliders label{display:flex;justify-content:space-between}
+.sliders input{width:100%}
+#mixer{background:linear-gradient(180deg,#1d1d21,#0e0e10);border:2px solid #333;border-radius:18px;padding:14px;text-align:center}
+#mixer h2{font-family:"Arial Black";font-size:18px;margin:4px 0 12px}
+#xfade{width:100%;height:34px}
+.meter{height:12px;background:#222;border-radius:6px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#ffcc00,#e10600)}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:7px}.fx button{padding:11px 4px;font-size:13px}
+#sampler{margin-top:14px;background:#101013;border:2px solid #333;border-radius:18px;padding:14px}
+#sampler h2{font-family:"Arial Black";margin:0 0 10px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.tabs button.on{background:#e10600}
+#search{background:#1c1c20;color:#fff;border:1px solid #444;border-radius:8px;padding:11px;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}
+.pad{min-height:76px;text-align:left;background:linear-gradient(160deg,#2a2a2f,#151517);border:2px solid #3a3a40;border-radius:12px;font-size:14px;line-height:1.25}
+.pad.playing{background:linear-gradient(160deg,#e10600,#6d0000);border-color:#ffcf00}
+.key{display:block;color:#ffcf00;font-size:11px;margin-top:6px}
+.note{color:#aaa;font-size:13px;line-height:1.45}
+@media(max-width:980px){#decks{grid-template-columns:1fr}#mixer{order:3}.jog{width:128px;height:128px}header img{display:none}}
+</style></head><body>
+<header><img id="logo" alt="GAS OR TRASH"><div><h1>FROM BUMP <span>TO BANG</span> DJ</h1><div class="sub">GAS OR TRASH • DJ Gang An Nem • dual decks + all your sounds, clean</div></div><div class="sp"></div>
+<button id="stopAll">⏹ STOP PADS</button><label>MASTER <input id="masterVol" type="range" min="0" max="100" value="80"></label></header>
+<div id="wrap">
+<section id="wavebar"><div class="lbl"><span style="color:#4db2ff">DECK A WAVEFORM</span><span>click waveform = seek</span><span style="color:#ffa04d">DECK B WAVEFORM</span></div>
+<canvas class="wave" id="waveA" width="1400" height="110"></canvas><canvas class="wave" id="waveB" width="1400" height="110" style="margin-top:6px"></canvas></section>
+<section id="decks"></section>
+<section id="sampler"><h2>🎛️ SAMPLER — ALL YOUR SOUNDS <span id="padCount"></span></h2>
+<div class="row"><input id="search" placeholder="Search sounds…"><label>PAD VOL <input id="padVol" type="range" min="0" max="100" value="85"></label>
+<span class="note">Pads ride over the song. Master limiter stops clipping/crackle when sounds stack. SPACE = stop pads.</span></div>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<p class="note">Live on computer: load Deck A + Deck B, SYNC, crossfade. Drag jog wheel to scratch/seek. Record captures decks + pads. First tap unlocks browser audio.</p>
 </div>
-<div class="row">
-<label>TEMPO <span id="tempoOut">100%</span></label>
-<input type="range" id="tempo" min="50" max="150" value="100">
-<button class="tgl on" id="keyLock">🔒 KEY LOCK</button>
-<label>PITCH <span id="pitchOut">0</span></label>
-<input type="range" id="pitch" min="-6" max="6" step="1" value="0">
-<label>SONG VOL</label><input type="range" id="songVol" min="0" max="120" value="100">
-</div>
-<div class="row" id="fxRow">
-<button class="tgl" data-fx="echo">🌊 ECHO</button>
-<button class="tgl" data-fx="reverb">🏟️ REVERB</button>
-<button class="tgl" data-fx="flanger">🌀 FLANGER</button>
-<button class="tgl" data-fx="phone">📞 PHONE CALL</button>
-<button class="tgl" data-fx="bounce">🏀 BOUNCE / CHOP</button>
-<button class="tgl" data-fx="screw">🐌 CHOP &amp; SCREW</button>
-</div>
-<h2>🥁 REMIX MODE — FREE BEAT, AUTO BEATMATCH</h2>
-<div class="row">
-<span id="bpmOut">-- BPM</span>
-<button class="big" id="remixBtn">🥁 REMIX BEAT: OFF</button>
-<select id="pattern">
-<option value="trap">TRAP</option><option value="bounce">BOUNCE</option>
-<option value="drill">DRILL</option><option value="boombap">BOOM BAP</option>
-</select>
-<label>BEAT VOL</label><input type="range" id="beatVol" min="0" max="120" value="80">
-</div>
-<div class="row">
-<button class="tgl" id="bpmDown">BPM −</button>
-<button class="tgl" id="bpmUp">BPM +</button>
-<button class="tgl" id="tapBtn">👆 TAP BPM</button>
-<button class="tgl" id="syncBtn">🎯 SYNC TO SONG</button>
-<button class="tgl" id="nudgeL">◀ NUDGE</button>
-<button class="tgl" id="nudgeR">NUDGE ▶</button>
-</div>
-<p><small>Beat is generated live in your browser — 100% commercial-free, no YouTube scraping. It auto-detects the song BPM, locks the snare on beats 2 &amp; 4, and follows your tempo slider. If the snare feels early/late, tap SYNC on a downbeat or use NUDGE. Pads below play over the song — song never ducks.</small></p>
-<audio id="song" crossorigin="anonymous"></audio>
-</section>
 <script>
-(function(){
+const PADS=[{"label": "COMBO radio phone intro 10s", "file": "audio/50-COMBO-radio-phone-intro-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "1"}, {"label": "COMBO GAS verdict 10s", "file": "audio/51-COMBO-GAS-verdict-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "2"}, {"label": "COMBO TRASH verdict 10s", "file": "audio/52-COMBO-TRASH-verdict-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "3"}, {"label": "COMBO blow it out 10s", "file": "audio/53-COMBO-blow-it-out-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "4"}, {"label": "COMBO DJ stutter fast 10s", "file": "audio/54-COMBO-DJ-stutter-fast-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "5"}, {"label": "COMBO gas gas gas 10s", "file": "audio/55-COMBO-gas-gas-gas-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "6"}, {"label": "COMBO trash trash trash 10s", "file": "audio/56-COMBO-trash-trash-trash-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "7"}, {"label": "COMBO radio intermission 10s", "file": "audio/57-COMBO-radio-intermission-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "8"}, {"label": "COMBO neighbors police 10s", "file": "audio/58-COMBO-neighbors-police-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "9"}, {"label": "COMBO vote submit 10s", "file": "audio/59-COMBO-vote-submit-10s.mp3.b64", "section": "10s INTERMISSIONS", "key": "0"}, {"label": "deep GAS hell yeah", "file": "audio/01-deep-GAS-hell-yeah.mp3.b64", "section": "DEEP TRAP", "key": "q"}, {"label": "deep TRASH", "file": "audio/02-deep-TRASH.mp3.b64", "section": "DEEP TRAP", "key": "w"}, {"label": "deep blow that shit out", "file": "audio/03-deep-blow-that-shit-out.mp3.b64", "section": "DEEP TRAP", "key": "e"}, {"label": "deep DJ Gang radio", "file": "audio/04-deep-DJ-Gang-radio.mp3.b64", "section": "DEEP TRAP", "key": "r"}, {"label": "deep gas or trash vote", "file": "audio/05-deep-gas-or-trash-vote.mp3.b64", "section": "DEEP TRAP", "key": "t"}, {"label": "deep certified GAS", "file": "audio/06-deep-certified-GAS.mp3.b64", "section": "DEEP TRAP", "key": "y"}, {"label": "deep fuck this shit trash", "file": "audio/100-deep-fuck-this-shit-trash.mp3.b64", "section": "DEEP TRAP", "key": "u"}, {"label": "deep hell yeah motherfucker gas", "file": "audio/101-deep-hell-yeah-motherfucker-gas.mp3.b64", "section": "DEEP TRAP", "key": "i"}, {"label": "deep blow speakers out", "file": "audio/103-deep-blow-speakers-out.mp3.b64", "section": "DEEP TRAP", "key": "o"}, {"label": "deep certified gas stamp", "file": "audio/105-deep-certified-gas-stamp.mp3.b64", "section": "DEEP TRAP", "key": "p"}, {"label": "deep trash can that shit", "file": "audio/107-deep-trash-can-that-shit.mp3.b64", "section": "DEEP TRAP", "key": "a"}, {"label": "deep trunk bang radio hold up", "file": "audio/109-deep-trunk-bang-radio-hold-up.mp3.b64", "section": "DEEP TRAP", "key": "s"}, {"label": "deep run it back", "file": "audio/112-deep-run-it-back.mp3.b64", "section": "DEEP TRAP", "key": "d"}, {"label": "deep next caller", "file": "audio/113-deep-next-caller.mp3.b64", "section": "DEEP TRAP", "key": "f"}, {"label": "deep fuck outta here trash", "file": "audio/116-deep-fuck-outta-here-trash.mp3.b64", "section": "DEEP TRAP", "key": "g"}, {"label": "deep speakers shaking", "file": "audio/118-deep-speakers-shaking.mp3.b64", "section": "DEEP TRAP", "key": "h"}, {"label": "deep no mercy trash", "file": "audio/120-deep-no-mercy-trash.mp3.b64", "section": "DEEP TRAP", "key": "j"}, {"label": "deep submit your shit free", "file": "audio/122-deep-submit-your-shit-free.mp3.b64", "section": "DEEP TRAP", "key": "k"}, {"label": "deep gas can fire", "file": "audio/125-deep-gas-can-fire.mp3.b64", "section": "DEEP TRAP", "key": "l"}, {"label": "deep vote or shut up", "file": "audio/126-deep-vote-or-shut-up.mp3.b64", "section": "DEEP TRAP", "key": "z"}, {"label": "deep trunk bang stand up", "file": "audio/129-deep-trunk-bang-stand-up.mp3.b64", "section": "DEEP TRAP", "key": "x"}, {"label": "deep final verdict gas", "file": "audio/131-deep-final-verdict-gas.mp3.b64", "section": "DEEP TRAP", "key": "c"}, {"label": "phone caller gas again", "file": "audio/14-phone-caller-gas-again.mp3.b64", "section": "DEEP TRAP", "key": "v"}, {"label": "phone live on radio", "file": "audio/15-phone-live-on-radio.mp3.b64", "section": "DEEP TRAP", "key": "b"}, {"label": "sexy GAS baby", "file": "audio/07-sexy-GAS-baby.mp3.b64", "section": "SEXY LOW", "key": "n"}, {"label": "sexy TRASH", "file": "audio/08-sexy-TRASH.mp3.b64", "section": "SEXY LOW", "key": "m"}, {"label": "sexy locked in", "file": "audio/09-sexy-locked-in.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy blow it out", "file": "audio/10-sexy-blow-it-out.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy gas or trash vote bitch", "file": "audio/102-sexy-gas-or-trash-vote-bitch.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy neighbors call police", "file": "audio/104-sexy-neighbors-call-police.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy dj gang and them stutter", "file": "audio/108-sexy-dj-gang-and-them-stutter.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy mega vote baby", "file": "audio/111-sexy-mega-vote-baby.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy gas baby light it up", "file": "audio/114-sexy-gas-baby-light-it-up.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy talk that shit", "file": "audio/117-sexy-talk-that-shit.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy vote gas baby", "file": "audio/121-sexy-vote-gas-baby.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy locked in all night", "file": "audio/124-sexy-locked-in-all-night.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy trash baby no", "file": "audio/127-sexy-trash-baby-no.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "sexy blow it out baby", "file": "audio/130-sexy-blow-it-out-baby.mp3.b64", "section": "SEXY LOW", "key": ""}, {"label": "curious who the fuck is this", "file": "audio/106-curious-who-the-fuck-is-this.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "curious gas or trash", "file": "audio/11-curious-gas-or-trash.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "curious submit free what", "file": "audio/110-curious-submit-free-what.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "curious is that gas or trash", "file": "audio/115-curious-is-that-gas-or-trash.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "curious turn that shit up", "file": "audio/119-curious-turn-that-shit-up.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "curious who is this", "file": "audio/12-curious-who-is-this.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "curious shoutout 15 seconds", "file": "audio/123-curious-shoutout-15-seconds.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "curious who voted trash", "file": "audio/128-curious-who-voted-trash.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "curious turn that up", "file": "audio/13-curious-turn-that-up.mp3.b64", "section": "CURIOUS LOW", "key": ""}, {"label": "REAL explosion big deep", "file": "audio/200-REAL-explosion-big-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL explosion sub drop", "file": "audio/201-REAL-explosion-sub-drop.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL explosion hit deep", "file": "audio/202-REAL-explosion-hit-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL explosions multi deep", "file": "audio/203-REAL-explosions-multi-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL explosion thunder combo", "file": "audio/204-REAL-explosion-thunder-combo.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL explosion double tap", "file": "audio/205-REAL-explosion-double-tap.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL siren police slow deep", "file": "audio/206-REAL-siren-police-slow-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL siren whelen slow deep", "file": "audio/207-REAL-siren-whelen-slow-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL siren firetruck deep", "file": "audio/208-REAL-siren-firetruck-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL siren studio deep", "file": "audio/209-REAL-siren-studio-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL airhorn truck low", "file": "audio/210-REAL-airhorn-truck-low.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL airhorn leslie low", "file": "audio/211-REAL-airhorn-leslie-low.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL airhorn super low", "file": "audio/212-REAL-airhorn-super-low.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL horn stab low", "file": "audio/213-REAL-horn-stab-low.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL airhorn studio low", "file": "audio/214-REAL-airhorn-studio-low.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL horn siren combo", "file": "audio/215-REAL-horn-siren-combo.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL scratch dj deep", "file": "audio/216-REAL-scratch-dj-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL scratch cut deep", "file": "audio/217-REAL-scratch-cut-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL scratch studio deep", "file": "audio/218-REAL-scratch-studio-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL rewind vinyl deep", "file": "audio/219-REAL-rewind-vinyl-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL rewind studio deep", "file": "audio/220-REAL-rewind-studio-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL vinyl brake deep", "file": "audio/221-REAL-vinyl-brake-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL vinyl spinback deep", "file": "audio/222-REAL-vinyl-spinback-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL crowd cheer deep", "file": "audio/223-REAL-crowd-cheer-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL crowd boo deep", "file": "audio/224-REAL-crowd-boo-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL applause deep", "file": "audio/225-REAL-applause-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL crowd yeah deep", "file": "audio/226-REAL-crowd-yeah-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL thunder deep", "file": "audio/227-REAL-thunder-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL thunder studio deep", "file": "audio/228-REAL-thunder-studio-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL gunshot deep", "file": "audio/229-REAL-gunshot-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL gunshots double deep", "file": "audio/230-REAL-gunshots-double-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL drumroll deep", "file": "audio/231-REAL-drumroll-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL sub boom deep", "file": "audio/232-REAL-sub-boom-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL sub boom studio deep", "file": "audio/233-REAL-sub-boom-studio-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL cash register deep", "file": "audio/234-REAL-cash-register-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL riser low deep", "file": "audio/235-REAL-riser-low-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL truck airhorn", "file": "audio/60-REAL-truck-airhorn.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL leslie horn blast", "file": "audio/61-REAL-leslie-horn-blast.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL super airhorn", "file": "audio/62-REAL-super-airhorn.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL horn stab", "file": "audio/63-REAL-horn-stab.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL dj scratch", "file": "audio/64-REAL-dj-scratch.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL scratch cut", "file": "audio/65-REAL-scratch-cut.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL explosion big", "file": "audio/66-REAL-explosion-big.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL explosion hit", "file": "audio/67-REAL-explosion-hit.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL explosions multi", "file": "audio/68-REAL-explosions-multi.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL firetruck horn siren", "file": "audio/69-REAL-firetruck-horn-siren.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL police siren deep", "file": "audio/70-REAL-police-siren-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL whelen siren deep", "file": "audio/71-REAL-whelen-siren-deep.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL thunder", "file": "audio/72-REAL-thunder.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL gunshot", "file": "audio/73-REAL-gunshot.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL crowd cheer", "file": "audio/74-REAL-crowd-cheer.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL crowd boo", "file": "audio/75-REAL-crowd-boo.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL drumroll", "file": "audio/76-REAL-drumroll.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL vinyl rewind", "file": "audio/77-REAL-vinyl-rewind.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL sub boom", "file": "audio/78-REAL-sub-boom.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "REAL cash register", "file": "audio/79-REAL-cash-register.mp3.b64", "section": "HORNS / EXPLOSIONS / SIRENS", "key": ""}, {"label": "SKIT phone gas or trash", "file": "audio/80-SKIT-phone-gas-or-trash.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT caller blow it out", "file": "audio/81-SKIT-caller-blow-it-out.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT trash verdict call", "file": "audio/82-SKIT-trash-verdict-call.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT gas verdict call", "file": "audio/83-SKIT-gas-verdict-call.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT radio check", "file": "audio/84-SKIT-radio-check.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT neighbors mad", "file": "audio/85-SKIT-neighbors-mad.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT vote now", "file": "audio/86-SKIT-vote-now.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT submit free", "file": "audio/87-SKIT-submit-free.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT who is this", "file": "audio/88-SKIT-who-is-this.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT trash can", "file": "audio/89-SKIT-trash-can.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT gas can", "file": "audio/90-SKIT-gas-can.mp3.b64", "section": "SKITS", "key": ""}, {"label": "SKIT locked in", "file": "audio/91-SKIT-locked-in.mp3.b64", "section": "SKITS", "key": ""}, {"label": "01 SEXY LOW speakers shaking neighbors mad gas_6_f5u1", "file": "audio/300-his-drop-01-SEXY-LOW-speakers-shaking-neighbors-mad-gas_6_f5u1.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "02 SEXY LOW if it aint banging it aint playing_9_c053", "file": "audio/301-his-drop-02-SEXY-LOW-if-it-aint-banging-it-aint-playing_9_c053.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "03 CINEMATIC DEEP Trunk Bang make the whole block hear it_7_i25n", "file": "audio/302-his-drop-03-CINEMATIC-DEEP-Trunk-Bang-make-the-whole-block-hear-it_7_i25n.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "04 SEXY LOW fuck everybody elses DJ Gang and them_10_zq1w", "file": "audio/303-his-drop-04-SEXY-LOW-fuck-everybody-elses-DJ-Gang-and-them_10_zq1w.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "04 SEXY LOW gas can gas man light it up_15_1b9e", "file": "audio/304-his-drop-04-SEXY-LOW-gas-can-gas-man-light-it-up_15_1b9e.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "05 GANGSTER DEEP DJ Gang and them undisputed champions_12_osvw", "file": "audio/305-his-drop-05-GANGSTER-DEEP-DJ-Gang-and-them-undisputed-champions_12_osvw.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "05 GANGSTER DEEP FNS Gang stand up or sit down_11_2jf1", "file": "audio/306-his-drop-05-GANGSTER-DEEP-FNS-Gang-stand-up-or-sit-down_11_2jf1.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "06 DEMON DEEP DJ Gang and them no mercy_13_n1n0", "file": "audio/307-his-drop-06-DEMON-DEEP-DJ-Gang-and-them-no-mercy_13_n1n0.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "06 SEXY LOW you are now locked in Trunk Bang Sessions_8_vv33", "file": "audio/308-his-drop-06-SEXY-LOW-you-are-now-locked-in-Trunk-Bang-Sessions_8_vv33.mp3.b64", "section": "HIS REAL DROPS", "key": ""}, {"label": "GMD Cash", "file": "audio/400-artist-GMD-Cash.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "Blu Sauc3", "file": "audio/401-artist-Blu-Sauc3.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "ELI5EVER", "file": "audio/402-artist-ELI5EVER.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "Lay Luscious", "file": "audio/403-artist-Lay-Luscious.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "J Nyce", "file": "audio/404-artist-J-Nyce.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "MKT", "file": "audio/405-artist-MKT.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "LordSoulja", "file": "audio/406-artist-LordSoulja.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "YRM Asavv", "file": "audio/407-artist-YRM-Asavv.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "Milleni", "file": "audio/408-artist-Milleni.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "SL Perion", "file": "audio/409-artist-SL-Perion.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "J Cutta", "file": "audio/410-artist-J-Cutta.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "Roc Star", "file": "audio/411-artist-Roc-Star.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "TrevoLand", "file": "audio/412-artist-TrevoLand.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "Steloh", "file": "audio/413-artist-Steloh.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}, {"label": "J Nyce ACTUAL shoutout", "file": "audio/414-artist-J-Nyce-ACTUAL-shoutout.mp3.b64", "section": "ARTIST SHOUT-OUTS", "key": ""}];
 const $=id=>document.getElementById(id);
-const song=$('song');let AC,src,master,input,phoneF,shaper,echoWet,verbWet,flanWet,beatGain,bounceGain;
-let bpm=120,bpmDetected=false,remixOn=false,step=0,nextStepTime=0,schedTimer=null,phaseOffset=0;
-const fx={echo:false,reverb:false,flanger:false,phone:false,bounce:false,screw:false};
-function ctx(){if(AC)return AC;AC=new(window.AudioContext||window.webkitAudioContext)();
- src=AC.createMediaElementSource(song);input=AC.createGain();
- phoneF=AC.createBiquadFilter();phoneF.type='allpass';
- shaper=AC.createWaveShaper();shaper.curve=null;
- bounceGain=AC.createGain();master=AC.createGain();master.gain.value=1;
- src.connect(input);input.connect(phoneF);phoneF.connect(shaper);shaper.connect(bounceGain);bounceGain.connect(master);master.connect(AC.destination);
- // echo (3/4 beat)
- const echo=AC.createDelay(2),fb=AC.createGain();fb.gain.value=.38;echoWet=AC.createGain();echoWet.gain.value=0;
- bounceGain.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(echoWet);echoWet.connect(master);window._echo=echo;
- // reverb
- const verb=AC.createConvolver(),len=AC.sampleRate*2.6,ir=AC.createBuffer(2,len,AC.sampleRate);
- for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);}
- verb.buffer=ir;verbWet=AC.createGain();verbWet.gain.value=0;bounceGain.connect(verb);verb.connect(verbWet);verbWet.connect(master);
- // flanger
- const fl=AC.createDelay(.05);fl.delayTime.value=.005;const lfo=AC.createOscillator(),lg=AC.createGain();
- lfo.frequency.value=.3;lg.gain.value=.003;lfo.connect(lg);lg.connect(fl.delayTime);lfo.start();
- const ffb=AC.createGain();ffb.gain.value=.45;flanWet=AC.createGain();flanWet.gain.value=0;
- bounceGain.connect(fl);fl.connect(ffb);ffb.connect(fl);fl.connect(flanWet);flanWet.connect(master);
- beatGain=AC.createGain();beatGain.gain.value=.8;beatGain.connect(master);
- return AC;}
-function fmt(s){if(!isFinite(s))return'0:00';s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-async function loadFile(f){if(!f)return;ctx();await AC.resume();
- song.src=URL.createObjectURL(f);$('songName').textContent='🎵 '+f.name+' — detecting BPM…';
- try{const buf=await AC.decodeAudioData(await f.arrayBuffer());detectBPM(buf);}catch(e){$('songName').textContent='🎵 '+f.name+' (BPM detect failed — tap BPM)';}
- applyTempo();song.play();$('playBtn').textContent='⏸ PAUSE';}
-function detectBPM(buf){const sr=buf.sampleRate,ch=buf.getChannelData(0),hop=Math.floor(sr*.01),frames=Math.min(Math.floor(ch.length/hop),6000);
- const env=new Float32Array(frames);let prev=0;
- for(let i=0;i<frames;i++){let s=0;const o=i*hop;for(let j=0;j<hop;j+=16){const v=ch[o+j]||0;s+=v*v;}
-  const e=Math.sqrt(s/(hop/16));env[i]=Math.max(0,e-prev);prev=e;}
- let best=0,bestLag=50;
- for(let bpmTry=60;bpmTry<=180;bpmTry+=.5){const lag=Math.round(6000/bpmTry);let score=0;
-  for(let i=0;i+lag<frames;i++)score+=env[i]*env[i+lag];
-  score*= (bpmTry>=80&&bpmTry<=160)?1.15:1; // prefer musical range
-  if(score>best){best=score;bestLag=lag;}}
- bpm=Math.round(6000/bestLag);if(bpm<70)bpm*=2;if(bpm>175)bpm=Math.round(bpm/2);
- bpmDetected=true;showBPM();$('songName').textContent=$('songName').textContent.replace(' — detecting BPM…',' — '+bpm+' BPM locked 🥁');}
-function showBPM(){$('bpmOut').textContent=bpm+' BPM';if(window._echo)_echo.delayTime.value=(60/effectiveBPM())*.75;}
-function effectiveBPM(){return bpm*tempoRate();}
-function tempoRate(){let r=$('tempo').value/100;if(fx.screw)r*=.72;
- if(!$('keyLock').classList.contains('on'))r*=Math.pow(2,$('pitch').value/12);return r;}
-function applyTempo(){song.playbackRate=tempoRate();
- song.preservesPitch=$('keyLock').classList.contains('on');
- song.mozPreservesPitch=song.preservesPitch;song.webkitPreservesPitch=song.preservesPitch;
- $('tempoOut').textContent=$('tempo').value+'%';$('pitchOut').textContent=($('pitch').value>0?'+':'')+$('pitch').value;showBPM();}
-$('drop').onclick=()=>$('filePick').click();
-$('filePick').onchange=e=>loadFile(e.target.files[0]);
-['dragover','dragenter'].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over');}));
-['dragleave','drop'].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('over');}));
-addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)loadFile(f);});
-$('playBtn').onclick=async()=>{ctx();await AC.resume();
- if(!song.src){$('filePick').click();return;}
- if(song.paused){song.play();$('playBtn').textContent='⏸ PAUSE';}else{song.pause();$('playBtn').textContent='▶ PLAY';}};
-$('restartBtn').onclick=()=>{song.currentTime=0;};
-$('loopBtn').onclick=e=>{song.loop=!song.loop;e.target.classList.toggle('on',song.loop);};
-$('seek').oninput=e=>{if(song.duration)song.currentTime=song.duration*e.target.value/1000;};
-setInterval(()=>{if(song.duration){$('seek').value=song.currentTime/song.duration*1000;
- $('timeOut').textContent=fmt(song.currentTime)+' / '+fmt(song.duration);}},250);
-song.onended=()=>$('playBtn').textContent='▶ PLAY';
-$('tempo').oninput=applyTempo;$('pitch').oninput=applyTempo;
-$('keyLock').onclick=e=>{e.target.classList.toggle('on');applyTempo();};
-$('songVol').oninput=e=>{if(master)master.gain.value=e.target.value/100;};
-$('beatVol').oninput=e=>{if(beatGain)beatGain.gain.value=e.target.value/100;};
-// FX toggles
-document.querySelectorAll('#fxRow .tgl').forEach(b=>b.onclick=()=>{ctx();AC.resume();
- const k=b.dataset.fx;fx[k]=!fx[k];b.classList.toggle('on',fx[k]);
- if(k==='echo')echoWet.gain.linearRampToValueAtTime(fx.echo?.55:0,AC.currentTime+.1);
- if(k==='reverb')verbWet.gain.linearRampToValueAtTime(fx.reverb?.6:0,AC.currentTime+.1);
- if(k==='flanger')flanWet.gain.linearRampToValueAtTime(fx.flanger?.7:0,AC.currentTime+.1);
- if(k==='phone'){phoneF.type=fx.phone?'bandpass':'allpass';phoneF.frequency.value=1400;phoneF.Q.value=.7;
-  if(fx.phone){const curve=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;curve[i]=Math.tanh(2.2*x);}shaper.curve=curve;}
-  else shaper.curve=null;}
- if(k==='screw')applyTempo();
- if(k==='bounce')startBounce();});
-// bounce/chop gate: stutter the song on 8th notes + echo throws
-let bounceTimer=null;
-function startBounce(){clearInterval(bounceTimer);if(!fx.bounce){bounceGain.gain.value=1;return;}
- bounceTimer=setInterval(()=>{if(!fx.bounce||song.paused)return;
-  const beat=60/effectiveBPM(),pos=(song.currentTime/tempoRate())%(beat);
-  const gate=(pos/(beat/2))%1<.62?1:.08;
-  bounceGain.gain.setTargetAtTime(gate,AC.currentTime,.008);},30);}
-// ---- generated commercial-free drum machine ----
-const PATTERNS={
- trap:{kick:[0,7,10],snare:[4,12],hat:[0,2,4,6,8,10,12,14],open:[14],bass:[0,10]},
- bounce:{kick:[0,6,8,14],snare:[4,12],hat:[0,2,4,6,8,10,12,14],open:[],bass:[0,6,8]},
- drill:{kick:[0,10],snare:[4,12],hat:[0,3,6,8,11,14],open:[],bass:[0,10]},
- boombap:{kick:[0,8,10],snare:[4,12],hat:[0,2,4,6,8,10,12,14],open:[],bass:[0,8]}};
-function kick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);
- o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(1,t);
- g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g);g.connect(beatGain);o.start(t);o.stop(t+.3);}
-function bass808(t){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=55;
- g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);
- o.connect(g);g.connect(beatGain);o.start(t);o.stop(t+.55);}
-function noise(t,dur,freq,type,vol){const len=AC.sampleRate*dur,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
- for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;
- const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=AC.createGain();
- g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
- s.connect(f);f.connect(g);g.connect(beatGain);s.start(t);}
-function scheduleStep(s,t){const p=PATTERNS[$('pattern').value];
- if(p.kick.includes(s))kick(t);if(p.bass.includes(s))bass808(t);
- if(p.snare.includes(s)){noise(t,.16,1800,'bandpass',.9);noise(t,.08,400,'lowpass',.5);}
- if(p.hat.includes(s))noise(t,p.open.includes(s)?.3:.045,8000,'highpass',.32);}
-function scheduler(){while(nextStepTime<AC.currentTime+.14){
-  scheduleStep(step,nextStepTime);
-  nextStepTime+=60/effectiveBPM()/4;step=(step+1)%16;}}
-function syncPhase(){ // align beat grid to song position (downbeat = song start + phaseOffset)
- const beat=60/effectiveBPM(),pos=song.currentTime/tempoRate()+phaseOffset;
- const intoBar=pos%(beat*4);step=Math.floor(intoBar/(beat/4))%16;
- const toNext=(beat/4)-(intoBar%(beat/4));
- nextStepTime=AC.currentTime+Math.max(.02,toNext);step=(step+1)%16;}
-$('remixBtn').onclick=async()=>{ctx();await AC.resume();remixOn=!remixOn;
- $('remixBtn').textContent=remixOn?'🥁 REMIX BEAT: ON 🔥':'🥁 REMIX BEAT: OFF';
- if(remixOn){syncPhase();schedTimer=setInterval(scheduler,25);}
- else clearInterval(schedTimer);};
-$('syncBtn').onclick=()=>{phaseOffset=0;if(remixOn)syncPhase();};
-$('nudgeL').onclick=()=>{phaseOffset-=.02;if(remixOn)syncPhase();};
-$('nudgeR').onclick=()=>{phaseOffset+=.02;if(remixOn)syncPhase();};
-$('bpmUp').onclick=()=>{bpm=Math.min(200,bpm+1);showBPM();};
-$('bpmDown').onclick=()=>{bpm=Math.max(50,bpm-1);showBPM();};
-let taps=[];$('tapBtn').onclick=()=>{const n=performance.now();taps=taps.filter(t=>n-t<2500);taps.push(n);
- if(taps.length>1){bpm=Math.round(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)));showBPM();}};
-showBPM();
-})();
-</script>
-<main id="app"></main>
-<script>
-const PADS=[{"label": "COMBO radio phone intro 10s", "file": "audio/50-COMBO-radio-phone-intro-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "1"}, {"label": "COMBO GAS verdict 10s", "file": "audio/51-COMBO-GAS-verdict-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "2"}, {"label": "COMBO TRASH verdict 10s", "file": "audio/52-COMBO-TRASH-verdict-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "3"}, {"label": "COMBO blow it out 10s", "file": "audio/53-COMBO-blow-it-out-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "4"}, {"label": "COMBO DJ stutter fast 10s", "file": "audio/54-COMBO-DJ-stutter-fast-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "5"}, {"label": "COMBO gas gas gas 10s", "file": "audio/55-COMBO-gas-gas-gas-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "6"}, {"label": "COMBO trash trash trash 10s", "file": "audio/56-COMBO-trash-trash-trash-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "7"}, {"label": "COMBO radio intermission 10s", "file": "audio/57-COMBO-radio-intermission-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "8"}, {"label": "COMBO neighbors police 10s", "file": "audio/58-COMBO-neighbors-police-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "9"}, {"label": "COMBO vote submit 10s", "file": "audio/59-COMBO-vote-submit-10s.mp3.b64", "section": "\u2b50 10-SECOND RADIO INTERMISSIONS", "key": "0"}, {"label": "deep GAS hell yeah", "file": "audio/01-deep-GAS-hell-yeah.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "q"}, {"label": "deep TRASH", "file": "audio/02-deep-TRASH.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "w"}, {"label": "deep blow that shit out", "file": "audio/03-deep-blow-that-shit-out.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "e"}, {"label": "deep DJ Gang radio", "file": "audio/04-deep-DJ-Gang-radio.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "r"}, {"label": "deep gas or trash vote", "file": "audio/05-deep-gas-or-trash-vote.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "t"}, {"label": "deep certified GAS", "file": "audio/06-deep-certified-GAS.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "y"}, {"label": "deep fuck this shit trash", "file": "audio/100-deep-fuck-this-shit-trash.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "u"}, {"label": "deep hell yeah motherfucker gas", "file": "audio/101-deep-hell-yeah-motherfucker-gas.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "i"}, {"label": "deep blow speakers out", "file": "audio/103-deep-blow-speakers-out.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "o"}, {"label": "deep certified gas stamp", "file": "audio/105-deep-certified-gas-stamp.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "p"}, {"label": "deep trash can that shit", "file": "audio/107-deep-trash-can-that-shit.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "a"}, {"label": "deep trunk bang radio hold up", "file": "audio/109-deep-trunk-bang-radio-hold-up.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "s"}, {"label": "deep run it back", "file": "audio/112-deep-run-it-back.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "d"}, {"label": "deep next caller", "file": "audio/113-deep-next-caller.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "f"}, {"label": "deep fuck outta here trash", "file": "audio/116-deep-fuck-outta-here-trash.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "g"}, {"label": "deep speakers shaking", "file": "audio/118-deep-speakers-shaking.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "h"}, {"label": "deep no mercy trash", "file": "audio/120-deep-no-mercy-trash.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "j"}, {"label": "deep submit your shit free", "file": "audio/122-deep-submit-your-shit-free.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "k"}, {"label": "deep gas can fire", "file": "audio/125-deep-gas-can-fire.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "l"}, {"label": "deep vote or shut up", "file": "audio/126-deep-vote-or-shut-up.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "z"}, {"label": "deep trunk bang stand up", "file": "audio/129-deep-trunk-bang-stand-up.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "x"}, {"label": "deep final verdict gas", "file": "audio/131-deep-final-verdict-gas.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "c"}, {"label": "phone caller gas again", "file": "audio/14-phone-caller-gas-again.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "v"}, {"label": "phone live on radio", "file": "audio/15-phone-live-on-radio.mp3.b64", "section": "\ud83d\udd25 DEEP TRAP MAN \u2014 GAS OR TRASH", "key": "b"}, {"label": "sexy GAS baby", "file": "audio/07-sexy-GAS-baby.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": "n"}, {"label": "sexy TRASH", "file": "audio/08-sexy-TRASH.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": "m"}, {"label": "sexy locked in", "file": "audio/09-sexy-locked-in.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy blow it out", "file": "audio/10-sexy-blow-it-out.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy gas or trash vote bitch", "file": "audio/102-sexy-gas-or-trash-vote-bitch.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy neighbors call police", "file": "audio/104-sexy-neighbors-call-police.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy dj gang and them stutter", "file": "audio/108-sexy-dj-gang-and-them-stutter.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy mega vote baby", "file": "audio/111-sexy-mega-vote-baby.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy gas baby light it up", "file": "audio/114-sexy-gas-baby-light-it-up.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy talk that shit", "file": "audio/117-sexy-talk-that-shit.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy vote gas baby", "file": "audio/121-sexy-vote-gas-baby.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy locked in all night", "file": "audio/124-sexy-locked-in-all-night.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy trash baby no", "file": "audio/127-sexy-trash-baby-no.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "sexy blow it out baby", "file": "audio/130-sexy-blow-it-out-baby.mp3.b64", "section": "\ud83d\udc8b SEXY LOW FEMALE", "key": ""}, {"label": "curious who the fuck is this", "file": "audio/106-curious-who-the-fuck-is-this.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "curious gas or trash", "file": "audio/11-curious-gas-or-trash.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "curious submit free what", "file": "audio/110-curious-submit-free-what.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "curious is that gas or trash", "file": "audio/115-curious-is-that-gas-or-trash.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "curious turn that shit up", "file": "audio/119-curious-turn-that-shit-up.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "curious who is this", "file": "audio/12-curious-who-is-this.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "curious shoutout 15 seconds", "file": "audio/123-curious-shoutout-15-seconds.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "curious who voted trash", "file": "audio/128-curious-who-voted-trash.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "curious turn that up", "file": "audio/13-curious-turn-that-up.mp3.b64", "section": "\ud83e\udd14 CURIOUS LOW FEMALE", "key": ""}, {"label": "REAL explosion big deep", "file": "audio/200-REAL-explosion-big-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL explosion sub drop", "file": "audio/201-REAL-explosion-sub-drop.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL explosion hit deep", "file": "audio/202-REAL-explosion-hit-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL explosions multi deep", "file": "audio/203-REAL-explosions-multi-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL explosion thunder combo", "file": "audio/204-REAL-explosion-thunder-combo.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL explosion double tap", "file": "audio/205-REAL-explosion-double-tap.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL siren police slow deep", "file": "audio/206-REAL-siren-police-slow-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL siren whelen slow deep", "file": "audio/207-REAL-siren-whelen-slow-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL siren firetruck deep", "file": "audio/208-REAL-siren-firetruck-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL siren studio deep", "file": "audio/209-REAL-siren-studio-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL airhorn truck low", "file": "audio/210-REAL-airhorn-truck-low.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL airhorn leslie low", "file": "audio/211-REAL-airhorn-leslie-low.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL airhorn super low", "file": "audio/212-REAL-airhorn-super-low.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL horn stab low", "file": "audio/213-REAL-horn-stab-low.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL airhorn studio low", "file": "audio/214-REAL-airhorn-studio-low.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL horn siren combo", "file": "audio/215-REAL-horn-siren-combo.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL scratch dj deep", "file": "audio/216-REAL-scratch-dj-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL scratch cut deep", "file": "audio/217-REAL-scratch-cut-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL scratch studio deep", "file": "audio/218-REAL-scratch-studio-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL rewind vinyl deep", "file": "audio/219-REAL-rewind-vinyl-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL rewind studio deep", "file": "audio/220-REAL-rewind-studio-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL vinyl brake deep", "file": "audio/221-REAL-vinyl-brake-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL vinyl spinback deep", "file": "audio/222-REAL-vinyl-spinback-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL crowd cheer deep", "file": "audio/223-REAL-crowd-cheer-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL crowd boo deep", "file": "audio/224-REAL-crowd-boo-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL applause deep", "file": "audio/225-REAL-applause-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL crowd yeah deep", "file": "audio/226-REAL-crowd-yeah-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL thunder deep", "file": "audio/227-REAL-thunder-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL thunder studio deep", "file": "audio/228-REAL-thunder-studio-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL gunshot deep", "file": "audio/229-REAL-gunshot-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL gunshots double deep", "file": "audio/230-REAL-gunshots-double-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL drumroll deep", "file": "audio/231-REAL-drumroll-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL sub boom deep", "file": "audio/232-REAL-sub-boom-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL sub boom studio deep", "file": "audio/233-REAL-sub-boom-studio-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL cash register deep", "file": "audio/234-REAL-cash-register-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL riser low deep", "file": "audio/235-REAL-riser-low-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL truck airhorn", "file": "audio/60-REAL-truck-airhorn.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL leslie horn blast", "file": "audio/61-REAL-leslie-horn-blast.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL super airhorn", "file": "audio/62-REAL-super-airhorn.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL horn stab", "file": "audio/63-REAL-horn-stab.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL dj scratch", "file": "audio/64-REAL-dj-scratch.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL scratch cut", "file": "audio/65-REAL-scratch-cut.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL explosion big", "file": "audio/66-REAL-explosion-big.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL explosion hit", "file": "audio/67-REAL-explosion-hit.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL explosions multi", "file": "audio/68-REAL-explosions-multi.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL firetruck horn siren", "file": "audio/69-REAL-firetruck-horn-siren.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL police siren deep", "file": "audio/70-REAL-police-siren-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL whelen siren deep", "file": "audio/71-REAL-whelen-siren-deep.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL thunder", "file": "audio/72-REAL-thunder.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL gunshot", "file": "audio/73-REAL-gunshot.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL crowd cheer", "file": "audio/74-REAL-crowd-cheer.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL crowd boo", "file": "audio/75-REAL-crowd-boo.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL drumroll", "file": "audio/76-REAL-drumroll.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL vinyl rewind", "file": "audio/77-REAL-vinyl-rewind.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL sub boom", "file": "audio/78-REAL-sub-boom.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "REAL cash register", "file": "audio/79-REAL-cash-register.mp3.b64", "section": "\ud83d\udcef REAL HORNS / EXPLOSIONS / SIRENS / SCRATCHES", "key": ""}, {"label": "SKIT phone gas or trash", "file": "audio/80-SKIT-phone-gas-or-trash.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT caller blow it out", "file": "audio/81-SKIT-caller-blow-it-out.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT trash verdict call", "file": "audio/82-SKIT-trash-verdict-call.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT gas verdict call", "file": "audio/83-SKIT-gas-verdict-call.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT radio check", "file": "audio/84-SKIT-radio-check.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT neighbors mad", "file": "audio/85-SKIT-neighbors-mad.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT vote now", "file": "audio/86-SKIT-vote-now.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT submit free", "file": "audio/87-SKIT-submit-free.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT who is this", "file": "audio/88-SKIT-who-is-this.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT trash can", "file": "audio/89-SKIT-trash-can.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT gas can", "file": "audio/90-SKIT-gas-can.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "SKIT locked in", "file": "audio/91-SKIT-locked-in.mp3.b64", "section": "\ud83c\udfad SKITS \u2014 RADIO PHONE", "key": ""}, {"label": "01 SEXY LOW speakers shaking neighbors mad gas_6_f5u1", "file": "audio/300-his-drop-01-SEXY-LOW-speakers-shaking-neighbors-mad-gas_6_f5u1.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "02 SEXY LOW if it aint banging it aint playing_9_c053", "file": "audio/301-his-drop-02-SEXY-LOW-if-it-aint-banging-it-aint-playing_9_c053.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "03 CINEMATIC DEEP Trunk Bang make the whole block hear it_7_i25n", "file": "audio/302-his-drop-03-CINEMATIC-DEEP-Trunk-Bang-make-the-whole-block-hear-it_7_i25n.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "04 SEXY LOW fuck everybody elses DJ Gang and them_10_zq1w", "file": "audio/303-his-drop-04-SEXY-LOW-fuck-everybody-elses-DJ-Gang-and-them_10_zq1w.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "04 SEXY LOW gas can gas man light it up_15_1b9e", "file": "audio/304-his-drop-04-SEXY-LOW-gas-can-gas-man-light-it-up_15_1b9e.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "05 GANGSTER DEEP DJ Gang and them undisputed champions_12_osvw", "file": "audio/305-his-drop-05-GANGSTER-DEEP-DJ-Gang-and-them-undisputed-champions_12_osvw.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "05 GANGSTER DEEP FNS Gang stand up or sit down_11_2jf1", "file": "audio/306-his-drop-05-GANGSTER-DEEP-FNS-Gang-stand-up-or-sit-down_11_2jf1.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "06 DEMON DEEP DJ Gang and them no mercy_13_n1n0", "file": "audio/307-his-drop-06-DEMON-DEEP-DJ-Gang-and-them-no-mercy_13_n1n0.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "06 SEXY LOW you are now locked in Trunk Bang Sessions_8_vv33", "file": "audio/308-his-drop-06-SEXY-LOW-you-are-now-locked-in-Trunk-Bang-Sessions_8_vv33.mp3.b64", "section": "\ud83d\udc51 HIS REAL DROPS", "key": ""}, {"label": "\ud83c\udfa4 GMD Cash", "file": "audio/400-artist-GMD-Cash.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 Blu Sauc3", "file": "audio/401-artist-Blu-Sauc3.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 ELI5EVER", "file": "audio/402-artist-ELI5EVER.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 Lay Luscious", "file": "audio/403-artist-Lay-Luscious.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 J Nyce", "file": "audio/404-artist-J-Nyce.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 MKT", "file": "audio/405-artist-MKT.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 LordSoulja", "file": "audio/406-artist-LordSoulja.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 YRM Asavv", "file": "audio/407-artist-YRM-Asavv.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 Milleni", "file": "audio/408-artist-Milleni.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 SL Perion", "file": "audio/409-artist-SL-Perion.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 J Cutta", "file": "audio/410-artist-J-Cutta.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 Roc Star", "file": "audio/411-artist-Roc-Star.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 TrevoLand", "file": "audio/412-artist-TrevoLand.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 Steloh", "file": "audio/413-artist-Steloh.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}, {"label": "\ud83c\udfa4 J Nyce ACTUAL shoutout", "file": "audio/414-artist-J-Nyce-ACTUAL-shoutout.mp3.b64", "section": "\ud83c\udfa4 ARTIST SHOUT-OUTS", "key": ""}];let cache={},playing=[];
-async function blobUrl(u){if(cache[u])return cache[u];const t=await(await fetch(u)).text();const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return cache[u]=URL.createObjectURL(new Blob([bytes],{type:u.endsWith('.png.b64')?'image/png':'audio/mpeg'}));}
-blobUrl('logo.png.b64').then(u=>document.getElementById('logo').src=u);
-async function play(p,btn){const a=new Audio(await blobUrl(p.file));a.volume=document.getElementById('vol').value/100;playing.push(a);btn.classList.add('playing');a.onended=()=>btn.classList.remove('playing');a.play();}
-function stopAll(){playing.forEach(a=>{a.pause();a.currentTime=0});playing=[];document.querySelectorAll('.playing').forEach(b=>b.classList.remove('playing'));}
-let sec='',grid;
-PADS.forEach(p=>{if(p.section!==sec){sec=p.section;const h=document.createElement('h2');h.textContent=sec;app.appendChild(h);grid=document.createElement('div');grid.className='grid';app.appendChild(grid);}
-const b=document.createElement('button');b.className='pad';b.innerHTML=p.label+(p.key?'<span class="key">KEY: '+p.key.toUpperCase()+'</span>':'');b.onclick=()=>play(p,b);grid.appendChild(b);p.btn=b;});
-addEventListener('keydown',e=>{if(e.repeat)return;const p=PADS.find(x=>x.key===e.key.toLowerCase());if(p)play(p,p.btn);if(e.key===' ') {e.preventDefault();stopAll();}});
+let AC,master,comp,padGain,recDest,analyser;
+function ctx(){if(AC)return AC;AC=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+ comp=AC.createDynamicsCompressor();comp.threshold.value=-8;comp.knee.value=18;comp.ratio.value=12;comp.attack.value=.003;comp.release.value=.18;
+ master=AC.createGain();master.gain.value=$('masterVol').value/100*.9;
+ analyser=AC.createAnalyser();analyser.fftSize=512;
+ master.connect(comp);comp.connect(analyser);analyser.connect(AC.destination);
+ recDest=AC.createMediaStreamDestination();comp.connect(recDest);
+ padGain=AC.createGain();padGain.gain.value=.85;padGain.connect(master);return AC;}
+$('masterVol').oninput=e=>{if(master)master.gain.setTargetAtTime(e.target.value/100*.9,AC.currentTime,.02)};
+const cache={};
+async function blobUrl(u){if(cache[u])return cache[u];const t=await(await fetch(u)).text();const bin=atob(t.trim());
+ const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+ return cache[u]=URL.createObjectURL(new Blob([b],{type:u.endsWith('.png.b64')?'image/png':'audio/mpeg'}));}
+blobUrl('logo.png.b64').then(u=>$('logo').src=u).catch(()=>{});
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+function detectBPM(buf){const sr=buf.sampleRate,ch=buf.getChannelData(0),hop=Math.floor(sr*.01),fr=Math.min(Math.floor(ch.length/hop),6000);
+ const env=new Float32Array(fr);let prev=0;
+ for(let i=0;i<fr;i++){let s=0;const o=i*hop;for(let j=0;j<hop;j+=16){const v=ch[o+j]||0;s+=v*v}
+  const e=Math.sqrt(s/(hop/16));env[i]=Math.max(0,e-prev);prev=e}
+ let best=0,lag=50;for(let b=60;b<=180;b+=.5){const l=Math.round(6000/b);let sc=0;
+  for(let i=0;i+l<fr;i++)sc+=env[i]*env[i+l];if(b>=80&&b<=160)sc*=1.15;if(sc>best){best=sc;lag=l}}
+ let bpm=Math.round(6000/lag);if(bpm<70)bpm*=2;if(bpm>175)bpm=Math.round(bpm/2);return bpm;}
+function peaks(buf,n=700){const ch=buf.getChannelData(0),step=Math.floor(ch.length/n),out=[];
+ for(let i=0;i<n;i++){let m=0;for(let j=0;j<step;j+=64){const v=Math.abs(ch[i*step+j]||0);if(v>m)m=v}out.push(m)}return out;}
+const decks={};
+function makeDeck(id,color){
+ const el=document.createElement('div');el.className='deck '+id;
+ el.innerHTML=`<h2>DECK ${id}</h2><div class="song">Drop song here or LOAD</div>
+ <div class="bpmRow"><div class="bpmCircle"><small>BPM</small><b class="bpm">--</b><span class="t time">0:00 / 0:00</span></div>
+ <div class="jog" title="Drag to scratch"></div></div>
+ <div class="row"><button class="play">▶ PLAY</button><button class="cue">CUE</button><button class="sync">SYNC</button>
+ <button class="load">⬆ LOAD SONG</button><input type="file" accept="audio/*" hidden></div>
+ <div class="cues"><button data-c="0">START</button><button data-c=".25">INTRO</button><button data-c=".5">BUILD</button><button data-c=".75">DROP</button><button class="loop">LOOP</button></div>
+ <div class="sliders">
+ <div><label>TEMPO <span class="tv">100%</span></label><input class="tempo" type="range" min="50" max="150" value="100"></div>
+ <div><label>VOLUME</label><input class="vol" type="range" min="0" max="100" value="90"></div>
+ <div><label>BASS</label><input class="lo" type="range" min="-18" max="12" value="0"></div>
+ <div><label>MID</label><input class="mid" type="range" min="-18" max="12" value="0"></div>
+ <div><label>TREBLE</label><input class="hi" type="range" min="-18" max="12" value="0"></div>
+ <div><label>PITCH <span class="pv">0</span></label><input class="pitch" type="range" min="-6" max="6" step="1" value="0"></div></div>
+ <div class="row"><button class="keylock on">🔒 KEY LOCK</button><button class="tap">TAP BPM</button><button class="bpmM">BPM −</button><button class="bpmP">BPM +</button></div>`;
+ const audio=new Audio();audio.crossOrigin='anonymous';audio.preload='auto';
+ const d={id,el,audio,bpm:120,baseBpm:120,peaks:null,angle:0,nodes:null,taps:[]};
+ const q=s=>el.querySelector(s);
+ d.q=q;
+ function nodes(){ctx();if(d.nodes)return d.nodes;const src=AC.createMediaElementSource(audio);
+  const lo=AC.createBiquadFilter();lo.type='lowshelf';lo.frequency.value=180;
+  const mid=AC.createBiquadFilter();mid.type='peaking';mid.frequency.value=1000;mid.Q.value=.8;
+  const hi=AC.createBiquadFilter();hi.type='highshelf';hi.frequency.value=4500;
+  const g=AC.createGain();g.gain.value=.9;const xf=AC.createGain();xf.gain.value=.85;
+  src.connect(lo);lo.connect(mid);mid.connect(hi);hi.connect(g);g.connect(xf);xf.connect(master);
+  // clean FX sends (no saturation)
+  const echo=AC.createDelay(2);echo.delayTime.value=.375;const fb=AC.createGain();fb.gain.value=.32;
+  const echoWet=AC.createGain();echoWet.gain.value=0;g.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(echoWet);echoWet.connect(xf);
+  const verb=AC.createConvolver(),len=AC.sampleRate*2.2,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const ch=ir.getChannelData(c);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  verb.buffer=ir;const verbWet=AC.createGain();verbWet.gain.value=0;g.connect(verb);verb.connect(verbWet);verbWet.connect(xf);
+  d.nodes={src,lo,mid,hi,g,xf,echo,echoWet,verbWet};return d.nodes;}
+ d.nodesFn=nodes;
+ d.rate=()=>{let r=q('.tempo').value/100;if(!q('.keylock').classList.contains('on'))r*=Math.pow(2,q('.pitch').value/12);return r};
+ d.apply=()=>{audio.playbackRate=d.rate();audio.preservesPitch=q('.keylock').classList.contains('on');
+  q('.tv').textContent=q('.tempo').value+'%';q('.pv').textContent=q('.pitch').value;
+  d.bpm=Math.round(d.baseBpm*d.rate());q('.bpm').textContent=audio.src?d.bpm:'--';
+  if(d.nodes)d.nodes.echo.delayTime.value=60/Math.max(40,d.bpm)*.75;};
+ async function load(f){if(!f)return;ctx();await AC.resume();nodes();
+  audio.src=URL.createObjectURL(f);q('.song').textContent='🎵 '+f.name;
+  try{const buf=await AC.decodeAudioData(await f.arrayBuffer());d.baseBpm=detectBPM(buf);d.peaks=peaks(buf);}catch(e){}
+  d.apply();drawWave(d);audio.play();q('.play').textContent='⏸ PAUSE';}
+ d.load=load;
+ q('.load').onclick=()=>q('input[type=file]').click();
+ q('input[type=file]').onchange=e=>load(e.target.files[0]);
+ el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])};
+ q('.play').onclick=async()=>{ctx();await AC.resume();nodes();if(!audio.src){q('input[type=file]').click();return}
+  if(audio.paused){audio.play();q('.play').textContent='⏸ PAUSE'}else{audio.pause();q('.play').textContent='▶ PLAY'}};
+ q('.cue').onclick=()=>{audio.currentTime=0};
+ q('.sync').onclick=()=>{const o=decks[id==='A'?'B':'A'];if(!o||!o.audio.src)return;
+  q('.tempo').value=Math.max(50,Math.min(150,Math.round(o.bpm/d.baseBpm*100)));d.apply();};
+ el.querySelectorAll('.cues button[data-c]').forEach(b=>b.onclick=()=>{if(audio.duration)audio.currentTime=audio.duration*+b.dataset.c});
+ q('.loop').onclick=e=>{audio.loop=!audio.loop;e.target.classList.toggle('on',audio.loop)};
+ ['tempo','pitch'].forEach(c=>q('.'+c).oninput=d.apply);
+ q('.keylock').onclick=e=>{e.target.classList.toggle('on');d.apply()};
+ q('.vol').oninput=e=>{nodes();d.nodes.g.gain.setTargetAtTime(e.target.value/100*.95,AC.currentTime,.02)};
+ [['lo','lo'],['mid','mid'],['hi','hi']].forEach(([c,n])=>q('.'+c).oninput=e=>{nodes();d.nodes[n].gain.value=+e.target.value});
+ q('.bpmM').onclick=()=>{d.baseBpm--;d.apply()};q('.bpmP').onclick=()=>{d.baseBpm++;d.apply()};
+ q('.tap').onclick=()=>{const now=performance.now();d.taps=d.taps.filter(t=>now-t<2500);d.taps.push(now);
+  if(d.taps.length>2){d.baseBpm=Math.round(60000/((now-d.taps[0])/(d.taps.length-1)));d.apply()}};
+ const jog=q('.jog');let drag=null;
+ jog.onpointerdown=e=>{drag={x:e.clientX,t:audio.currentTime};jog.setPointerCapture(e.pointerId)};
+ jog.onpointermove=e=>{if(!drag||!audio.duration)return;audio.currentTime=Math.max(0,Math.min(audio.duration,drag.t+(e.clientX-drag.x)*.01))};
+ jog.onpointerup=()=>drag=null;
+ audio.onended=()=>q('.play').textContent='▶ PLAY';
+ decks[id]=d;return d;
+}
+const deckA=makeDeck('A'),deckB=makeDeck('B');
+const mixer=document.createElement('div');mixer.id='mixer';
+mixer.innerHTML=`<h2>MIXER</h2><div class="meter"><i id="meterFill"></i></div>
+<label>CROSSFADER<br>A ◀ ▶ B</label><input id="xfade" type="range" min="-100" max="100" value="0">
+<div class="fx" style="margin-top:12px">
+<button data-fx="echoA">ECHO A</button><button data-fx="echoB">ECHO B</button>
+<button data-fx="verbA">REVERB A</button><button data-fx="verbB">REVERB B</button>
+<button id="screwA">SCREW A</button><button id="screwB">SCREW B</button></div>
+<h2 style="margin-top:18px">REMIX BEAT</h2>
+<div class="row" style="justify-content:center"><button id="beatBtn">🥁 BEAT OFF</button></div>
+<label>BEAT VOL</label><input id="beatVol" type="range" min="0" max="100" value="45" style="width:100%">
+<h2 style="margin-top:18px">RECORD</h2><button id="recBtn">⏺ RECORD MIX</button>
+<p class="note">Clean chain: no saturation, limiter on master.</p>`;
+$('decks').append(deckA.el,mixer,deckB.el);
+function xfade(){const v=$('xfade').value/100;
+ const ga=Math.cos((v+1)*Math.PI/4),gb=Math.cos((1-v)*Math.PI/4);
+ [deckA,deckB].forEach((d,i)=>{if(d.nodes)d.nodes.xf.gain.setTargetAtTime((i?gb:ga)*.95,AC.currentTime,.02)});}
+$('xfade').oninput=()=>{ctx();deckA.nodesFn();deckB.nodesFn();xfade()};
+mixer.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{ctx();AC.resume();
+ const d=b.dataset.fx.endsWith('A')?deckA:deckB,n=d.nodesFn(),k=b.dataset.fx.startsWith('echo')?'echoWet':'verbWet';
+ const on=n[k].gain.value<.1;n[k].gain.linearRampToValueAtTime(on?.38:0,AC.currentTime+.08);b.classList.toggle('on',on);});
+[['screwA',deckA],['screwB',deckB]].forEach(([id,d])=>$(id).onclick=e=>{const on=!e.target.classList.contains('on');
+ e.target.classList.toggle('on',on);d.q('.tempo').value=on?72:100;d.apply();});
+// clean generated beat, low gain, follows Deck A BPM
+let beatOn=false,beatTimer=null,step=0,nextT=0,beatGain;
+function drum(t,type){const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(beatGain);
+ if(type==='kick'){o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
+  g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.17);}
+ else if(type==='snare'){o.type='triangle';o.frequency.value=190;g.gain.setValueAtTime(.35,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+.09);o.start(t);o.stop(t+.1);}
+ else{o.type='square';o.frequency.value=6500;g.gain.setValueAtTime(.06,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+.03);o.start(t);o.stop(t+.04);}}
+$('beatBtn').onclick=async()=>{ctx();await AC.resume();beatOn=!beatOn;
+ $('beatBtn').textContent=beatOn?'🥁 BEAT ON':'🥁 BEAT OFF';$('beatBtn').classList.toggle('on',beatOn);
+ if(!beatGain){beatGain=AC.createGain();beatGain.connect(master);}
+ beatGain.gain.value=$('beatVol').value/100*.55;
+ clearInterval(beatTimer);if(!beatOn)return;step=0;nextT=AC.currentTime+.06;
+ beatTimer=setInterval(()=>{const spb=60/Math.max(50,deckA.bpm||120)/4;
+  while(nextT<AC.currentTime+.14){const s=step%16;
+   if([0,7,10].includes(s))drum(nextT,'kick');if([4,12].includes(s))drum(nextT,'snare');
+   if(s%2===0)drum(nextT,'hat');step++;nextT+=spb;}},40);};
+$('beatVol').oninput=e=>{if(beatGain)beatGain.gain.value=e.target.value/100*.55};
+let recorder,chunks=[];
+$('recBtn').onclick=async()=>{ctx();await AC.resume();
+ if(recorder&&recorder.state==='recording'){recorder.stop();return}
+ chunks=[];recorder=new MediaRecorder(recDest.stream);
+ recorder.ondataavailable=e=>chunks.push(e.data);
+ recorder.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType}));
+  a.download='from-bump-to-bang-mix.webm';a.click();$('recBtn').textContent='⏺ RECORD MIX';$('recBtn').classList.remove('on')};
+ recorder.start();$('recBtn').textContent='⏹ STOP + SAVE';$('recBtn').classList.add('on');};
+function drawWave(d){const cv=$('wave'+d.id),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ if(!d.peaks){g.fillStyle='#333';g.font='28px Arial';g.fillText('DECK '+d.id+' — load a song',30,65);return}
+ g.fillStyle=d.id==='A'?'#2f9bff':'#ff8a1e';const w=cv.width/d.peaks.length;
+ d.peaks.forEach((p,i)=>{const h=Math.max(3,p*cv.height*.92);g.fillRect(i*w,(cv.height-h)/2,Math.max(1,w-1),h)});
+ if(d.audio.duration){g.fillStyle='#fff';g.fillRect(d.audio.currentTime/d.audio.duration*cv.width-2,0,4,cv.height);}}
+['A','B'].forEach(id=>{$('wave'+id).onclick=e=>{const d=decks[id];if(!d.audio.duration)return;
+ const r=e.target.getBoundingClientRect();d.audio.currentTime=(e.clientX-r.left)/r.width*d.audio.duration;};});
+setInterval(()=>{[deckA,deckB].forEach(d=>{d.q('.time').textContent=fmt(d.audio.currentTime)+' / '+fmt(d.audio.duration);
+ if(!d.audio.paused){d.angle=(d.angle+7)%360;d.q('.jog').style.transform='rotate('+d.angle+'deg)';drawWave(d);}});
+ if(analyser){const a=new Uint8Array(analyser.frequencyBinCount);analyser.getByteTimeDomainData(a);
+  let m=0;a.forEach(v=>m=Math.max(m,Math.abs(v-128)/128));$('meterFill').style.width=Math.min(100,m*115)+'%';}},120);
+drawWave(deckA);drawWave(deckB);
+// sampler
+$('padCount').textContent='('+PADS.length+' pads)';
+const sections=[...new Set(PADS.map(p=>p.section))];let activeSec='ALL';
+const tabs=$('tabs');
+['ALL',...sections].forEach(s=>{const b=document.createElement('button');b.textContent=s;
+ if(s==='ALL')b.classList.add('on');b.onclick=()=>{activeSec=s;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPads()};tabs.appendChild(b);});
+let playing=[];
+async function playPad(p,btn){ctx();await AC.resume();btn.textContent='⏳ '+p.label;
+ try{const a=new Audio(await blobUrl(p.file));const src=AC.createMediaElementSource(a);src.connect(padGain);
+  a.volume=1;playing.push(a);btn.classList.add('playing');
+  a.onended=()=>btn.classList.remove('playing');await a.play();}
+ catch(e){btn.classList.remove('playing');}
+ btn.innerHTML=p.label+(p.key?'<span class="key">KEY '+p.key.toUpperCase()+'</span>':'');}
+function stopPads(){playing.forEach(a=>{try{a.pause();a.currentTime=0}catch(e){}});playing=[];
+ document.querySelectorAll('.pad.playing').forEach(b=>b.classList.remove('playing'));}
+$('stopAll').onclick=stopPads;
+$('padVol').oninput=e=>{if(padGain)padGain.gain.setTargetAtTime(e.target.value/100*.9,AC.currentTime,.02)};
+function renderPads(){const q=$('search').value.toLowerCase(),grid=$('grid');grid.innerHTML='';
+ PADS.filter(p=>(activeSec==='ALL'||p.section===activeSec)&&p.label.toLowerCase().includes(q)).forEach(p=>{
+  const b=document.createElement('button');b.className='pad';
+  b.innerHTML=p.label+(p.key?'<span class="key">KEY '+p.key.toUpperCase()+'</span>':'');
+  b.onclick=()=>playPad(p,b);p.btn=b;grid.appendChild(b);});}
+$('search').oninput=renderPads;renderPads();
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)stopPads();return}
+ const p=PADS.find(x=>x.key===e.key.toLowerCase());if(p&&p.btn&&!e.repeat)playPad(p,p.btn);});
 </script></body></html>
