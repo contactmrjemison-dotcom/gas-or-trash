@@ -59,7 +59,7 @@ const PLACEHOLDER_CONFIG = {
   brand: {
     series: "TrunkBang Sessions",
     show: "Gas or Trash",
-    host: "Jovaun Jemison",
+    host: "Jovaun Rell Jemison",
     logo: "assets/brand/logo-diamond.webp",
     tapBanner: "assets/brand/banner-tap-fire-ice.jpg",
     iconGas: "assets/brand/icon-gas.webp",

@@ -1,6 +1,6 @@
 # Gas or Trash — J Cutta, “Baddie”
 
-A vertical, phone-first promo page for TrunkBang Sessions’ Gas or Trash, hosted by Jovaun Jemison. Visitors hear the song, then hit **GAS** or **TRASH**. Votes land on one shared tally for this song (`got-jcutta-baddie`), and every open page picks up the new numbers within a few seconds.
+A vertical, phone-first promo page for TrunkBang Sessions’ Gas or Trash, hosted by Jovaun Rell Jemison. Visitors hear the song, then hit **GAS** or **TRASH**. Votes land on one shared tally for this song (`got-jcutta-baddie`), and every open page picks up the new numbers within a few seconds.
 
 The page is static: `index.html`, one folder per short path, `assets/`, and this README. Origin stores a copy of the git repo. GitHub Pages serves the public site.
 
