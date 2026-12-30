@@ -27,7 +27,7 @@
   ways.className = "road";
   ways.innerHTML = "<h2>WAYS TO VOTE</h2>";
   const rules = [
-    ["Like + comment GAS or TRASH + share on Facebook = 100 votes and a spot on the show. Free. Not added to the live tally automatically.", SITE.facebook || "https://www.facebook.com/Trunkbangsessions/", "Open Facebook"],
+    ["Like + comment GAS or TRASH + share on Facebook = 100 votes and a spot on the show. Free. Not added to the live tally automatically.", SITE.facebook || "https://facebook.com/Trunkbangsessions", "Open Facebook"],
     ["15-second shout-out = 10 votes. Email the clip.", "mailto:" + (SITE.email || "trunkbangsessions@gmail.com") + "?subject=" + encodeURIComponent("15 SEC SHOUT-OUT"), "Email shout-out"],
     ["Free call-in (440) 253-9534. Chime $Trunkbang440.", "tel:" + (SITE.PHONE || "+14402539534"), "Call"],
     ["Free video call-in.", SITE.VIDEO_CALL_URL || "https://meet.jit.si/GasOrTrashLive", "VIDEO CALL IN"]
@@ -68,7 +68,7 @@
   function paintClaim() {
     line.textContent = claimed()
       ? "This page is claimed on this phone. Share it until the road hits 100."
-      : "Send 99¢ on Cash App $Trunkbang with this artist’s name in the note to claim the page.";
+      : "Artist tools: send $0.99 on Cash App $Trunkbang with this artist’s name in the note to claim the page. Live Gas or Trash submission is $10.";
     actions.innerHTML = "";
     if (claimed()) {
       const badge = document.createElement("span");
@@ -79,14 +79,14 @@
     }
     const pay = document.createElement("a");
     const link = SITE.PAYMENT_LINK_99 || SITE.PAYMENT_LINK || "https://cash.app/$Trunkbang";
-    const note = "99 cents CLAIM " + (artist.name || "");
+    const note = "$0.99 CLAIM " + (artist.name || "");
     pay.href = link + (link.indexOf("?") === -1 ? "?" : "&") + "note=" + encodeURIComponent(note);
     pay.target = "_blank";
     pay.rel = "noopener";
-    pay.textContent = "CLAIM THIS PAGE · 99¢";
+    pay.textContent = "CLAIM THIS PAGE · $0.99";
     const done = document.createElement("button");
     done.type = "button";
-    done.textContent = "I sent 99¢";
+    done.textContent = "I sent $0.99";
     done.addEventListener("click", () => {
       try { localStorage.setItem(keyName, "1"); } catch (err) { /* ignore */ }
       paintClaim();

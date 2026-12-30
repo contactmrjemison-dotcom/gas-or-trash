@@ -1,4 +1,4 @@
-const CACHE = "got-pwa-v7";
+const CACHE = "got-pwa-v8";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -6,11 +6,20 @@ const PRECACHE = [
   "./site-config.js",
   "./manifest.json",
   "./assets/show.css",
+  "./assets/broadcast.css",
+  "./assets/rate-card.js",
   "./assets/artist-brand.css",
   "./assets/artist-road.js",
   "./assets/brand/favicon.png",
   "./assets/brand/apple-touch-icon.png",
   "./assets/brand/hero-host-pointing.jpg",
+  "./assets/site-v2/gas_or_trash_hero_banner_1920x720.jpg",
+  "./assets/site-v2/jovaun_eos_hero_cutout.png",
+  "./assets/site-v2/rbLwV2PDV24_Primo_Dollaz_Candy_Rain_v2_1280x720.jpg",
+  "./assets/site-v2/yl6yhHLNgzA_Lay_Luscious_THROW_v2_1280x720.jpg",
+  "./assets/site-v2/7EqSYEA7oR4_J_Cutta_Baddie_v2_1280x720.jpg",
+  "./assets/site-v2/d_r9FKDNMq0_MKT_HYWI_v2_1280x720.jpg",
+  "./assets/site-v2/fdqj12VwLvM_Blu_Sauc3_Money_In_The_Way_v2_1280x720.jpg",
   "./assets/brand/promo-studio-flyer.webp",
   "./assets/brand/gas-trash-cans-fire.webp",
   "./assets/audio/welcome.mp3",

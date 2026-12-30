@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap");
 html[data-v="5"] .vote,
 .vote {
   border: 0 !important;
@@ -21,20 +21,20 @@ html[data-v="5"] .vote.trash, .vote.trash {
 .road {
   margin: 12px;
   padding: 12px;
-  border-radius: 16px;
-  background: #120806;
-  border: 1px solid rgba(255, 90, 0, .45);
-  color: #f6e8c3;
+  border-radius: 4px;
+  background: #131722;
+  border: 1px solid rgba(247, 247, 245, 0.12);
+  color: #F7F7F5;
 }
-.road h2 { font-family: "Anton", Impact, sans-serif; margin: 0 0 6px; font-size: 28px; }
+.road h2 { font-family: "Barlow Condensed", Impact, sans-serif; margin: 0 0 6px; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; }
 .road-bar { height: 18px; background: #2a2a2a; border-radius: 999px; overflow: hidden; }
-.road-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffb000, #ff2a00); }
-.claim-badge { display: inline-block; background: #f5c525; color: #1a0a08; font-weight: 900; border-radius: 999px; padding: 4px 8px; }
+.road-bar span { display: block; height: 100%; width: 0; background: #C8102E; }
+.claim-badge { display: inline-block; background: #38D9FF; color: #0B0D12; font-weight: 900; border-radius: 2px; padding: 4px 8px; }
 .road a, .road button, .share-btn {
-  display: inline-block; margin: 6px 6px 0 0; background: linear-gradient(180deg, #ffb000, #ff3b00);
-  color: #1a0604; border: 0; border-radius: 999px; padding: 12px 14px; font-weight: 900; text-decoration: none;
+  display: inline-block; margin: 6px 6px 0 0; background: #C8102E;
+  color: #fff; border: 0; border-radius: 2px; padding: 12px 14px; font-weight: 900; text-decoration: none;
 }
-.share-btn { width: calc(100% - 24px); margin: 10px 12px 0; min-height: 52px; font-family: "Anton", Impact, sans-serif; font-size: 22px; }
+.share-btn { width: calc(100% - 24px); margin: 10px 12px 0; min-height: 52px; font-family: "Barlow Condensed", Impact, sans-serif; font-size: 22px; letter-spacing: .08em; }
 .cert-shot { margin: 12px; }
-.cert-shot img { width: 100%; border-radius: 12px; border: 2px solid #f5c525; }
+.cert-shot img { width: 100%; border-radius: 4px; border: 1px solid rgba(247, 247, 245, 0.12); }
 .top .logo { width: 72px !important; height: auto !important; background: #000; border-radius: 8px; }

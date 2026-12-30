@@ -64,8 +64,10 @@
         node.classList.contains("sheet") ||
         node.classList.contains("count-pop") ||
         node.classList.contains("lightbox") ||
-        node.classList.contains("toast"));
-      if (tag !== "SCRIPT" && tag !== "AUDIO" && !isOverlay) els.push(node);
+        node.classList.contains("toast") ||
+        node.classList.contains("broadcast-open"));
+      var gated = node.id === "tape-deck" || node.id === "show" || (node.classList && node.classList.contains("layout"));
+      if (tag !== "SCRIPT" && tag !== "AUDIO" && !isOverlay && gated) els.push(node);
       node = node.nextElementSibling;
     }
     return els;
