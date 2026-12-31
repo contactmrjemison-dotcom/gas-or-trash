@@ -3,8 +3,8 @@
 .submit-music {
   position: relative;
   z-index: 1;
-  max-width: 1120px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 18px 16px 8px;
 }
 
