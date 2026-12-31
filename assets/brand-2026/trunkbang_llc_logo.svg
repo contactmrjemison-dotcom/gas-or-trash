@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600">
+  <defs>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF1E2D"/>
+      <stop offset="48%" stop-color="#DC0718"/>
+      <stop offset="100%" stop-color="#96000D"/>
+    </linearGradient>
+    <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#E5E7EB"/>
+      <stop offset="100%" stop-color="#A1A8B3"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Outer Heavy Red Shield / Seal Frame -->
+    <rect x="150" y="130" width="1300" height="1340" rx="56" fill="#0A0A0C" stroke="url(#redGrad)" stroke-width="34"/>
+    <rect x="200" y="180" width="1200" height="1240" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="5"/>
+
+    <!-- Top Label Crown Bar -->
+    <rect x="250" y="232" width="1100" height="18" rx="4" fill="url(#redGrad)"/>
+
+    <!-- Iconic Central Mark: Minimalist Heavy-Weight Open Trunk + Twin Subwoofers + Bass Shockwaves -->
+    <g transform="translate(800, 610)">
+      <!-- Bass Shockwave Arcs Left & Right -->
+      <path d="M -395 -95 A 195 195 0 0 0 -395 115" fill="none" stroke="url(#redGrad)" stroke-width="26" stroke-linecap="round"/>
+      <path d="M -465 -140 A 265 265 0 0 0 -465 160" fill="none" stroke="url(#redGrad)" stroke-width="20" stroke-linecap="round" opacity="0.72"/>
+      <path d="M 395 -95 A 195 195 0 0 1 395 115" fill="none" stroke="url(#redGrad)" stroke-width="26" stroke-linecap="round"/>
+      <path d="M 465 -140 A 265 265 0 0 1 465 160" fill="none" stroke="url(#redGrad)" stroke-width="20" stroke-linecap="round" opacity="0.72"/>
+
+      <!-- Raised Open Trunk Lid (bold silhouette) -->
+      <path d="M -255 -105 L -210 -255 C -198 -285 -172 -300 -138 -300 L 138 -300 C 172 -300 198 -285 210 -255 L 255 -105 Z"
+            fill="url(#redGrad)"/>
+      <!-- Inner Lid Cutout -->
+      <path d="M -185 -125 L -158 -228 C -152 -244 -140 -252 -120 -252 L 120 -252 C 140 -252 152 -244 158 -228 L 185 -125 Z"
+            fill="#0A0A0C"/>
+      <!-- Bold Monogram TB inside trunk lid -->
+      <text x="0" y="-154" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="96" font-weight="900" letter-spacing="10" fill="url(#chromeGrad)">TB</text>
+
+      <!-- Main Rear Trunk Chassis -->
+      <path d="M -335 -95 L 335 -95 C 355 -95 365 -80 365 -58 L 365 135 C 365 162 345 182 318 182 L -318 182 C -345 182 -365 162 -365 135 L -365 -58 C -365 -80 -355 -95 -335 -95 Z"
+            fill="url(#redGrad)"/>
+      <!-- Dark Speaker Cavity -->
+      <rect x="-305" y="-55" width="610" height="196" rx="26" fill="#0A0A0C"/>
+
+      <!-- Left Subwoofer -->
+      <circle cx="-150" cy="43" r="88" fill="#18181C" stroke="url(#chromeGrad)" stroke-width="14"/>
+      <circle cx="-150" cy="43" r="56" fill="none" stroke="url(#redGrad)" stroke-width="12"/>
+      <circle cx="-150" cy="43" r="24" fill="url(#chromeGrad)"/>
+
+      <!-- Right Subwoofer -->
+      <circle cx="150" cy="43" r="88" fill="#18181C" stroke="url(#chromeGrad)" stroke-width="14"/>
+      <circle cx="150" cy="43" r="56" fill="none" stroke="url(#redGrad)" stroke-width="12"/>
+      <circle cx="150" cy="43" r="24" fill="url(#chromeGrad)"/>
+
+      <!-- Rear Bumper Accent & Twin Exhaust / Wheels -->
+      <rect x="-330" y="196" width="128" height="46" rx="14" fill="url(#redGrad)"/>
+      <rect x="202" y="196" width="128" height="46" rx="14" fill="url(#redGrad)"/>
+      <rect x="-150" y="200" width="300" height="24" rx="8" fill="#FFFFFF" opacity="0.9"/>
+    </g>
+
+    <!-- Heavy Iconic Wordmark: TRUNKBANG -->
+    <text x="800" y="1100" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="224" font-weight="900" letter-spacing="8" fill="url(#redGrad)" stroke="#000000" stroke-width="10" paint-order="stroke">TRUNKBANG</text>
+
+    <!-- Sub-bar: LLC with Flanking Rules -->
+    <rect x="255" y="1212" width="320" height="14" rx="4" fill="#FFFFFF" opacity="0.85"/>
+    <text x="800" y="1256" text-anchor="middle" font-family="Archivo Black, Barlow Black, sans-serif" font-size="112" font-weight="900" letter-spacing="26" fill="url(#chromeGrad)">LLC</text>
+    <rect x="1025" y="1212" width="320" height="14" rx="4" fill="#FFFFFF" opacity="0.85"/>
+
+    <!-- Bottom Signature Accent -->
+    <rect x="250" y="1330" width="1100" height="14" rx="4" fill="url(#redGrad)"/>
+  </g>
+</svg>
