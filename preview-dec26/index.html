@@ -96,7 +96,7 @@ section{perspective:1100px}
 <div id="boom"><div><img data-media="assets/logo-varsity.png" alt="GAS OR TRASH" style="width:min(92vw,760px);filter:drop-shadow(0 10px 24px #000)"><h1 style="font-size:clamp(26px,7vw,54px)">IS IT GAS OR TRASH? 🔥</h1></div></div>
 
 <header class="hero" id="hero">
-<video class="base" data-media="assets/hero-loop.mp4" data-poster="assets/hero-exact.jpg" autoplay muted loop playsinline style="width:100%;display:block" aria-label="Jovaun giant above Gas or Trash, hands slamming GAS and TRASH buttons"></video>
+<video class="base" data-media="assets/hero-loop.mp4" data-poster="assets/hero-exact.jpg" muted loop playsinline controls style="width:100%;display:block" aria-label="Jovaun giant above Gas or Trash, hands slamming GAS and TRASH buttons"></video>
 <canvas id="smoke"></canvas><canvas id="gl3d"></canvas><div class="glow" id="glowG"></div><div class="glow" id="glowT"></div>
 <button class="votezone" id="vzGas" aria-label="Vote GAS"></button>
 <button class="votezone" id="vzTrash" aria-label="Vote TRASH"></button>
@@ -124,9 +124,9 @@ section{perspective:1100px}
 <button id="recBtn">● RECORD MY MIX — $1.99 TO SAVE</button>
 <button id="masterBtn">👑 MASTER / PAID UNLOCK</button>
 </div>
-<p id="recStatus" class="small">Free to mix. Recording works here; download unlocks with $1.99 Cash App claim or Jovaun master PIN.</p>
+<p id="recStatus" class="small">Free to mix. Recording works here; download unlocks with $1.99 fan support or Jovaun master PIN.</p>
 <a id="dlMix" style="display:none" download="gas-or-trash-mix.webm"><button class="big">⬇ DOWNLOAD MY MIX</button></a>
-<iframe id="yt" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+<iframe id="yt" allowfullscreen allow="encrypted-media"></iframe>
 
 <div class="vote"><button id="btnGas">⛽ GAS</button><button id="btnTrash">🗑 TRASH</button></div>
 <div id="counts" style="font-size:22px"></div><div id="stamp"></div>
@@ -192,7 +192,7 @@ section{perspective:1100px}
 <div class="adSlot"><h3>⭐ SPONSOR SLOT — YOUR BRAND HERE</h3><p class="small">Second sellable slot mid-page + sponsor intro option: “Presented by YOUR BRAND” opening. Book $75/mo sponsor bar: trunkbangsessions@gmail.com</p><button onclick="location.href='mailto:trunkbangsessions@gmail.com?subject=Sponsor%20Slot%20Gas%20or%20Trash'">⭐ BOOK SPONSOR SLOT</button></div>
 <section><h2>💰 Artist Packages &amp; Show Upgrades</h2>
 <div class="pack">
-<div>LIVE GAS OR TRASH SUBMISSION / SKIP THE LINE<div class="price">$10</div><p class="small">Guaranteed live play + Gas or Trash verdict. Email MP3 to trunkbangsessions@gmail.com</p></div>
+<div>LIVE GAS OR TRASH SUBMISSION / SKIP THE LINE<div class="price">$10</div><p class="small">Front of the review line + DJ Gang An Nem's verdict. Submit on the Gas or Trash form.</p></div>
 <div>CUSTOM ARTIST FLYER OR DIGI MAG COVER<div class="price">$25</div><p class="small">Bespoke promo artwork tailored to the artist's release</p></div>
 <div>CUSTOM HIGHLIGHT VIDEO CLIP / REEL<div class="price">$50</div><p class="small">Edited vertical highlight Reel from the live review</p></div>
 <div>FULL DJ GANG AN NEM CHOPPED &amp; SCREWED REMIX / MIXTAPE PLACEMENT<div class="price">$75</div><p class="small">Full DJ Gang An Nem chopped &amp; screwed remix or mixtape placement</p></div>
@@ -200,7 +200,7 @@ section{perspective:1100px}
 <div>MEGA VOTE<div class="price">$1.99</div><p class="small">50 votes, stackable. Manual verification — never auto-credited.</p></div>
 <div>RECORD YOUR MIX<div class="price">$1.99</div><p class="small">Save/download your deck mix.</p></div>
 </div>
-<p class="small">Pay Cash App <a href="https://cash.app/$Trunkbang">$Trunkbang</a>, then claim: <a href="mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20payment%20claim">trunkbangsessions@gmail.com</a> with screenshot + song/package. Buying judgment buys the camera, not the verdict. Only Jovaun resets counts.</p>
+<p class="small">Pay with the Stripe links on the Gas or Trash site, then claim: <a href="mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20payment%20claim">trunkbangsessions@gmail.com</a> with screenshot + song/package. Buying judgment buys the camera, not the verdict. Only Jovaun resets counts.</p>
 <img class="full" data-media="assets/packages-v2.jpg" alt="Artist packages flyer">
 <img class="full" data-media="assets/banner-v2.jpg" alt="Gas or Trash banner" style="margin-top:14px">
 <img data-media="assets/dj-gang-an-nem.png" alt="DJ Gang An Nem" style="width:min(80vw,460px);display:block;margin:18px auto 4px"><p class="small">Hosted by Jovaun Rell Jemison · DJ Gang An Nem · Sponsors: DistroKid · All Star Appliance LLC · J-Fadez · TrunkBang</p>
@@ -313,7 +313,7 @@ $('#recBtn').onclick=()=>{initAudio();AC.resume();
  chunks=[];recorder=new MediaRecorder(recDest.stream);recorder.ondataavailable=e=>chunks.push(e.data);
  recorder.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));const dl=$('#dlMix');dl.href=url;
   if(unlocked){dl.style.display='inline-block';$('#recStatus').textContent='Mix saved — download ready ⬇'}
-  else{dl.style.display='none';$('#recStatus').textContent='Mix recorded 🔒 Pay $1.99 Cash App $Trunkbang + email claim, then MASTER/PAID UNLOCK to download. (Client-side lock — honest limit.)'}};
+  else{dl.style.display='none';$('#recStatus').textContent='Mix recorded. Pay $1.99 fan support + email claim, then MASTER/PAID UNLOCK to download. (Client-side lock — honest limit.)'}};
  recorder.start();$('#recBtn').textContent='■ STOP RECORDING';$('#recStatus').textContent='Recording your mix… chop it up! 🔴'};
 $('#rail11').innerHTML=ELEVEN.map((a,i)=>`<div class="card">${a[2]?`<img data-media="${a[2]}" alt="${a[0]} digi mag cover">`:`<div style="aspect-ratio:.78;display:grid;place-items:center;background:#300;border-radius:9px">GAS OR TRASH<br>verified cover<br>coming</div>`}
 <h3>#${i+1} ${a[0]}</h3><p class="small">${a[1]}</p><button data-load11="${a[0]}">▶ LOAD / VOTE</button></div>`).join('');
@@ -328,7 +328,7 @@ $('#inventory').addEventListener('scroll',()=>requestAnimationFrame(carCount),{p
 $$('[data-inv]').forEach(b=>b.onclick=()=>{const a=INV[+b.dataset.inv];currentKey=a.artist+'|'+a.song;
  setNow(a.artist,a.song);showCounts();
  const si=SONGS.findIndex(s=>s.artist.toLowerCase()===a.artist.toLowerCase());
- if(si>=0)loadSong(si);else if(a.yt){const yt=$('#yt');yt.src='https://www.youtube.com/embed/'+a.yt+'?autoplay=1';yt.style.display='block'}
+ if(si>=0)loadSong(si);else if(a.yt){const yt=$('#yt');yt.src='https://www.youtube.com/embed/'+a.yt;yt.style.display='block'}
  else alert('Audio link pending for '+a.artist+' — vote still counts here.');
  document.querySelector('.now').scrollIntoView({behavior:'smooth'})});
 const PADS=[["LOCKED IN","pad01"],["GAS MAN 🔥","pad02"],["SPEAKERS SHAKING","pad03"],["DEMON NO MERCY","pad04"],["UNDISPUTED CHAMPS","pad05"],["AIN'T BANGING","pad06"],["AIR HORN 📣","pad07"],["SIREN 🚨","pad08"],["EXPLOSION 💥","pad09"],["SUB DROP","pad10"],["TRASH CLANG 🗑","pad11"],["CASH 💰","pad12"],["LASER ⚡","pad13"],["VINYL BRAKE","pad14"],["RISER","pad15"],["GAS SHAKE ⛽","pad16"]];

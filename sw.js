@@ -1,9 +1,16 @@
-const CACHE = "got-pwa-v8";
+const CACHE = "got-pwa-v10";
 const PRECACHE = [
   "./",
   "./index.html",
   "./song.html",
   "./site-config.js",
+  "./submissions.js",
+  "./now-voting.js",
+  "./submit.js",
+  "./assets/now-voting.css",
+  "./assets/comic.css",
+  "./submit/",
+  "./submit/index.html",
   "./manifest.json",
   "./assets/show.css",
   "./assets/broadcast.css",

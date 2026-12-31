@@ -1,0 +1,282 @@
+/* Gas or Trash comic broadcast: panels, halftone, neon votes, upright type only. */
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;700;800&display=swap");
+
+:root {
+  --comic-ink: #120814;
+  --comic-paper: #fff4c8;
+  --comic-yellow: #ffe14a;
+  --comic-pink: #ff3d8a;
+  --comic-cyan: #3df0ff;
+  --comic-gas: #39ff14;
+  --comic-trash: #ff1f3d;
+  --comic-purple: #7a3cff;
+}
+
+body.comic-page {
+  font-family: "Nunito", sans-serif !important;
+  color: #fff8e8 !important;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 61, 138, 0.35), transparent 28%),
+    radial-gradient(circle at 88% 0%, rgba(61, 240, 255, 0.28), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(57, 255, 20, 0.16), transparent 32%),
+    #14081c !important;
+}
+
+body.comic-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 244, 200, 0.16) 1.1px, transparent 1.4px),
+    radial-gradient(circle, rgba(255, 61, 138, 0.12) 1px, transparent 1.3px);
+  background-size: 10px 10px, 16px 16px;
+  background-position: 0 0, 6px 8px;
+  opacity: 0.55;
+}
+
+body.comic-page .top,
+body.comic-page .now-voting,
+body.comic-page .submit-music,
+body.comic-page .hero-main,
+body.comic-page .hero-copy-block,
+body.comic-page .section,
+body.comic-page .radio,
+body.comic-page .deck,
+body.comic-page .layout,
+body.comic-page .hero-billboard,
+body.comic-page .show-band,
+body.comic-page .reel-show,
+body.comic-page .ticker,
+body.comic-page .foot,
+body.comic-page .comic-socials {
+  position: relative;
+  z-index: 1;
+}
+
+body.comic-page h1,
+body.comic-page h2,
+body.comic-page h3,
+body.comic-page .nv-artist,
+body.comic-page .nv-word,
+body.comic-page .now-voting h2,
+body.comic-page .submit-music h2,
+body.comic-page .section h2,
+body.comic-page .radio-title,
+body.comic-page .deck h2 {
+  font-family: "Bangers", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  transform: none !important;
+  font-style: normal !important;
+}
+
+body.comic-page .show-kicker,
+body.comic-page .rate-kicker,
+body.comic-page .nv-kicker,
+body.comic-page .nav a,
+body.comic-page .radio-kicker {
+  font-family: "Bangers", sans-serif !important;
+  letter-spacing: 0.12em !important;
+}
+
+body.comic-page .top {
+  background: #1a0a24 !important;
+  border-bottom: 4px solid #ffe14a !important;
+}
+
+body.comic-page .nav a {
+  border: 2px solid #3df0ff !important;
+  background: #2a1040 !important;
+  color: #fff4c8 !important;
+  border-radius: 0 !important;
+}
+
+body.comic-page .nav a:hover,
+body.comic-page .nav a:focus-visible {
+  background: #ff3d8a !important;
+  color: #fff !important;
+  border-color: #ffe14a !important;
+}
+
+body.comic-page .now-voting,
+body.comic-page .submit-music,
+body.comic-page .section,
+body.comic-page .radio,
+body.comic-page .deck,
+body.comic-page .hero-copy-block {
+  background:
+    linear-gradient(#1c0d2c, #1c0d2c) padding-box,
+    repeating-linear-gradient(0deg, #ffe14a 0 8px, #ff3d8a 8px 16px, #3df0ff 16px 24px) border-box;
+  border: 4px solid transparent !important;
+  box-shadow: 8px 8px 0 #000 !important;
+  margin: 14px 12px !important;
+  padding: 16px !important;
+  max-width: 1120px;
+}
+
+body.comic-page .nv-card,
+body.comic-page .rate-card,
+body.comic-page .fan-card,
+body.comic-page .step-card,
+body.comic-page .merch-card,
+body.comic-page .submit-rules li,
+body.comic-page .way {
+  background: #241038 !important;
+  border: 3px solid #ffe14a !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 #000 !important;
+}
+
+body.comic-page .nv-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.comic-page .nv-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #ff3d8a !important;
+}
+
+body.comic-page .nv-gas {
+  background: #39ff14 !important;
+  color: #06210a !important;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.85), 4px 4px 0 #000 !important;
+}
+
+body.comic-page .nv-trash {
+  background: #ff1f3d !important;
+  color: #fff !important;
+  box-shadow: 0 0 18px rgba(255, 31, 61, 0.85), 4px 4px 0 #000 !important;
+}
+
+body.comic-page .nv-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+body.comic-page .submit-form {
+  display: grid;
+  gap: 10px;
+}
+
+body.comic-page .submit-form label {
+  display: grid;
+  gap: 4px;
+  font-weight: 800;
+  color: #ffe14a;
+}
+
+body.comic-page .submit-form input,
+body.comic-page .submit-form textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 3px solid #3df0ff;
+  background: #120814;
+  color: #fff8e8;
+  padding: 10px 12px;
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+}
+
+body.comic-page .submit-form textarea { min-height: 96px; }
+
+body.comic-page .agree {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  color: #fff8e8 !important;
+}
+
+body.comic-page .agree input { width: 22px; min-height: 22px; margin-top: 3px; }
+
+body.comic-page .submit-go,
+body.comic-page .submit-mail,
+body.comic-page .btn-crimson,
+body.comic-page .pay-cash,
+body.comic-page .merch-card a,
+body.comic-page #merch-shop {
+  background: #ff3d8a !important;
+  color: #fff !important;
+  border: 3px solid #ffe14a !important;
+  border-radius: 0 !important;
+  font-family: "Bangers", sans-serif !important;
+  letter-spacing: 0.08em;
+  box-shadow: 4px 4px 0 #000;
+}
+
+body.comic-page .submit-fallback {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #d7c7ff;
+}
+
+body.comic-page .submit-thanks {
+  background: #102818;
+  border: 3px solid #39ff14;
+  padding: 16px;
+  box-shadow: 5px 5px 0 #000;
+}
+
+body.comic-page .comic-burst {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  z-index: 80;
+  transform: translate(-50%, -50%) scale(0.4);
+  font-family: "Bangers", sans-serif;
+  font-size: clamp(64px, 18vw, 140px);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  text-shadow: 4px 4px 0 #000, 0 0 18px currentColor;
+}
+
+body.comic-page .comic-burst.show {
+  animation: comic-pop 0.7s ease forwards;
+}
+
+body.comic-page .comic-burst.gas { color: #39ff14; }
+body.comic-page .comic-burst.trash { color: #ff1f3d; }
+
+@keyframes comic-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+body.comic-page .comic-socials {
+  max-width: 1120px;
+  margin: 14px 12px 28px;
+  padding: 16px;
+  background: #1c0d2c;
+  border: 4px solid #3df0ff;
+  box-shadow: 8px 8px 0 #000;
+}
+
+body.comic-page .comic-socials .social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.comic-page .comic-socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 14px;
+  background: #ffe14a;
+  color: #14081c;
+  text-decoration: none;
+  font-family: "Bangers", sans-serif;
+  letter-spacing: 0.08em;
+  border: 3px solid #000;
+}
+
+body.comic-page .hero-stage::after { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.comic-page .nv-card,
+  body.comic-page .nv-btn,
+  body.comic-page .comic-burst.show { animation: none; transition: none; transform: none; }
+}

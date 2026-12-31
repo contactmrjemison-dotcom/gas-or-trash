@@ -192,16 +192,16 @@
       videoEl.src = track.src;
       videoEl.poster = track.cover || "";
       videoEl.playsInline = true;
-      videoEl.muted = !started; // muted autoplay until first tap
+      videoEl.muted = false;
       videoEl.addEventListener("ended", function () { go(pickNext(), true); });
       videoEl.addEventListener("error", onMediaError);
       screen.appendChild(videoEl);
     } else if (isEmbed(track)) {
       var frame = document.createElement("iframe");
       frame.className = "radio-media";
-      frame.src = track.src + (track.type === "youtube" && started ? "?autoplay=1" : "");
+      frame.src = track.src;
       frame.title = track.artist + " — " + track.title;
-      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      frame.allow = "encrypted-media; picture-in-picture";
       frame.allowFullscreen = true;
       frame.loading = "lazy";
       screen.appendChild(frame);
@@ -223,7 +223,7 @@
     if (cardAudio && !cardAudio.paused) cardAudio.pause(); // one song at a time
     var el = track.type === "video" ? videoEl : audio;
     if (!el) return;
-    if (track.type === "video") el.muted = !started;
+    if (track.type === "video") el.muted = false;
     var attempt = el.play();
     if (attempt && attempt.then) {
       attempt.then(function () {
@@ -279,23 +279,8 @@
     play();
   });
 
-  // Browsers block sound before interaction: start on the first
-  // tap/click/keypress anywhere. Taps on the radio's own controls
-  // are handled by those controls, so don't double-fire here.
-  function firstGesture(event) {
-    document.removeEventListener("pointerdown", firstGesture, true);
-    document.removeEventListener("keydown", firstGesture, true);
-    started = true;
-    tapBtn.hidden = true;
-    var t = event.target;
-    if (t && t.closest && t.closest("#radio-play, #radio-next, #radio-like, #radio-comment-form")) return;
-    if (!playing) play();
-  }
-  document.addEventListener("pointerdown", firstGesture, true);
-  document.addEventListener("keydown", firstGesture, true);
-
   applyGate();
   current = pickFirst();
   render(playlist[current]);
-  play(); // muted video autoplay if possible; audio waits for first tap
+  tapBtn.hidden = false;
 })();

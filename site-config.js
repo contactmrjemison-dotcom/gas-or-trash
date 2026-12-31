@@ -1,9 +1,11 @@
-/* TrunkBang Sessions / Gas or Trash — official locked-in rates and verified links. */
+/* TrunkBang Sessions / Gas or Trash — official locked-in rates and verified links.
+   Stripe Payment Link URLs. Empty strings hide that pay button. */
 window.GOT_SITE = {
-  PAYMENT_LINK: "https://cash.app/$Trunkbang",
-  PAYMENT_LINK_99: "https://cash.app/$Trunkbang",
-  cashApp: "$Trunkbang",
-  chime: "$Trunkbang440",
+  stripeSubmit10: "https://buy.stripe.com/cNifZhdozaUWeFS5mb4ow09",
+  stripeFlyer25: "https://buy.stripe.com/5kQ9ATacnfbcbtG5mb4ow0a",
+  stripeClip50: "https://buy.stripe.com/bJe9AT5W77IK2Xa6qf4ow0b",
+  stripeRemix75: "https://buy.stripe.com/aFa00jdozaUW8hu3e34ow0c",
+  stripeFan199: "https://buy.stripe.com/4gM14nacn7IKfJWdSH4ow0d",
   MERCH_URL: "https://trunkbang-sessions-shop.fourthwall.com",
   PHONE: "+14402539534",
   phoneDisplay: "(440) 253-9534",
@@ -37,4 +39,23 @@ window.GOT_SITE = {
     tip: "1.99",
     claimPage: "0.99"
   }
+};
+
+window.GOT_SITE.stripeFor = function (key) {
+  var map = {
+    skipTheLine: "stripeSubmit10",
+    promoPictures: "stripeFlyer25",
+    videoSnippets: "stripeClip50",
+    remixes: "stripeRemix75",
+    unlimitedPass: "stripeFan199",
+    megaVote: "stripeFan199",
+    tip: "stripeFan199",
+    stripeSubmit10: "stripeSubmit10",
+    stripeFlyer25: "stripeFlyer25",
+    stripeClip50: "stripeClip50",
+    stripeRemix75: "stripeRemix75",
+    stripeFan199: "stripeFan199"
+  };
+  var field = map[key] || key;
+  return String(window.GOT_SITE[field] || "").trim();
 };

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14081c">
+  <title>Submit Your Music | Gas or Trash</title>
+  <meta name="description" content="Submit your music to Gas or Trash on TrunkBang Sessions. Free fan votes: 10 GAS puts a record on the show. Hosted by Jovaun Rell Jemison, DJ Gang An Nem.">
+  <link rel="canonical" href="https://contactmrjemison-dotcom.github.io/gas-or-trash/submit/">
+  <link rel="icon" href="../assets/brand/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/comic.css">
+  <style>
+    body.comic-page { margin: 0; }
+    .submit-music { margin-top: 18px !important; }
+    .back-home { display: inline-block; margin: 16px; color: #ffe14a; font-family: Bangers, sans-serif; letter-spacing: 0.08em; }
+  </style>
+</head>
+<body class="comic-page">
+  <a class="back-home" href="../#now-voting">← Back to Gas or Trash voting</a>
+  <section class="submit-music" id="submit" aria-label="Submit Your Music">
+    <p class="show-kicker">Artists · free queue and $10 priority submission</p>
+    <h2>Submit Your Music</h2>
+    <p class="nv-lead">This form is the Gas or Trash submission tool. Free submissions get voted on by fans. 10 GAS votes puts a record on the show. The $10 priority submission puts you at the front of the review line and gets DJ Gang An Nem's verdict.</p>
+    <ul class="submit-rules">
+      <li><strong>Free queue</strong> — Free submissions get voted on by fans. 10 GAS votes puts them on the show.</li>
+      <li><strong>$10 priority submission</strong> — Front of the review line plus DJ Gang An Nem's verdict.</li>
+      <li><strong>Like + comment + share</strong> — Like, comment GAS or TRASH, and share on TrunkBang Sessions. Free. Honor system. This does not add 100 to the live counter by itself.</li>
+      <li><strong>15-second shout-out</strong> — Free. Record a 15-second shout-out and send it with your submission.</li>
+      <li><strong>Call-in</strong> — Free call-in at (440) 253-9534. Video call-in is free.</li>
+      <li><strong>$25 / $50 / $75</strong> — Custom flyer or Digi Mag cover, custom highlight clip, DJ Gang An Nem Chopped &amp; Screwed remix or mixtape slot.</li>
+      <li><strong>$1.99 fan votes</strong> — Mega Votes, Unlimited Pass, and Tips.</li>
+    </ul>
+    <div class="submit-thanks" id="submit-thanks" hidden>
+      <h3>Submission received</h3>
+      <p>TrunkBang Sessions has your record. Watch Now Voting for the fan tally. Optional: lock a $10 priority submission to move to the front of the review line and get DJ Gang An Nem's verdict.</p>
+      <a class="submit-go" id="thanks-stripe-10" data-stripe="stripeSubmit10" hidden>Pay $10 priority submission</a>
+    </div>
+    <form class="submit-form" id="got-submit-form" action="https://formsubmit.co/trunkbangsessions@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Gas or Trash Submission">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_next" value="https://contactmrjemison-dotcom.github.io/gas-or-trash/submit/?submitted=1">
+      <label>Artist name <input name="artist_name" required maxlength="80" autocomplete="nickname"></label>
+      <label>Song title <input name="song_title" required maxlength="120"></label>
+      <label>Link to song or video (YouTube, SoundCloud, Spotify, or Drive) <input name="song_link" type="url" required maxlength="400" placeholder="https://"></label>
+      <label>Email <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label>Instagram handle <input name="instagram" maxlength="80" placeholder="@yourhandle"></label>
+      <label>Optional message <textarea name="message" maxlength="800"></textarea></label>
+      <label class="agree"><input name="agree_rules" type="checkbox" value="yes" required> I agree to the Gas or Trash rules: free submissions are voted on by fans, and 10 GAS votes puts a record on the show.</label>
+      <button class="submit-go" type="submit">Send submission</button>
+    </form>
+    <p class="submit-fallback">Email fallback: <a href="mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20Submission">trunkbangsessions@gmail.com</a></p>
+  </section>
+  <script src="../site-config.js"></script>
+  <script src="../assets/rate-card.js"></script>
+  <script src="../submit.js"></script>
+</body>
+</html>

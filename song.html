@@ -2268,7 +2268,6 @@ html[data-v="5"] .vote.trash, .vote.trash {
         setInterval(() => { if (!document.hidden) refresh(); }, ms);
       });
       document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
-      tryAutoplay();
       sampleCover(CONFIG.artist.cover);
     }
     function sampleCover(url) {

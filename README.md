@@ -10,6 +10,10 @@ Live site: `https://contactmrjemison-dotcom.github.io/gas-or-trash/`
 
 GitHub repo: `https://github.com/contactmrjemison-dotcom/gas-or-trash`
 
+The homepage opens on **Now Voting**: the latest submissions from `submissions.js`, newest first. Each card plays a YouTube embed or an audio file only after the visitor presses play, shows live GAS/TRASH from the same Abacus counters as the song pages, and locks one vote per device in `localStorage`. 10 GAS flips the card to **MADE THE SHOW**. To add a submission, put one object at the top of `window.GOT_QUEUE.submissions` with `artist`, `song`, `date`, and either `youtubeId` or `audioUrl`. Optional `artistId` keeps the tally on that song’s existing vote key.
+
+Artists submit on the site form at `#submit` or `/submit/`. The form posts to FormSubmit. Payments use the Stripe Payment Links in `site-config.js`: `stripeSubmit10`, `stripeFlyer25`, `stripeClip50`, `stripeRemix75`, and `stripeFan199`.
+
 The site is a project page, so every URL sits under `/gas-or-trash/`. Short paths such as `/jcutta` redirect into `/?artist=` on that same prefix. Open Graph and Twitter image URLs are absolute `https://contactmrjemison-dotcom.github.io/gas-or-trash/...` links. `.github/workflows/pages.yml` publishes the repo root on every push to `main`. GitHub Pages must use **GitHub Actions** as the source.
 
 Every song uses the Cassette look. J Cutta keeps the existing audio, cover, and tally key `got-jcutta-baddie`. Every other song uses its slug as both the artist id and the Abacus vote key.

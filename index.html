@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Gas or Trash">
   <title>Gas or Trash | TrunkBang Sessions</title>
-  <meta name="description" content="Gas or Trash is the live TrunkBang Sessions music show hosted by Jovaun Rell Jemison, DJ Gang An Nem. Submit your MP3, lock in the $10 live review, and get a Gas or Trash verdict.">
+  <meta name="description" content="Gas or Trash is the live TrunkBang Sessions music show hosted by Jovaun Rell Jemison, DJ Gang An Nem. Vote GAS on the newest submissions. 10 GAS gets a record on the show. Submit your music under the official rules.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gas or Trash | TrunkBang Sessions">
   <meta property="og:description" content="Live music review show hosted by Jovaun Rell Jemison, DJ Gang An Nem. Official locked-in rate card: $10 live submission.">
@@ -33,7 +33,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
 :root {
   --cream: #f6e8c3;
@@ -441,20 +441,70 @@ body { background:#050505; }
 
 </style>
   <link rel="stylesheet" href="assets/broadcast.css">
+  <link rel="stylesheet" href="assets/now-voting.css">
+  <link rel="stylesheet" href="assets/comic.css">
 </head>
-<body>
+<body class="comic-page">
+  <div class="comic-burst" id="comic-burst" aria-hidden="true"></div>
   <div class="atmosphere" aria-hidden="true"></div>
   <header class="top">
     <img class="mark" src="assets/brand/trunkbang-diamond-logo.jpg" alt="TrunkBang Sessions">
     <nav class="nav">
+      <a href="#now-voting">Vote</a>
+      <a href="#submit">Submit</a>
       <a href="#about">Show</a>
-      <a href="#submit">Get Played</a>
       <a href="#rates">Rates</a>
       <a href="#fan-zone">Fan Zone</a>
-      <a href="#show">Vote</a>
       <a href="#merch" id="merch-link">Merch</a>
     </nav>
   </header>
+
+  <section class="now-voting" id="now-voting" aria-label="Now Voting">
+    <p class="show-kicker">Live fan vote · TrunkBang Sessions</p>
+    <h2>Now Voting</h2>
+    <p class="nv-lead">The newest artist submissions are up. Play the video or the song, then hit GAS or TRASH. 10 GAS votes puts that record on Gas or Trash. Hosted by Jovaun Rell Jemison, DJ Gang An Nem.</p>
+    <div class="now-voting-grid" id="now-voting-grid"></div>
+  </section>
+
+  <section class="submit-music" id="submit" aria-label="Submit Your Music">
+    <p class="show-kicker">Artists · free queue and $10 priority submission</p>
+    <h2>Submit Your Music</h2>
+    <p class="nv-lead">This form is the Gas or Trash submission tool. Free submissions get voted on by fans. 10 GAS votes puts a record on the show. The $10 priority submission puts you at the front of the review line and gets DJ Gang An Nem's verdict.</p>
+    <ul class="submit-rules">
+      <li><strong>Free queue</strong> — Free submissions get voted on by fans. 10 GAS votes puts them on the show.</li>
+      <li><strong>$10 priority submission</strong> — Front of the review line plus DJ Gang An Nem's verdict.</li>
+      <li><strong>Like + comment + share</strong> — Like, comment GAS or TRASH, and share the post on TrunkBang Sessions. Free. Honor system. This does not add 100 to the live counter by itself.</li>
+      <li><strong>15-second shout-out</strong> — Free. Record a 15-second shout-out and email it.</li>
+      <li><strong>Call-in</strong> — Free call-in at (440) 253-9534. Video call-in is free.</li>
+      <li><strong>$25</strong> — Custom flyer or Digi Mag cover.</li>
+      <li><strong>$50</strong> — Custom highlight clip.</li>
+      <li><strong>$75</strong> — DJ Gang An Nem Chopped &amp; Screwed remix or mixtape slot.</li>
+      <li><strong>$1.99</strong> — Fan Mega Votes, Unlimited Pass, and Tips.</li>
+    </ul>
+    <div class="submit-thanks" id="submit-thanks" hidden>
+      <h3>Submission received</h3>
+      <p>TrunkBang Sessions has your record. Watch Now Voting for the fan tally. Optional: lock a $10 priority submission to move to the front of the review line and get DJ Gang An Nem's verdict.</p>
+      <a class="submit-go" id="thanks-stripe-10" data-stripe="stripeSubmit10">Pay $10 priority submission</a>
+    </div>
+    <form class="submit-form" id="got-submit-form" action="https://formsubmit.co/trunkbangsessions@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Gas or Trash Submission">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_next" value="https://contactmrjemison-dotcom.github.io/gas-or-trash/?submitted=1#submit">
+      <label>Artist name <input name="artist_name" required maxlength="80" autocomplete="nickname"></label>
+      <label>Song title <input name="song_title" required maxlength="120"></label>
+      <label>Link to song or video (YouTube, SoundCloud, Spotify, or Drive) <input name="song_link" type="url" required maxlength="400" placeholder="https://"></label>
+      <label>Email <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label>Instagram handle <input name="instagram" maxlength="80" placeholder="@yourhandle"></label>
+      <label>Optional message <textarea name="message" maxlength="800"></textarea></label>
+      <label class="agree"><input name="agree_rules" type="checkbox" value="yes" required> I agree to the Gas or Trash rules: free submissions are voted on by fans, and 10 GAS votes puts a record on the show.</label>
+      <button class="submit-go" type="submit">Send submission</button>
+    </form>
+    <p class="submit-actions">
+      <a class="submit-go" data-stripe="stripeSubmit10">Pay $10 priority submission</a>
+    </p>
+    <p class="submit-fallback">Email fallback: <a href="mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20Submission">trunkbangsessions@gmail.com</a> · Direct form link: <a href="submit/">/submit/</a></p>
+  </section>
 
   <section class="hero-main hero-stage" aria-label="Gas or Trash TrunkBang Sessions">
     <div class="hero-banner-wrap">
@@ -468,31 +518,30 @@ body { background:#050505; }
     <h1>Gas or Trash</h1>
     <p class="lede">Gas or Trash is the live TrunkBang Sessions music show hosted by Jovaun Rell Jemison, also known as DJ Gang An Nem. Artists send a record. The DJ spins it live. The room hears the verdict: GAS or TRASH.</p>
     <div class="hero-actions">
-      <a class="btn-crimson" href="#submit">Get played · $10</a>
+      <a class="btn-crimson" href="#submit">Submit your music</a>
       <a class="btn-cyan" href="#live-sound">Hear DJ Gang An Nem live</a>
       <a class="btn-ghost" href="#rates">Official rate card</a>
     </div>
   </section>
 
-  <section class="section broadcast-open" id="submit">
+  <section class="section broadcast-open" id="how-played">
     <p class="show-kicker">How do I get played?</p>
     <h2>Three steps to the live show</h2>
     <div class="steps-grid">
       <article class="step-card">
         <div class="step-num">01</div>
-        <p class="step-kicker">Email your MP3</p>
+        <p class="step-kicker">Submit on the site</p>
         <h3>Send the record</h3>
-        <p>Email your MP3 to <a href="mailto:trunkbangsessions@gmail.com">trunkbangsessions@gmail.com</a> or <a href="mailto:contacttrunkbang@gmail.com">contacttrunkbang@gmail.com</a>. Include artist name and song title.</p>
-        <a data-submit-mail href="mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20MP3%20submission">Email the MP3</a>
+        <p>Use the Submit Your Music form. Include artist name, song title, and a link to the song or video.</p>
+        <a href="#submit">Open the submission form</a>
       </article>
       <article class="step-card">
         <div class="step-num">02</div>
-        <p class="step-kicker">Pay the $10 fee</p>
-        <h3>Lock the live slot</h3>
-        <p>Pay $10 on Cash App <strong>$Trunkbang</strong> or Chime <strong>$Trunkbang440</strong>. Put the song title in the payment note so the live play is matched to your record.</p>
+        <p class="step-kicker">Optional $10 priority</p>
+        <h3>Front of the review line</h3>
+        <p>The $10 priority submission puts you at the front of the review line and gets DJ Gang An Nem's verdict.</p>
         <div class="pay-row">
-          <a class="btn-crimson" data-cash="skipTheLine" data-fallback="10" data-note="Gas or Trash $10 live submission — song title">Pay $10 Cash App</a>
-          <button type="button" class="btn-cyan" data-copy-chime>Copy Chime $Trunkbang440</button>
+          <a class="btn-crimson" data-stripe="skipTheLine">Pay $10 priority submission</a>
         </div>
       </article>
       <article class="step-card">
@@ -503,8 +552,8 @@ body { background:#050505; }
         <a href="#rates">See upgrades</a>
       </article>
     </div>
-    <p class="pay-help">Call-in line: <a href="tel:+14402539534">(440) 253-9534</a>. Live Gas or Trash Submission / Skip the Line is $10 and includes guaranteed live play plus the Gas or Trash verdict on the show.</p>
-    <a id="submit-link" hidden href="mailto:trunkbangsessions@gmail.com?subject=Submit%20your%20song">Submit</a>
+    <p class="pay-help">Call-in line: <a href="tel:+14402539534">(440) 253-9534</a>. The $10 priority submission is front of the review line plus DJ Gang An Nem's verdict.</p>
+    <a id="submit-link" hidden href="#submit">Submit</a>
   </section>
 
   <section class="section broadcast-open" id="live-sound">
@@ -513,7 +562,7 @@ body { background:#050505; }
     <p class="lede">Watch the full 41:58 From Bump 2 Bang Chopped &amp; Screwed visualizer, then the live VirtualDJ chop-and-screw proof gallery.</p>
     <div class="video-grid feature-video">
       <article class="video-card">
-        <iframe src="https://www.youtube.com/embed/MzWlWjWPUPI" title="From Bump 2 Bang Chopped and Screwed visualizer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        <iframe src="https://www.youtube.com/embed/MzWlWjWPUPI" title="From Bump 2 Bang Chopped and Screwed visualizer" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
         <div class="video-copy">
           <p class="show-kicker">Full visualizer · 41:58</p>
           <h3>From Bump 2 Bang</h3>
@@ -555,16 +604,15 @@ body { background:#050505; }
   <section class="section broadcast-open" id="rates">
     <p class="rate-kicker">Official locked-in rate card</p>
     <h2>Artist packages</h2>
-    <p class="lede">One ladder. Pay Cash App $Trunkbang or Chime $Trunkbang440. Put the song title and package in the note.</p>
+    <p class="lede">One ladder. Pay with the Stripe button on each package.</p>
     <div class="rate-grid" id="services-cards">
       <article class="rate-card featured">
         <p class="rate-kicker">Live show</p>
         <div class="rate-price" data-price="skipTheLine" data-fallback="10">$10</div>
-        <h3>Live Gas or Trash Submission / Skip the Line</h3>
-        <p>Guaranteed live play and a Gas or Trash verdict on the show.</p>
+        <h3>Gas or Trash Priority Submission</h3>
+        <p>Front of the review line plus DJ Gang An Nem's verdict.</p>
         <div class="pay-row">
-          <a class="pay-cash" data-cash="skipTheLine" data-fallback="10" data-note="Gas or Trash $10 Skip the Line — song title">Pay $10 Cash App</a>
-          <button type="button" class="pay-chime" data-copy-chime>Chime $Trunkbang440</button>
+          <a class="pay-cash" data-stripe="skipTheLine">Pay $10 priority submission</a>
         </div>
       </article>
       <article class="rate-card">
@@ -573,8 +621,7 @@ body { background:#050505; }
         <h3>Custom Artist Flyer or Digi Mag Cover</h3>
         <p>Bespoke promo artwork tailored to the artist's release.</p>
         <div class="pay-row">
-          <a class="pay-cash" data-cash="promoPictures" data-fallback="25" data-note="Gas or Trash $25 flyer or Digi Mag cover — artist and song">Pay $25 Cash App</a>
-          <button type="button" class="pay-chime" data-copy-chime>Chime $Trunkbang440</button>
+          <a class="pay-cash" data-stripe="promoPictures">Pay $25</a>
         </div>
       </article>
       <article class="rate-card">
@@ -583,8 +630,7 @@ body { background:#050505; }
         <h3>Custom Highlight Video Clip / Reel</h3>
         <p>Edited vertical highlight Reel from the live review.</p>
         <div class="pay-row">
-          <a class="pay-cash" data-cash="videoSnippets" data-fallback="50" data-note="Gas or Trash $50 highlight Reel — artist and song">Pay $50 Cash App</a>
-          <button type="button" class="pay-chime" data-copy-chime>Chime $Trunkbang440</button>
+          <a class="pay-cash" data-stripe="videoSnippets">Pay $50</a>
         </div>
       </article>
       <article class="rate-card">
@@ -593,14 +639,13 @@ body { background:#050505; }
         <h3>Full Chopped &amp; Screwed Remix / Mixtape Placement</h3>
         <p>Full DJ Gang An Nem Chopped &amp; Screwed remix or mixtape placement.</p>
         <div class="pay-row">
-          <a class="pay-cash" data-cash="remixes" data-fallback="75" data-note="Gas or Trash $75 chopped and screwed remix — artist and song">Pay $75 Cash App</a>
-          <button type="button" class="pay-chime" data-copy-chime>Chime $Trunkbang440</button>
+          <a class="pay-cash" data-stripe="remixes">Pay $75</a>
         </div>
       </article>
     </div>
     <div class="claim-tools">
       <strong>Artist tools · Claim Artist Page · $0.99</strong>
-      <p>Claiming a page is separate from the live submission. Send $0.99 on Cash App $Trunkbang with the artist name in the note.</p>
+      <p>Claiming a page is separate from the live submission. Email trunkbangsessions@gmail.com with the artist name to claim the page.</p>
     </div>
   </section>
 
@@ -624,8 +669,8 @@ body { background:#050505; }
       <article class="fan-card">
         <div class="fan-price" data-price="tip" data-fallback="1.99">$1.99</div>
         <h3>Artist Tip / Fill Their Gas Tank</h3>
-        <p>Send $1.99 with the artist name in the Cash App note.</p>
-        <a data-cash="tip" data-fallback="1.99" data-note="Gas or Trash $1.99 artist tip — artist name">Tip $1.99 Cash App</a>
+        <p>Send $1.99 fan support for the artist.</p>
+        <a data-stripe="tip">Tip $1.99</a>
       </article>
     </div>
   </section>
@@ -735,7 +780,7 @@ body { background:#050505; }
     <p class="show-kicker">Locked-in live submission</p>
     <h2>Email the MP3. Pay $10. Get the verdict.</h2>
     <a href="#submit">
-      <img class="submit-banner" src="assets/brand/batch2/submit-banner.webp" alt="Gas or Trash live submission. Email the MP3 and pay the $10 Skip the Line fee." width="1600" height="533" loading="lazy">
+      <img class="submit-banner" src="assets/brand/batch2/submit-banner.webp" alt="Gas or Trash submission form. Free fan votes, or a $10 priority submission." width="1600" height="533" loading="lazy">
     </a>
   </section>
 
@@ -774,7 +819,7 @@ body { background:#050505; }
       </article>
       <article class="way">
         <strong>3 · FREE CALL-IN</strong>
-        <p>Google Voice (440) 253-9534. Chime $Trunkbang440.</p>
+        <p>Google Voice (440) 253-9534.</p>
         <a id="call-link" href="tel:+14402539534">Call</a>
         <a id="sms-link" href="sms:+14402539534">Text</a>
       </article>
@@ -785,7 +830,7 @@ body { background:#050505; }
       </article>
       <article class="way">
         <strong>5 · $1.99 MEGA VOTE = 50 VOTES</strong>
-        <p>Paid. Mega Votes are verified before they count — send $1.99 on Cash App $Trunkbang with the song in the note, submit your $cashtag, votes land after verification. Unlimited Pass is verified the same way.</p>
+        <p>Paid. Mega Votes are verified before they count — send $1.99 fan support, then submit verification. Unlimited Pass is verified the same way.</p>
         <button type="button" id="open-mega">Send $1.99 · Mega Vote</button>
       </article>
       <article class="way">
@@ -874,10 +919,17 @@ body { background:#050505; }
       </figure>
       <div>
         <p><strong>Jovaun Rell Jemison aka DJ Gang An Nem</strong> — host of Gas or Trash on TrunkBang Sessions. Your music. Our verdict.</p>
-        <p>Email the MP3, pay the $10 live submission, get rated on the show, and every participant gets the signed certificate.</p>
+        <p>Submit the record on the site. Free submissions get fan votes. 10 GAS puts a record on the show. The $10 priority submission is front of the review line plus DJ Gang An Nem's verdict. Every participant gets the signed certificate.</p>
       </div>
     </div>
   </section>
+
+  <form class="section" id="fan-comment">
+    <h2>Comment</h2>
+    <input id="fan-name" type="text" maxlength="40" placeholder="Your name">
+    <input id="fan-text" type="text" maxlength="180" placeholder="Say GAS or TRASH" required>
+    <button type="submit">Post</button>
+  </form>
 
   <section class="section" id="merch">
     <h2>Merch</h2>
@@ -914,18 +966,23 @@ body { background:#050505; }
     <footer class="merch-foot">
       <strong>GAS OR TRASH · TRUNKBANG SESSIONS</strong><br>
       Hosted by Jovaun Rell Jemison aka DJ Gang An Nem<br>
-      Live submission $10: <a href="mailto:trunkbangsessions@gmail.com">trunkbangsessions@gmail.com</a> · <a href="mailto:contacttrunkbang@gmail.com">contacttrunkbang@gmail.com</a><br>
-      Cash App $Trunkbang · Chime $Trunkbang440 · (440) 253-9534<br>
+      Submit: <a href="#submit">gasortrash form</a> · <a href="mailto:trunkbangsessions@gmail.com">trunkbangsessions@gmail.com</a> · <a href="mailto:contacttrunkbang@gmail.com">contacttrunkbang@gmail.com</a><br>
+      (440) 253-9534<br>
       <a href="https://is.gd/48WuDC">is.gd/48WuDC</a>
     </footer>
   </section>
 
-  <form class="section" id="fan-comment">
-    <h2>Comment</h2>
-    <input id="fan-name" type="text" maxlength="40" placeholder="Your name">
-    <input id="fan-text" type="text" maxlength="180" placeholder="Say GAS or TRASH" required>
-    <button type="submit">Post</button>
-  </form>
+  <section class="comic-socials" id="socials-bar" aria-label="TrunkBang Sessions socials">
+    <p class="show-kicker">Follow the show</p>
+    <h2>Socials</h2>
+    <div class="social-row">
+      <a href="https://www.youtube.com/@Trunkbang" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://facebook.com/Trunkbangsessions" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://instagram.com/trunkbangsessions" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://trunkbang-sessions-shop.fourthwall.com" target="_blank" rel="noopener noreferrer">Merch store</a>
+      <a href="#submit">Submit music</a>
+    </div>
+  </section>
 
   <footer class="foot">
     <img src="assets/brand/trunkbang-diamond-logo.jpg" alt="">
@@ -941,14 +998,15 @@ body { background:#050505; }
       <ol class="rules">
         <li>Like + comment GAS or TRASH + share on Facebook = 100 votes and a spot on the show. Free. Not auto-added to the live tally.</li>
         <li>15-second shout-out = 10 votes. Email trunkbangsessions@gmail.com.</li>
-        <li>Call or text (440) 253-9534. Chime $Trunkbang440.</li>
+        <li>Call or text (440) 253-9534.</li>
         <li>Video call-in is free.</li>
-        <li>Mega Votes are verified before they count — send $1.99 with song in note, submit your $cashtag, votes land after verification. Unlimited Pass verified the same way.</li>
+        <li>Mega Votes are verified before they count — send $1.99 fan support, then submit verification. Unlimited Pass verified the same way.</li>
+        <li>Free submissions get voted on by fans. 10 GAS votes puts them on the show.</li>
       </ol>
       <div class="pay-grid" id="pay-grid"></div>
       <div id="claim-box" hidden>
-        <p>Mega Votes are verified before they count — send $1.99 with song in note, submit your $cashtag, votes land after verification.</p>
-        <input id="claim-tag" type="text" maxlength="40" placeholder="Your Cash App $cashtag or name">
+        <p>Mega Votes are verified before they count — send $1.99 fan support, then submit your name or receipt note.</p>
+        <input id="claim-tag" type="text" maxlength="40" placeholder="Your name or Stripe receipt note">
         <button type="button" id="paid-return">I sent $1.99 — submit for verification</button>
       </div>
     </article>
@@ -985,10 +1043,13 @@ body { background:#050505; }
   <script src="artists/blu-sauc3-blue-pill.js"></script>
   <script src="artists/blu-sauc3-okay.js"></script>
   <script src="artists/blu-sauc3-money-in-the-way.js"></script>
+  <script src="submissions.js"></script>
+  <script src="now-voting.js"></script>
+  <script src="submit.js"></script>
   <script>
     (function () {
       "use strict";
-      const SITE = window.GOT_SITE || { PAYMENT_LINK: "https://cash.app/$Trunkbang", MERCH_URL: "https://trunkbang-sessions-shop.fourthwall.com", email: "trunkbangsessions@gmail.com", facebook: "https://facebook.com/Trunkbangsessions", prices: { skipTheLine: "10", promoPictures: "25", videoSnippets: "50", remixes: "75", unlimitedPass: "1.99", megaVote: "1.99", tip: "1.99", claimPage: "0.99" } };
+      const SITE = window.GOT_SITE || { stripeSubmit10: "https://buy.stripe.com/cNifZhdozaUWeFS5mb4ow09", stripeFan199: "https://buy.stripe.com/4gM14nacn7IKfJWdSH4ow0d", MERCH_URL: "https://trunkbang-sessions-shop.fourthwall.com", email: "trunkbangsessions@gmail.com", facebook: "https://facebook.com/Trunkbangsessions", prices: { skipTheLine: "10", promoPictures: "25", videoSnippets: "50", remixes: "75", unlimitedPass: "1.99", megaVote: "1.99", tip: "1.99", claimPage: "0.99" } };
       const LINEUP = ["jcutta-baddie","john2tact-text-me-back","j-nyce-let-go","lordsoulja-the-phone","lordsoulja-trouble","funeral-cinderella","milleni-madonna","mkt-hywi","james-diem-float","gmdcash-it-get-lonely","gmdcash-salt-shaker","primo-dollaz-candy-rain","blu-sauc3-blue-pill","blu-sauc3-okay","blu-sauc3-money-in-the-way"];
       const ARTISTS = LINEUP.map((id) => (window.GOT_ARTISTS || {})[id]).filter(Boolean);
       const STORE = "got-root-access-v1";
@@ -1012,7 +1073,8 @@ body { background:#050505; }
         if (!raw || raw.toLowerCase() === "quote") return "";
         return raw.charAt(0) === "$" ? raw : "$" + raw;
       }
-      function linkReady() { return String(SITE.PAYMENT_LINK || "").trim().length > 0; }
+      function stripeFan() { return String((SITE.stripeFor && SITE.stripeFor("stripeFan199")) || SITE.stripeFan199 || "").trim(); }
+      function linkReady() { return stripeFan().length > 0; }
       function loadAccess() {
         try { return JSON.parse(localStorage.getItem(STORE)) || {}; }
         catch (err) { return {}; }
@@ -1179,7 +1241,7 @@ body { background:#050505; }
           frame.className = "clip";
           frame.src = video;
           frame.title = artist.name + " video";
-          frame.allow = "autoplay; encrypted-media; picture-in-picture";
+          frame.allow = "encrypted-media; picture-in-picture";
           frame.allowFullscreen = true;
           screen.appendChild(frame);
           return;
@@ -1499,14 +1561,14 @@ body { background:#050505; }
           product: product, artistId: artist.id, side: wantedSide, at: Date.now()
         }));
         $("claim-box").hidden = false;
-        window.open(withNote(String(SITE.PAYMENT_LINK).trim(), note), "_blank", "noopener");
+        window.open(stripeFan(), "_blank", "noopener");
       }
 
       function claimPaid() {
         const pending = JSON.parse(sessionStorage.getItem("got-pending-pay") || "null");
         const tag = ($("claim-tag").value || "").trim();
-        if (!pending) { toast("Pick Mega Vote or Unlimited Pass first, send $1.99, then submit your $cashtag."); return; }
-        if (!tag) { toast("Enter your Cash App $cashtag or name so we can verify your $1.99."); return; }
+        if (!pending) { toast("Pick Mega Vote or Unlimited Pass first, send $1.99, then submit your name."); return; }
+        if (!tag) { toast("Enter your name or Stripe receipt note so we can verify your $1.99."); return; }
         const artist = ARTISTS.find((a) => a.id === pending.artistId) || current();
         const claimId = "MV-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
         const claim = { id: claimId, product: pending.product, artistId: artist.id, artist: artist.name, song: artist.songTitle, side: pending.side === "trash" ? "trash" : "gas", cashtag: tag, at: new Date().toISOString() };
@@ -1518,7 +1580,7 @@ body { background:#050505; }
         fetch("https://abacus.jasoncameron.dev/hit/got-mega-pending/count").catch(() => {});
         sessionStorage.removeItem("got-pending-pay");
         const subject = "Mega Vote verification " + claimId + " · " + artist.name + " — " + artist.songTitle;
-        const body = "I sent $1.99 on Cash App $Trunkbang.\nClaim ID: " + claimId + "\nProduct: " + claim.product + "\nArtist: " + artist.name + "\nSong: " + artist.songTitle + "\nVote side: " + claim.side.toUpperCase() + "\nMy $cashtag/name: " + tag + "\nTime: " + claim.at;
+        const body = "I sent $1.99 fan support on Stripe.\nClaim ID: " + claimId + "\nProduct: " + claim.product + "\nArtist: " + artist.name + "\nSong: " + artist.songTitle + "\nVote side: " + claim.side.toUpperCase() + "\nMy name / receipt note: " + tag + "\nTime: " + claim.at;
         window.open("mailto:trunkbangsessions@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body), "_blank");
         toast("Claim " + claimId + " submitted. Votes land after verification — keep this claim ID.");
         const clean = new URL(location.href);
@@ -1555,9 +1617,9 @@ body { background:#050505; }
 
       function fillPaywall() {
         const products = [
-          ["unlimitedPass", "24-hr Unlimited Pass", "Send $1.99, then submit your $cashtag. Pass turns on for 24 hours after verification."],
-          ["megaVote", "Mega Vote ×50", "Send $1.99 with the song in the note, then submit your $cashtag. 50 votes land after verification."],
-          ["tip", "Artist Tip / Fill Their Gas Tank", "Send $1.99 with the artist name in the Cash App note."]
+          ["unlimitedPass", "24-hr Unlimited Pass", "Send $1.99 fan support, then submit your name. Pass turns on for 24 hours after verification."],
+          ["megaVote", "Mega Vote ×50", "Send $1.99 fan support, then submit your name. 50 votes land after verification."],
+          ["tip", "Artist Tip / Fill Their Gas Tank", "Send $1.99 fan support for the artist."]
         ];
         const grid = $("pay-grid");
         grid.innerHTML = "";
@@ -1696,7 +1758,6 @@ body { background:#050505; }
         if (window.GOT_OWNER && window.GOT_OWNER.ready) await window.GOT_OWNER.ready;
         await applySpotlight();
         show(current());
-        startPlayback();
       };
       bootShow();
       document.addEventListener("click", (event) => {
@@ -1850,7 +1911,6 @@ body { background:#050505; }
   window.GOT_SOUND = { muted: false, unlocked: false };
   function firstGesture() {
     window.GOT_SOUND.unlocked = true;
-    playWelcome(false);
     document.removeEventListener("pointerdown", firstGesture, true);
     document.removeEventListener("keydown", firstGesture, true);
   }

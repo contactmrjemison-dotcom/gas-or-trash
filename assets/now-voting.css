@@ -1,0 +1,304 @@
+/* Now Voting + Submit Your Music — broadcast / Digi Mag, upright type only */
+.now-voting,
+.submit-music {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 8px;
+}
+
+.now-voting h2,
+.submit-music h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #F7F7F5;
+  font-size: clamp(36px, 8vw, 64px);
+  line-height: 0.9;
+  margin: 6px 0 10px;
+  transform: none;
+}
+
+.nv-lead,
+.submit-music .nv-lead {
+  max-width: 42rem;
+  color: #A8B0C0;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+
+.now-voting-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.nv-card {
+  background: #131722;
+  border: 1px solid rgba(247, 247, 245, 0.12);
+  border-radius: 4px;
+  padding: 14px;
+  color: #F7F7F5;
+}
+
+.nv-card.made {
+  border-color: rgba(34, 197, 94, 0.7);
+  box-shadow: inset 3px 0 0 #22c55e;
+}
+
+.nv-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.nv-kicker,
+.nv-badge {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.nv-kicker { color: #38D9FF; }
+
+.nv-badge {
+  color: #052e16;
+  background: #22c55e;
+  padding: 4px 8px;
+  letter-spacing: 0.12em;
+}
+
+.nv-artist {
+  margin: 8px 0 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 0.92;
+  color: #F7F7F5;
+  transform: none;
+}
+
+.nv-song {
+  margin: 4px 0 12px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: #38D9FF;
+  font-size: 16px;
+}
+
+.nv-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  background: #000;
+}
+
+.nv-audio-wrap {
+  display: grid;
+  gap: 10px;
+}
+
+.nv-cover {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+  background: #0B0D12;
+}
+
+.nv-audio {
+  width: 100%;
+  min-height: 44px;
+}
+
+.nv-missing,
+.nv-empty,
+.nv-status,
+.nv-progress-label,
+.nv-live-counts {
+  font-family: "Poppins", sans-serif;
+}
+
+.nv-votes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.nv-btn {
+  min-height: 84px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: "Barlow Condensed", sans-serif;
+  transform: none;
+}
+
+.nv-btn:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.nv-btn.picked {
+  opacity: 1;
+  outline: 2px solid #F7F7F5;
+}
+
+.nv-word {
+  font-size: clamp(32px, 8vw, 44px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 0.9;
+}
+
+.nv-count {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.nv-gas {
+  background: #39ff14;
+  color: #06210a;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.85), 0 0 36px rgba(57, 255, 20, 0.4);
+}
+
+.nv-trash {
+  background: #ff1f3d;
+  box-shadow: 0 0 18px rgba(255, 31, 61, 0.85), 0 0 36px rgba(255, 31, 61, 0.4);
+}
+
+.nv-btn {
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.nv-meter { margin-top: 12px; }
+
+.nv-progress {
+  height: 12px;
+  background: #0B0D12;
+  border: 1px solid rgba(247, 247, 245, 0.12);
+  overflow: hidden;
+}
+
+.nv-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+  transition: width 0.35s ease;
+}
+
+.nv-progress-label {
+  margin: 8px 0 0;
+  font-weight: 700;
+  color: #F7F7F5;
+}
+
+.nv-live-counts {
+  display: flex;
+  gap: 16px;
+  margin: 4px 0 0;
+  color: #A8B0C0;
+  font-size: 14px;
+}
+
+.nv-live-counts b { color: #F7F7F5; }
+
+.nv-status {
+  margin: 8px 0 0;
+  color: #A8B0C0;
+  font-size: 13px;
+}
+
+.submit-rules {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.submit-rules li {
+  background: #131722;
+  border: 1px solid rgba(247, 247, 245, 0.12);
+  border-radius: 4px;
+  padding: 12px 14px;
+  color: #F7F7F5;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.5;
+}
+
+.submit-rules strong {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 20px;
+}
+
+.submit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.submit-actions a,
+.submit-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 2px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.submit-mail {
+  background: #C8102E;
+  color: #fff;
+}
+
+.submit-cash {
+  background: #16a34a;
+  color: #fff;
+}
+
+.submit-chime {
+  background: transparent;
+  color: #38D9FF;
+  border: 1px solid #38D9FF !important;
+}
+
+@media (min-width: 760px) {
+  .now-voting-grid { grid-template-columns: 1fr 1fr; }
+  .nv-cover { max-height: 260px; }
+}
+
+@media (min-width: 1040px) {
+  .now-voting-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
