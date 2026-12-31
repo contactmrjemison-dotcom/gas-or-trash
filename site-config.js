@@ -14,7 +14,7 @@ window.GOT_SITE = {
   instagram: "https://instagram.com/trunkbangsessions",
   instagramHandle: "@trunkbangsessions",
   youtube: "https://www.youtube.com/@Trunkbang",
-  hyperfollow: "https://distrokid.com/hyperfollow/trunkbangllc/from-bump-2-bang-chopped--screwed",
+  hyperfollow: "https://distrokid.com/hyperfollow/trunkbangllc/from-bump-2-bang-chopped--screwed-3",
   host: "Jovaun Rell Jemison",
   dj: "DJ Gang An Nem",
   show: "Gas or Trash",
