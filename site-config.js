@@ -16,7 +16,14 @@ window.GOT_SITE = {
   instagram: "https://instagram.com/trunkbangsessions",
   instagramHandle: "@trunkbangsessions",
   youtube: "https://www.youtube.com/@Trunkbang",
-  hyperfollow: "https://distrokid.com/hyperfollow/trunkbangllc/from-bump-2-bang-chopped--screwed-3",
+  hyperfollow: "https://is.gd/bump2bang",
+  sponsors: [
+    { name: "DistroKid" },
+    { name: "All-Star Appliance LLC" },
+    { name: "J-Fadez The Barber" },
+    { name: "TRUNKBANG LLC" },
+    { name: "Your brand here — become a sponsor", link: "mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20Sponsorship" }
+  ],
   host: "Jovaun Rell Jemison",
   dj: "DJ Gang An Nem",
   show: "Gas or Trash",
