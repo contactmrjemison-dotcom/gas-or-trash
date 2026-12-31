@@ -254,7 +254,7 @@
       var audio = document.createElement("audio");
       audio.className = "nv-audio";
       audio.controls = true;
-      audio.preload = "none";
+      audio.preload = "metadata";
       audio.autoplay = false;
       audio.src = src;
       audio.setAttribute("playsinline", "");
