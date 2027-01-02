@@ -5,8 +5,8 @@
   const SITE = window.GOT_SITE || {};
   const logo = document.getElementById("brand-logo");
   if (logo) {
-    logo.src = "assets/brand/merch/logo-primary.png";
-    logo.alt = "Gas or Trash";
+    logo.src = "assets/chrome-stamp/trunkbang-llc-logo.png";
+    logo.alt = "TrunkBang LLC";
   }
   const share = document.querySelector("section.share");
   const block = document.createElement("section");
@@ -30,7 +30,7 @@
     ["Like + comment GAS or TRASH + share on Facebook = 100 votes and a spot on the show. Free. Not added to the live tally automatically.", SITE.facebook || "https://facebook.com/Trunkbangsessions", "Open Facebook"],
     ["15-second shout-out = 10 votes. Email the clip.", "mailto:" + (SITE.email || "trunkbangsessions@gmail.com") + "?subject=" + encodeURIComponent("15 SEC SHOUT-OUT"), "Email shout-out"],
     ["Free call-in (440) 253-9534.", "tel:" + (SITE.PHONE || "+14402539534"), "Call"],
-    ["Free video call-in.", SITE.VIDEO_CALL_URL || "https://meet.jit.si/GasOrTrashLive", "VIDEO CALL IN"]
+    ["Watch Judgment Night on YouTube.", SITE.youtube || "https://www.youtube.com/@Trunkbang", "Watch on YouTube"]
   ];
   rules.forEach(([text, href, label]) => {
     const p = document.createElement("p");

@@ -34,6 +34,7 @@ const PRECACHE = [
   "./brand/apple-touch-icon.png",
   "./brand/favicon.png",
   "./brand/logo-diamond.webp",
+  "./brand/trunkbang-llc-logo.png",
   "./cam/index.html",
   "./css/live.css",
   "./fonts/OFL-Anton.txt",

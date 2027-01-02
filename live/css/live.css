@@ -49,9 +49,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .brand img {
-  width: 46px; height: 46px; object-fit: cover; border-radius: 8px;
+  width: 64px; height: 48px; object-fit: contain; border-radius: 0;
   animation: pulse 1.6s ease-in-out infinite;
-  box-shadow: 0 0 16px rgba(255, 77, 0, .7);
+  box-shadow: none;
+  background: transparent;
 }
 @keyframes pulse { 50% { transform: scale(1.06); filter: brightness(1.15); } }
 .brand h1 {

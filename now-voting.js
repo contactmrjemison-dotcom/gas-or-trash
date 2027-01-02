@@ -278,7 +278,7 @@
     top.className = "nv-card-top";
     var kicker = document.createElement("p");
     kicker.className = "nv-kicker";
-    kicker.textContent = index === 0 ? "Newest submission" : "Now voting";
+    kicker.textContent = "NOW VOTING";
     var badge = document.createElement("p");
     badge.className = "nv-badge";
     badge.hidden = true;
@@ -299,11 +299,13 @@
     var gasBtn = document.createElement("button");
     gasBtn.type = "button";
     gasBtn.className = "nv-btn nv-gas";
-    gasBtn.innerHTML = '<span class="nv-word">GAS</span><span class="nv-count">0</span>';
+    gasBtn.setAttribute("aria-label", "Vote GAS");
+    gasBtn.innerHTML = '<img class="nv-can-img" src="assets/chrome-stamp/vote-gas.png" alt="" width="126" height="100"><span class="nv-count">0</span>';
     var trashBtn = document.createElement("button");
     trashBtn.type = "button";
     trashBtn.className = "nv-btn nv-trash";
-    trashBtn.innerHTML = '<span class="nv-word">TRASH</span><span class="nv-count">0</span>';
+    trashBtn.setAttribute("aria-label", "Vote TRASH");
+    trashBtn.innerHTML = '<img class="nv-can-img" src="assets/chrome-stamp/vote-trash.png" alt="" width="128" height="90"><span class="nv-count">0</span>';
     votes.appendChild(gasBtn);
     votes.appendChild(trashBtn);
 

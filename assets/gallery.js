@@ -87,7 +87,7 @@ window.GOT_GALLERY = [
     full: { webp: "assets/brand/gallery/show-flyer-full.webp", jpg: "assets/brand/gallery/show-flyer-full.jpg" }
   },
   {
-    alt: "TrunkBang diamond chain logo",
+    alt: "Official TrunkBang LLC logo",
     thumb: { webp: "assets/brand/gallery/diamond-logo-thumb.webp", jpg: "assets/brand/gallery/diamond-logo-thumb.jpg" },
     full: { webp: "assets/brand/gallery/diamond-logo-full.webp", jpg: "assets/brand/gallery/diamond-logo-full.jpg" }
   },

@@ -29,7 +29,7 @@ input[type=range]{width:130px}.small{font-size:12px;color:#aaa;line-height:1.45}
 iframe{width:100%;height:760px;border:2px solid #e10600;border-radius:14px;background:#070708}
 video.hidden{display:none}.kbd{background:#333;border-radius:5px;padding:1px 7px}
 </style></head><body>
-<header><img id="logo" alt="GAS OR TRASH"><div><h1>LIVE <span>STUDIO</span></h1><div class="sub">TRUNKBANG SESSIONS • HOSTED BY JOVAUN RELL JEMISON • DJ GANG AN NEM</div></div><div class="sp"></div>
+<header><img id="logo" src="../assets/chrome-stamp/wordmark.png" alt="Gas or Trash — Trunk Bang Sessions"><div><h1>LIVE <span>STUDIO</span></h1><div class="sub">TRUNKBANG SESSIONS • HOSTED BY JOVAUN RELL JEMISON • DJ GANG AN NEM</div></div><div class="sp"></div>
 <button id="fsBtn">⛶ FULLSCREEN</button><button id="liveBtn">🔴 GO LIVE</button></header>
 
 <div id="wrap"><main>
@@ -42,8 +42,8 @@ video.hidden{display:none}.kbd{background:#333;border-radius:5px;padding:1px 7px
 <div class="row" id="bgs"></div>
 <div class="row"><label>Upload background image/video <input type="file" id="bgFile" accept="image/*,video/*"></label>
 <button id="shareBtn">🖥 SHARE SCREEN</button><button id="shareOff">Stop share</button></div>
-<div class="row"><label>Artist <input type="text" id="artist" value="TONIGHT'S ARTIST"></label><label>Song <input type="text" id="song" value="$10 LIVE SUBMISSION — YOU DECIDE"></label></div>
-<div class="row"><label>Ticker <input type="text" id="ticker" value="GAS OR TRASH LIVE • $10 LIVE SUBMISSION • MEGA VOTE $1.99 = 50 VOTES • CASH APP $TRUNKBANG • TRUNKBANGSESSIONS@GMAIL.COM"></label></div>
+<div class="row"><label>Artist <input type="text" id="artist" value="TONIGHT'S ARTIST"></label><label>Song <input type="text" id="song" value="GAS OR TRASH — YOU DECIDE"></label></div>
+<div class="row"><label>Ticker <input type="text" id="ticker" value="GAS OR TRASH LIVE • JUDGMENT NIGHT • MEGA VOTE $1.99 = 50 VOTES • TRUNKBANGSESSIONS@GMAIL.COM"></label></div>
 </div>
 
 <div class="panel"><h2>🔊 SOUNDPAD — REAL DROPS, DEEP, NO CRACKLE</h2><div class="pads" id="pads"></div>
@@ -84,7 +84,7 @@ const $=id=>document.getElementById(id),cv=$('program'),ctx=cv.getContext('2d'),
 const status=t=>$('status').textContent=t;
 let logoImg=new Image(),scene='live',bgName='club',votes=JSON.parse(localStorage.getItem('gotVotes')||'{"gas":0,"trash":0}');
 let anim=null,particles=[],liveStart=null,mirror=false,keyOn=true;
-fetch('../soundpad/logo.png.b64').then(r=>r.text()).then(b=>{logoImg.src='data:image/png;base64,'+b.trim();$('logo').src=logoImg.src}).catch(()=>{});
+logoImg.src='../assets/chrome-stamp/wordmark.png';
 /* AUDIO — clean chain, limiter, no crackle */
 let AC,master,streamDest,micGain,micSrc,echoNode,deepNode;
 function audio(){if(AC)return AC;AC=new(window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
