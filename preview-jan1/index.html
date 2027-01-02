@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAS OR TRASH — TrunkBang Sessions</title><meta name="description" content="Vote GAS or TRASH. DJ Gang An Nem. From Bump 2 Bang out now.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial Black,Arial,sans-serif;background:#0a0a12;color:#fff;overflow-x:hidden}
+a{color:inherit}.sponsor{background:#e10600;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;letter-spacing:1px}
+.sponsor div{display:inline-block;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
+.hero{position:relative;text-align:center;background:repeating-linear-gradient(45deg,#7a0000 0 24px,#a80000 24px 48px)}
+.hero img.base{width:100%;display:block;max-height:52vh;object-fit:cover;object-position:center 30%}
+.hero .logo{width:min(92vw,560px);margin:-34px auto 0;display:block;filter:drop-shadow(0 10px 18px #000);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px) rotate(-1deg)}}
+h1{font-size:clamp(30px,9vw,64px);margin:6px;line-height:.95;text-shadow:4px 4px 0 #e10600}
+.sub{font-family:Arial;font-weight:700;padding:0 14px}
+section{padding:22px 14px;max-width:760px;margin:auto}
+.card{background:#151522;border:3px solid #fff;border-radius:20px;padding:18px;box-shadow:8px 8px 0 #e10600}
+button,.btn{font-family:inherit;border:0;border-radius:16px;padding:16px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.gas{background:#00c853;color:#fff;font-size:30px;box-shadow:0 7px 0 #006b2d}.trash{background:#e10600;color:#fff;font-size:30px;box-shadow:0 7px 0 #6d0000}
+button:active{transform:translateY(5px);box-shadow:none}
+.count{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font-size:22px}.count b{font-size:42px;display:block}
+.bar{height:22px;background:#e10600;border-radius:99px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:#00c853;width:50%;transition:.4s}
+audio{width:100%;margin:10px 0}.timer{font-size:34px;text-align:center}
+.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pads button{background:linear-gradient(145deg,#283593,#e10600);color:#fff;min-height:74px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid img{width:100%;border-radius:16px;display:block}
+.big{display:block;background:#ffcf00;color:#000;font-size:20px;margin:12px 0;box-shadow:0 6px 0 #8a6d00}
+.pack{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-family:Arial;font-weight:700}.pack div{background:#222235;padding:14px;border-radius:14px}.pack b{color:#ffcf00;font-size:24px;display:block}
+.stamp{position:fixed;inset:0;display:none;place-items:center;font-size:22vw;pointer-events:none;text-shadow:6px 6px 0 #000;z-index:9;transform:rotate(-10deg)}
+footer{text-align:center;padding:28px;font-family:Arial}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.pads{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="sponsor"><div>SPONSORS: ALL STAR APPLIANCE LLC • J-FADEZ • DISTROKID • TRUNKBANG LLC • YOUR BUSINESS HERE $75/MO •&nbsp; SPONSORS: ALL STAR APPLIANCE LLC • J-FADEZ • DISTROKID • TRUNKBANG LLC • YOUR BUSINESS HERE $75/MO •&nbsp;</div></div>
+<header class="hero"><img class="base" data-src="assets/hero.jpg" alt="DJ Gang An Nem hitting GAS and TRASH"><img class="logo" data-src="assets/logo-sky.png" alt="GAS OR TRASH"><h1>IS IT GAS<br>OR TRASH?</h1><p class="sub">DJ Gang An Nem • TrunkBang Sessions • Press it. Hear it. Vote it.</p></header>
+
+<section><div class="card"><h2>🔥 CURRENT SUBMISSION</h2><h3>TrevoLand — “That's A Bet”</h3>
+<button class="btn big" style="width:100%" onclick="loadSong(this)">▶ PLAY CURRENT SONG</button><audio id="song" controls preload="none"></audio></audio>
+<div class="timer" id="timer">0:00</div>
+<div class="vote"><button class="gas" onclick="vote('gas')">⛽ GAS</button><button class="trash" onclick="vote('trash')">🗑 TRASH</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><div>GAS<b id="cg">0</b></div><div>TRASH<b id="ct">0</b></div></div>
+<p style="font-family:Arial">Your vote counts on this phone and stays saved. Shared live total turns on with the vote backend — no fake numbers.</p>
+<button class="btn big" style="width:100%" onclick="share()">SHARE MY VOTE</button></div></section>
+
+<section><h2>🎧 DJ DROPS — PRESS THAT BUTTON</h2><div class="pads" id="pads"></div></section>
+
+<section><div class="grid"><img loading="lazy" data-src="assets/cover.jpg" alt="From Bump 2 Bang cover"><div><h2>FROM BUMP 2 BANG</h2><p style="font-family:Arial;font-weight:700">Chopped &amp; Screwed • 17 tracks • Pre-save / streaming</p><a class="btn big" href="https://distrokid.com/hyperfollow/trunkbangllc/from-bump-2-bang-chopped--screwed-3">PRE-SAVE NOW</a><a class="btn big" href="https://www.youtube.com/@Trunkbang">WATCH ON YOUTUBE</a></div></div></section>
+
+<section><div class="grid"><img loading="lazy" data-src="assets/merch.jpg" alt="TrunkBang merch"><div><h2>👕 MERCH STORE</h2><p style="font-family:Arial;font-weight:700">New Wave 1: hoodies, crop, baby tee, leggings, joggers, bucket, tote.</p><a class="btn big" href="https://trunkbang-shop.fourthwall.com/collections/all">SHOP MERCH</a></div></div></section>
+
+<section><div class="card"><h2>🎤 SUBMIT YOUR SONG — FREE</h2><p style="font-family:Arial;font-weight:700">Season 1 FREE. Email MP3 + 15-second shout-out.</p><a class="btn big" href="mailto:trunkbangsessions@gmail.com?subject=GAS%20OR%20TRASH%20Submission&body=Artist:%0ASong:%0AAttach MP3 + 15-sec shout-out">trunkbangsessions@gmail.com</a>
+<div class="pack"><div>FREE<b>$0</b>Submit + shout-out</div><div>SKIP LINE<b>$15</b></div><div>DIGI MAG<b>$35</b></div><div>CHOP &amp; SCREW<b>$50</b></div><div>SPONSOR<b>$75/mo</b></div><div>MEGA VOTE<b>$1.99</b>50 votes • Cash App $Trunkbang</div></div></div></section>
+
+<section><a class="btn big" href="../magazine/">⭐ ALL GAS OR TRASH ARTISTS — ARCHIVE</a><a class="btn big" href="https://www.instagram.com/trunkbangsessions/">INSTAGRAM @trunkbangsessions</a></section>
+<footer>GAS OR TRASH • TRUNKBANG LLC • Ashtabula, Ohio</footer><div class="stamp" id="stamp"></div>
+<script>
+
+var cache={};
+function loadB64(p,type){if(cache[p])return Promise.resolve(cache[p]);return fetch(p+'.b64').then(function(r){return r.text()}).then(function(t){var bin=atob(t.trim()),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);cache[p]=URL.createObjectURL(new Blob([a],{type:type}));return cache[p];});}
+document.querySelectorAll('img[data-src]').forEach(function(im){loadB64(im.dataset.src,im.dataset.src.endsWith('.png')?'image/png':'image/jpeg').then(function(u){im.src=u;});});
+function loadSong(b){b.textContent='LOADING…';loadB64('assets/current.mp3','audio/mpeg').then(function(u){song.src=u;song.play();b.textContent='▶ PLAYING';});}
+var drops=[["SPEAKERS SHAKING","sounds/01-SEXY-LOW-speakers-shaking-neighbors-mad-gas_6_f5u1.mp3"],["AIN'T BANGING","sounds/02-SEXY-LOW-if-it-aint-banging-it-aint-playing_9_c053.mp3"],["WHOLE BLOCK","sounds/03-CINEMATIC-DEEP-Trunk-Bang-make-the-whole-block-hear-it_7_i25n.mp3"],["GAS MAN","sounds/04-SEXY-LOW-gas-can-gas-man-light-it-up_15_1b9e.mp3"],["CHAMPIONS","sounds/05-GANGSTER-DEEP-DJ-Gang-and-them-undisputed-champions_12_osvw.mp3"],["STAND UP","sounds/05-GANGSTER-DEEP-FNS-Gang-stand-up-or-sit-down_11_2jf1.mp3"],["NO MERCY","sounds/06-DEMON-DEEP-DJ-Gang-and-them-no-mercy_13_n1n0.mp3"],["LOCKED IN","sounds/06-SEXY-LOW-you-are-now-locked-in-Trunk-Bang-Sessions_8_vv33.mp3"],["GANG AN NEM","sounds/04-SEXY-LOW-fuck-everybody-elses-DJ-Gang-and-them_10_zq1w.mp3"]];
+var pads=document.getElementById('pads'),cur=null;
+drops.forEach(function(d){var b=document.createElement('button');b.textContent='▶ '+d[0];b.onclick=function(){if(cur)cur.pause();loadB64(d[1],'audio/mpeg').then(function(u){cur=new Audio(u);cur.play();});};pads.appendChild(b);});
+var key='got-jan1-trevoland',v=JSON.parse(localStorage.getItem(key)||'{"gas":0,"trash":0}');
+function draw(){cg.textContent=v.gas;ct.textContent=v.trash;var t=v.gas+v.trash;bar.style.width=(t?v.gas/t*100:50)+'%';}
+function vote(x){v[x]++;localStorage.setItem(key,JSON.stringify(v));draw();stamp.textContent=x.toUpperCase()+'!';stamp.style.color=x=='gas'?'#00e676':'#ff1744';stamp.style.display='grid';setTimeout(function(){stamp.style.display='none'},900);loadB64(drops[x=='gas'?3:6][1],'audio/mpeg').then(function(u){new Audio(u).play();});}
+function share(){var t='I voted on TrevoLand That\'s A Bet — GAS '+v.gas+' / TRASH '+v.trash+' #GasOrTrash';if(navigator.share)navigator.share({title:'GAS OR TRASH',text:t,url:location.href});else location.href='mailto:?subject=GAS OR TRASH&body='+encodeURIComponent(t+' '+location.href);}
+song.ontimeupdate=function(){var s=Math.floor(song.currentTime);timer.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);};
+draw();
+</script></body></html>
