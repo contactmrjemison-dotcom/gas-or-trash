@@ -1,4 +1,4 @@
-const CACHE = "got-pwa-v17";
+const CACHE = "got-pwa-v18";
 const PRECACHE = [
   "./",
   "./index.html",

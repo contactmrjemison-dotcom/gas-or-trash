@@ -68,7 +68,7 @@
   function paintClaim() {
     line.textContent = claimed()
       ? "This page is claimed on this phone. Share it until the road hits 100."
-      : "Artist tools: email trunkbangsessions@gmail.com with this artist’s name to claim the page. The $10 priority submission is front of the review line plus DJ Gang An Nem's verdict.";
+      : "Artist tools: email trunkbangsessions@gmail.com with this artist’s name to claim the page.";
     actions.innerHTML = "";
     if (claimed()) {
       const badge = document.createElement("span");

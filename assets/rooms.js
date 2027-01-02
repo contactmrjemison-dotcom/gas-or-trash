@@ -37,7 +37,7 @@
       if (item.logo) {
         var img = document.createElement("img");
         img.src = item.logo;
-        img.alt = "";
+        img.alt = item.name || "Sponsor";
         el.appendChild(img);
       }
       el.appendChild(document.createTextNode(item.name || "Sponsor"));

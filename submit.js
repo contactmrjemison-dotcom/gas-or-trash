@@ -1,4 +1,4 @@
-/* Submit Your Music: FormSubmit thank-you state, Stripe $10 button, shareable #submit / /submit/. */
+/* Submit Your Music: FormSubmit thank-you state and shareable #submit / /submit/. */
 (function () {
   "use strict";
   var SITE = window.GOT_SITE || {};
