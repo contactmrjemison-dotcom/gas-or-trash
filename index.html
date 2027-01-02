@@ -601,7 +601,6 @@ body { background:#050505; }
     <p class="nv-lead">This form is the Gas or Trash submission tool. Free submissions get voted on by fans. 10 GAS votes puts a record on the show.</p>
     <ul class="submit-rules">
       <li><strong>Free queue</strong> — Free submissions get voted on by fans. 10 GAS votes puts them on the show.</li>
-      <li><strong>$10 priority submission</strong> — Front of the review line plus DJ Gang An Nem's verdict.</li>
       <li><strong>Like + comment + share</strong> — Like, comment GAS or TRASH, and share the post on TrunkBang Sessions. Free. Honor system. This does not add 100 to the live counter by itself.</li>
       <li><strong>15-second shout-out</strong> — Free. Record a 15-second shout-out and email it.</li>
       <li><strong>Call-in</strong> — Free call-in at (440) 253-9534.</li>
@@ -612,8 +611,7 @@ body { background:#050505; }
     </ul>
     <div class="submit-thanks" id="submit-thanks" hidden>
       <h3>Submission received</h3>
-      <p>TrunkBang Sessions has your record. Watch Now Voting for the fan tally. Optional: lock a $10 priority submission to move to the front of the review line and get DJ Gang An Nem's verdict.</p>
-      <a class="submit-go" id="thanks-stripe-10" data-stripe="stripeSubmit10">Pay $10 priority submission</a>
+      <p>TrunkBang Sessions has your record. Watch Now Voting for the fan tally.</p>
     </div>
     <form class="submit-form" id="got-submit-form" action="https://formsubmit.co/trunkbangsessions@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="Gas or Trash Submission">
@@ -629,9 +627,6 @@ body { background:#050505; }
       <label class="agree"><input name="agree_rules" type="checkbox" value="yes" required> I agree to the Gas or Trash rules: free submissions are voted on by fans, and 10 GAS votes puts a record on the show.</label>
       <button class="submit-go" type="submit">Send submission</button>
     </form>
-    <p class="submit-actions">
-      <a class="submit-go" data-stripe="stripeSubmit10">Pay $10 priority submission</a>
-    </p>
     <div class="stripe-services" aria-label="Stripe services">
       <a class="submit-go" data-stripe="stripeFlyer25">Pay $25 flyer or Digi Mag cover</a>
       <a class="submit-go" data-stripe="stripeClip50">Pay $50 highlight clip</a>
@@ -734,15 +729,6 @@ body { background:#050505; }
     <h2>Artist packages</h2>
     <p class="lede">One ladder. Pay with the Stripe button on each package.</p>
     <div class="rate-grid" id="services-cards">
-      <article class="rate-card featured">
-        <p class="rate-kicker">Live show</p>
-        <div class="rate-price" data-price="skipTheLine" data-fallback="10">$10</div>
-        <h3>Gas or Trash Priority Submission</h3>
-        <p>Front of the review line plus DJ Gang An Nem's verdict.</p>
-        <div class="pay-row">
-          <a class="pay-cash" data-stripe="skipTheLine">Pay $10 priority submission</a>
-        </div>
-      </article>
       <article class="rate-card">
         <p class="rate-kicker">Promo art</p>
         <div class="rate-price" data-price="promoPictures" data-fallback="25">$25</div>
