@@ -35,8 +35,5 @@ window.GOT_RADIO_PLAYLIST = [
   { id: "james-diem-float", title: "FLOAT", artist: "James Diem", type: "audio", src: "assets/artists/james-diem-float/song.mp3", cover: "assets/artists/james-diem-float/cover.jpg" },
   { id: "gmdcash-it-get-lonely", title: "IT GET LONELY", artist: "GMDCASH", type: "audio", src: "assets/artists/gmdcash-it-get-lonely/song.mp3", cover: "assets/artists/gmdcash-it-get-lonely/cover.jpg" },
   { id: "gmdcash-salt-shaker", title: "SALT SHAKER", artist: "GMDCASH", type: "audio", src: "assets/artists/gmdcash-salt-shaker/song.mp3", cover: "assets/artists/gmdcash-salt-shaker/cover.jpg" },
-  { id: "primo-dollaz-candy-rain", title: "Candy Rain YN mix", artist: "Primo Dollaz", type: "audio", src: "assets/artists/primo-dollaz-candy-rain/song.mp3", cover: "assets/artists/primo-dollaz-candy-rain/cover.jpg" },
-  { id: "blu-sauc3-blue-pill", title: "Blue Pill (Clean)", artist: "Blu Sauc3", type: "audio", src: "assets/artists/blu-sauc3-blue-pill/song.mp3", cover: "assets/artists/blu-sauc3-blue-pill/cover.jpg" },
-  { id: "blu-sauc3-okay", title: "Okay (Clean)", artist: "Blu Sauc3 feat. 007Murc", type: "audio", src: "assets/artists/blu-sauc3-okay/song.mp3", cover: "assets/artists/blu-sauc3-okay/cover.jpg" },
-  { id: "blu-sauc3-money-in-the-way", title: "Money In The Way (Clean)", artist: "Blu Sauc3", type: "audio", src: "assets/artists/blu-sauc3-money-in-the-way/song.mp3", cover: "assets/artists/blu-sauc3-money-in-the-way/cover.jpg" }
+  { id: "primo-dollaz-candy-rain", title: "Candy Rain YN mix", artist: "Primo Dollaz", type: "audio", src: "assets/artists/primo-dollaz-candy-rain/song.mp3", cover: "assets/artists/primo-dollaz-candy-rain/cover.jpg" }
 ];

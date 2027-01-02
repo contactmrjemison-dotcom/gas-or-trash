@@ -9,11 +9,12 @@
     var list = Array.isArray(SITE.sponsors) ? SITE.sponsors.slice() : [];
     if (!list.length) {
       list = [
-        { name: "DistroKid" },
-        { name: "All-Star Appliance LLC" },
-        { name: "J-Fadez The Barber" },
-        { name: "TRUNKBANG LLC" },
-        { name: "Your brand here — become a sponsor", link: "mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20Sponsorship" }
+        { name: "TrunkBang LLC", logo: "assets/chrome-stamp/trunkbang-llc-logo.png" },
+        { name: "All Star Appliance" },
+        { name: "J-Fadez" },
+        { name: "Headquarters Barbers" },
+        { name: "E.A.S. Plus" },
+        { name: "DistroKid" }
       ];
     }
     return list;

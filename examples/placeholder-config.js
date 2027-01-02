@@ -60,7 +60,7 @@ const PLACEHOLDER_CONFIG = {
     series: "TrunkBang Sessions",
     show: "Gas or Trash",
     host: "Jovaun Rell Jemison",
-    logo: "assets/brand/logo-diamond.webp",
+    logo: "assets/chrome-stamp/trunkbang-llc-logo.png",
     tapBanner: "assets/brand/banner-tap-fire-ice.jpg",
     iconGas: "assets/brand/icon-gas.webp",
     iconTrash: "assets/brand/icon-trash.webp",

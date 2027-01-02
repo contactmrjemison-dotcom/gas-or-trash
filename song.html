@@ -31,7 +31,13 @@
   <meta name="twitter:image:alt" content="Gas or Trash. TrunkBang Sessions.">
   <link rel="canonical" href="https://contactmrjemison-dotcom.github.io/gas-or-trash/">
 
-  <link rel="icon" href="assets/brand/favicon.png" type="image/png">
+  <link rel="icon" href="assets/chrome-stamp/favicon-64.png" type="image/png" sizes="64x64">
+  <script>
+    (function () {
+      var id = (new URLSearchParams(location.search).get("artist") || "").replace(/[^a-z0-9-]/gi, "");
+      if (id.indexOf("blu-sauc3") === 0) location.replace("./");
+    })();
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
 html[data-v="5"] .vote,
@@ -72,7 +78,7 @@ html[data-v="5"] .vote.trash, .vote.trash {
 .share-btn { width: calc(100% - 24px); margin: 10px 12px 0; min-height: 52px; font-family: "Barlow Condensed", Impact, sans-serif; font-size: 22px; }
 .cert-shot { margin: 12px; }
 .cert-shot img { width: 100%; border-radius: 4px; border: 1px solid rgba(247,247,245,.12); }
-.top .logo { width: 72px !important; height: auto !important; background: #000; border-radius: 8px; }
+.top .logo { width: 92px !important; height: auto !important; background: transparent; border-radius: 0; }
 
   </style>
   <link rel="manifest" href="manifest.json">
@@ -838,7 +844,7 @@ html[data-v="5"] .vote.trash, .vote.trash {
   </div>
   <div class="phone">
     <header class="top">
-      <img class="logo" id="brand-logo" src="assets/brand/logo-diamond.webp" width="420" height="438" alt="TrunkBang">
+      <img class="logo" id="brand-logo" src="assets/chrome-stamp/trunkbang-llc-logo.png" width="420" height="314" alt="TrunkBang LLC">
       <p class="kicker" id="kicker">Gas or Trash · TrunkBang Sessions</p>
     </header>
 
@@ -903,15 +909,15 @@ html[data-v="5"] .vote.trash, .vote.trash {
     </main>
 
     <footer class="foot">
-      <img class="trunk" id="trunk-mark" src="assets/brand/mark-trunk.png" alt="">
+      <img class="trunk" id="trunk-mark" src="assets/chrome-stamp/gas-or-trash-lockup.png" alt="Gas or Trash">
       <p id="foot-brand">TrunkBang Sessions • Gas or Trash</p>
       <p class="host" id="foot-host">Hosted by Jovaun Rell Jemison · DJ Gang An Nem</p>
-      <p><a href="index.html#rates">Official rate card · $10 live submission</a></p>
+      <p><a href="index.html#rates">Official rate card</a></p>
     </footer>
   </div>
 
   <div class="overlay" id="overlay">
-    <img class="logo" id="ov-logo" src="assets/brand/logo-diamond.webp" alt="TrunkBang">
+    <img class="logo" id="ov-logo" src="assets/chrome-stamp/trunkbang-llc-logo.png" alt="TrunkBang LLC">
     <p class="ov-show">GAS OR TRASH</p>
     <p class="ov-series">TRUNKBANG SESSIONS</p>
     <div class="cover-glow">
@@ -976,6 +982,10 @@ html[data-v="5"] .vote.trash, .vote.trash {
       if (!/^[1-5]$/.test(v)) v = "5";
       document.documentElement.setAttribute("data-v", v);
       var id = (q.get("artist") || "").replace(/[^a-z0-9-]/gi, "");
+      if (id.indexOf("blu-sauc3") === 0) {
+        location.replace("./");
+        return;
+      }
       if (id && id !== "jcutta-baddie") {
         document.write('<script src="artists/' + id + '.js"><\/script>');
       }
@@ -1007,9 +1017,6 @@ html[data-v="5"] .vote.trash, .vote.trash {
       "gmdcash-it-get-lonely": "gmdcash",
       "gmdcash-salt-shaker": "salt-shaker",
       "primo-dollaz-candy-rain": "primo",
-      "blu-sauc3-blue-pill": "blu-sauc3",
-      "blu-sauc3-okay": "okay",
-      "blu-sauc3-money-in-the-way": "money",
     };
     function shareUrlFor(id) {
       const slug = SHORT_PATHS[id];
@@ -1058,11 +1065,11 @@ html[data-v="5"] .vote.trash, .vote.trash {
         series: "TrunkBang Sessions",
         show: "Gas or Trash",
         host: "Jovaun Rell Jemison",
-        logo: "assets/brand/logo-diamond.webp",
+        logo: "assets/chrome-stamp/trunkbang-llc-logo.png",
         tapBanner: "assets/brand/banner-fire-smoke.jpg",
         iconGas: "assets/brand/icon-gas.webp",
         iconTrash: "assets/brand/icon-trash.webp",
-        trunk: "assets/brand/mark-trunk.png",
+        trunk: "assets/chrome-stamp/gas-or-trash-lockup.png",
         certificate: "assets/brand/certificate.jpg",
         // Swap this when the sideways-cassette banner arrives.
         cassetteBanner: "assets/brand/square-clean-fire.jpg",

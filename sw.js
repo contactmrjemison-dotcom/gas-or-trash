@@ -1,4 +1,4 @@
-const CACHE = "got-pwa-v15";
+const CACHE = "got-pwa-v17";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -10,9 +10,16 @@ const PRECACHE = [
   "./assets/now-voting.css",
   "./assets/comic.css",
   "./assets/rooms.js",
-  "./assets/primary-look/can-pattern.webp",
-  "./assets/primary-look/jovaun-cutout.webp",
-  "./assets/primary-look/jovaun-cutout.png",
+  "./assets/chrome-stamp/bg-cans.webp",
+  "./assets/chrome-stamp/trunkbang-llc-logo.png",
+  "./assets/chrome-stamp/wordmark.png",
+  "./assets/chrome-stamp/gas-or-trash-lockup.png",
+  "./assets/chrome-stamp/from-bump-2-bang.png",
+  "./assets/chrome-stamp/jovaun-cutout.png",
+  "./assets/chrome-stamp/vote-gas.png",
+  "./assets/chrome-stamp/vote-trash.png",
+  "./assets/chrome-stamp/favicon-192.png",
+  "./assets/chrome-stamp/apple-touch-icon.png",
   "./submit/",
   "./submit/index.html",
   "./manifest.json",
@@ -31,7 +38,6 @@ const PRECACHE = [
   "./assets/brand-2026/chop/lay-luscious-throw.jpg",
   "./assets/brand-2026/chop/j-cutta-baddie.jpg",
   "./assets/brand-2026/chop/mkt-hywi.jpg",
-  "./assets/brand-2026/chop/blu-sauc3-money-in-the-way.jpg",
   "./assets/brand-2026/thumb_template_studio.jpg",
   "./assets/brand-2026/thumb_template_interview.jpg",
   "./assets/brand/gas-trash-cans-fire.webp",

@@ -9,7 +9,6 @@ window.GOT_SITE = {
   MERCH_URL: "https://trunkbang-sessions-shop.fourthwall.com",
   PHONE: "+14402539534",
   phoneDisplay: "(440) 253-9534",
-  VIDEO_CALL_URL: "https://meet.jit.si/GasOrTrashLive",
   email: "trunkbangsessions@gmail.com",
   emailAlt: "contacttrunkbang@gmail.com",
   facebook: "https://facebook.com/Trunkbangsessions",
@@ -18,11 +17,12 @@ window.GOT_SITE = {
   youtube: "https://www.youtube.com/@Trunkbang",
   hyperfollow: "https://is.gd/bump2bang",
   sponsors: [
-    { name: "DistroKid" },
-    { name: "All-Star Appliance LLC" },
-    { name: "J-Fadez The Barber" },
-    { name: "TRUNKBANG LLC" },
-    { name: "Your brand here — become a sponsor", link: "mailto:trunkbangsessions@gmail.com?subject=Gas%20or%20Trash%20Sponsorship" }
+    { name: "TrunkBang LLC", logo: "assets/chrome-stamp/trunkbang-llc-logo.png" },
+    { name: "All Star Appliance" },
+    { name: "J-Fadez" },
+    { name: "Headquarters Barbers" },
+    { name: "E.A.S. Plus" },
+    { name: "DistroKid" }
   ],
   host: "Jovaun Rell Jemison",
   dj: "DJ Gang An Nem",
